@@ -54,6 +54,13 @@ LootJS.modifiers(event => {
       .addTableModifier(table)
       .addLoot(Item.of('kubejs:star_remains'))
   })
+  event.addTableModifier('minecraft:chests/jungle_temple').removeLoot('thaumaturge:salis_mundus')
+  event.addTableModifier('minecraft:chests/abandoned_mineshaft').removeLoot('thaumaturge:salis_mundus')
+  event.addTableModifier('minecraft:chests/stronghold_corridor').removeLoot('thaumaturge:salis_mundus')
+  event.addTableModifier('minecraft:chests/simple_dungeon').removeLoot('thaumaturge:salis_mundus')
+  event.addTableModifier('minecraft:chests/stronghold_library').removeLoot('thaumaturge:salis_mundus')
+  event.addTableModifier('minecraft:chests/stronghold_crossing').removeLoot('thaumaturge:salis_mundus')
+  event.addTableModifier('minecraft:chests/desert_pyramid').removeLoot('thaumaturge:salis_mundus')
   event
     .addTableModifier('minecraft:chests/end_city_treasure').removeLoot('bedrockminer:bedrock_chunk')
   event

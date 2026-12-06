@@ -166,9 +166,6 @@ ServerEvents.generateData('after_mods', function (event) {
   "barium_sulfide": [
     "chemlib:barium_sulfide_dust"
   ],
-  "baronyte": [
-    "aoa3:baronyte_ingot"
-  ],
   "bauxite": [
     "ftbmaterials:bauxite_dust"
   ],
@@ -227,14 +224,8 @@ ServerEvents.generateData('after_mods', function (event) {
   "blazing_quartz": [
     "malum:blazing_quartz"
   ],
-  "blazium": [
-    "aoa3:blazium_ingot"
-  ],
   "bloodgem": [
     "divinerpg:bloodgem"
-  ],
-  "bloodstone": [
-    "aoa3:bloodstone"
   ],
   "blutonium": [
     "bigreactors:blutonium_dust",
@@ -506,9 +497,6 @@ ServerEvents.generateData('after_mods', function (event) {
   "crystal_matrix": [
     "avaritia:crystal_matrix_ingot"
   ],
-  "crystallite": [
-    "aoa3:crystallite"
-  ],
   "crystaltine": [
     "extendedcrafting:crystaltine_ingot"
   ],
@@ -571,9 +559,6 @@ ServerEvents.generateData('after_mods', function (event) {
     "divinerpg:eden_dust",
     "divinerpg:eden_gem"
   ],
-  "elecanium": [
-    "aoa3:elecanium_ingot"
-  ],
   "electrum": [
     "ftbmaterials:electrum",
     "ftbmaterials:electrum_dust",
@@ -587,9 +572,6 @@ ServerEvents.generateData('after_mods', function (event) {
   ],
   "elementium": [
     "botania:elementium_ingot"
-  ],
-  "emberstone": [
-    "aoa3:emberstone_ingot"
   ],
   "emerald": [
     "ftbmaterials:emerald_dust",
@@ -699,18 +681,9 @@ ServerEvents.generateData('after_mods', function (event) {
     "chemlib:gallium_dust",
     "chemlib:gallium_ingot"
   ],
-  "gemenyte": [
-    "aoa3:gemenyte"
-  ],
   "germanium": [
     "chemlib:germanium_dust",
     "nuclearcraft:germanium_dust"
-  ],
-  "ghastly": [
-    "aoa3:ghastly_ingot"
-  ],
-  "ghoulish": [
-    "aoa3:ghoulish_ingot"
   ],
   "glowstone": [
     "minecraft:glowstone_dust"
@@ -879,12 +852,6 @@ ServerEvents.generateData('after_mods', function (event) {
   "irradiated_borax": [
     "nuclearcraft:irradiated_borax_dust"
   ],
-  "jade": [
-    "aoa3:jade"
-  ],
-  "jewelyte": [
-    "aoa3:jewelyte"
-  ],
   "jungle": [
     "divinerpg:jungle_stone"
   ],
@@ -957,9 +924,6 @@ ServerEvents.generateData('after_mods', function (event) {
   "lightnum": [
     "tcompat:lightnum_ingot"
   ],
-  "limonite": [
-    "aoa3:limonite_ingot"
-  ],
   "lithium": [
     "chemlib:lithium_dust",
     "chemlib:lithium_ingot",
@@ -998,15 +962,9 @@ ServerEvents.generateData('after_mods', function (event) {
     "ftbmaterials:lumium_dust",
     "ftbmaterials:lumium_ingot"
   ],
-  "lunar": [
-    "aoa3:lunar_ingot"
-  ],
   "lutetium": [
     "chemlib:lutetium_dust",
     "chemlib:lutetium_ingot"
-  ],
-  "lyon": [
-    "aoa3:lyon_ingot"
   ],
   "magentite": [
     "bigreactors:magentite_dust",
@@ -1101,9 +1059,6 @@ ServerEvents.generateData('after_mods', function (event) {
   ],
   "mullite": [
     "chemlib:mullite_dust"
-  ],
-  "mystite": [
-    "aoa3:mystite_ingot"
   ],
   "nature": [
     "valoria:nature_ingot"
@@ -1200,9 +1155,6 @@ ServerEvents.generateData('after_mods', function (event) {
   ],
   "orichalcos": [
     "extrabotany:orichalcos_ingot"
-  ],
-  "ornamyte": [
-    "aoa3:ornamyte"
   ],
   "ornium": [
     "mystical_extended_tier:ornium_gemstone",
@@ -1517,12 +1469,6 @@ ServerEvents.generateData('after_mods', function (event) {
     "nuclearcraft:shibuichi_dust",
     "nuclearcraft:shibuichi_ingot"
   ],
-  "shyregem": [
-    "aoa3:shyregem"
-  ],
-  "shyrestone": [
-    "aoa3:shyrestone_ingot"
-  ],
   "sic_sic_cmc": [
     "nuclearcraft:sic_sic_cmc_dust",
     "nuclearcraft:sic_sic_cmc_ingot"
@@ -1553,9 +1499,6 @@ ServerEvents.generateData('after_mods', function (event) {
     "nuclearcraft:silver_ingot",
     "ftbmaterials:silver_dust",
     "ftbmaterials:silver_ingot"
-  ],
-  "skeletal": [
-    "aoa3:skeletal_ingot"
   ],
   "sky_steel": [
     "megacells:sky_steel_ingot"
@@ -1830,9 +1773,6 @@ ServerEvents.generateData('after_mods', function (event) {
   "vanadium": [
     "chemlib:vanadium_dust",
     "chemlib:vanadium_ingot"
-  ],
-  "varsium": [
-    "aoa3:varsium_ingot"
   ],
   "veridium": [
     "aether_redux:veridium_ingot"

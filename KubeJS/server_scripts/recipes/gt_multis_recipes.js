@@ -29,7 +29,7 @@ function distiltower(time, fluidin, fluidout, eu){
   .outputFluids(fluidout)
   .EUt(eu)
 }
-distiltower(2000, '5000x kubejs:instability', ['200x immersiveengineering:redstone_acid', '500x jaopca:molten.cloggrum', '1000x gtceu:charcoal_byproducts', '300x jaopca:molten.emberstone', '1500x gtceu:chloroform'], 2048)
+distiltower(2000, '5000x kubejs:instability', ['200x immersiveengineering:redstone_acid', '500x jaopca:molten.cloggrum', '1000x gtceu:charcoal_byproducts', '300x astralsorcery:liquid_starlight', '1500x gtceu:chloroform'], 2048)
   .chancedOutput('5x excessive_utilities:unstable_ingot', 8000,0)
   .chancedFluidOutput('30000x kubejs:faint_arcane', 3000, 0)
 Lchemreactor(['gtceu:chaos_infused_dust', 'kubejs:eyes3'], '2000x dimdoors:leak', ['excessive_utilities:semi_unstable_nugget', '5x spectrum:downstone_fragments'], '2880x gtceu:chaos_infused', 200, 512)

@@ -35,8 +35,8 @@
     'castle_in_the_sky:levitation_stone': ['green'],
     'divinerpg:arcana_portal_frame': ['green'],
     'kubejs:stellarium_ingot': ['gold'],
-    'voidminersremastered:rubetine': ['darkPurple'],
-    'voidminersremastered:rubetine_miner': ['darkRed', 'darkGreen'],
+    'envirocore:litherite_crystal': ['darkPurple'],
+    'envirotech:litherite_void_miner_ccu': ['darkRed', 'darkGreen'],
     'mbtool:mbtool': ['blue'],
     'malum:wicked_spirit': ['green', 'blue'],
     'aether:sentry_stone': ['gold'],
@@ -46,7 +46,6 @@
     'extendedcompressor:extended_compressor': ['green'],
     'mmcr:anomalous_condenser_controller': [''],
     'naturesaura:bottle_two_the_rebottling': ['green', 'blue'],
-    'primalmagick:grimoire_creative': ['green', 'darkRed'],
     'minecraft:smithing_table': ['green'],
     'astral_dimension:glowing_obsidian': ['green'],
     'astral_dimension:burning_shards': ['green'],
@@ -76,6 +75,7 @@
     'spectrum:midnight_aberration': ['green', 'green'],
     'cataclysm:mech_eye': ['green', 'blue'],
     'mmcr:biomic_terraformer_controller': ['green', 'green'],
+    'thaumaturge:salis_mundus': ['green']
   }
 
   // Extended Crafting singularities, keyed by singularity ID (all share one item).

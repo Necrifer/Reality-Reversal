@@ -18,8 +18,6 @@ ServerEvents.recipes(event => {
     result('excessive_utilities:rainbow_generator_bottom_slab', 'excessive_utilities:resonating_redstone_crystal', ban)
     result('excessive_utilities:rainbow_generator_top_slab', 'excessive_utilities:resonating_redstone_crystal', ban)
     result('excessive_utilities:furnace_generator', 'furnace', ban)
-    idRemove('productivebees:centrifuge/undergarden/honeycomb_froststeel')
-    idRemove('productivebees:froststeel_honeycomb')
     idRemove('excessive_utilities:rainbow_generator')
     idRemove('thaumaturge:dust_trigger/cauldron_to_crucible')
 })

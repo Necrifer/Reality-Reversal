@@ -22,7 +22,7 @@ ServerEvents.recipes(event => {
       extraInputs: extra.map(itemStack)
     }).id(recipeId)
   }
-  spiritInfusion(['iceandfire:dragonbone', 4], [[wicked, 3], [arcane, 1], [earthen, 1]], ['spectrum:cracked_dragonbone', 1], [['naturesaura:sky_ingot', 4], ['primalmagick:ambrosia_basic_earth', 2]])
+  spiritInfusion(['iceandfire:dragonbone', 4], [[wicked, 3], [arcane, 1], [earthen, 1]], ['spectrum:cracked_dragonbone', 1], [['naturesaura:sky_ingot', 4], ['aether:ambrosium_block', 2]])
 const records = [
   {
         "input": {

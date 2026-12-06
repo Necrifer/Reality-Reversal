@@ -71,7 +71,7 @@ chemreactor(['3x gtceu:taint_dust', 'resin_brick'], '500x kubejs:instability', [
 cutter('gtceu:exquisite_opal_gem', '3x gaiadimension:mineral_water_still', '2x gaiadimension:white_opal', 10000, 64)
 electrolyser('excessive_utilities:block_of_demon_metal', '144x gtceu:chaos_infused', ['gtceu:chaos_infused_dust', 'gaiadimension:hot_dust', 'jaopca:dusts.cherenkov_quartz'], '200x voidscape:voidic_source', 2500, 128)
   .chancedOutput(Item.of('nuclear_radiation:fallout_dust', 2), 1, 0) // 1 in 10000 = 0.01%, no tier boost.
-chemreactor('5x aoa3:ice_crystal', ['400x nuclearcraft:cryotheum', '800x kubejs:aurorial_call'], 'auroral:shimmering_ice', 'gtceu:ice', 120, 512)
+chemreactor('5x ad_astra:ice_shard', ['400x nuclearcraft:cryotheum', '800x kubejs:aurorial_call'], 'auroral:shimmering_ice', 'gtceu:ice', 120, 512)
 circuit(['2x gtceu:plastic_printed_circuit_board', '3x gtceu:micro_processor_assembly', '2x #gtceu:diodes', '6x gtceu:ram_chip', 'auroral:aurora_shard', 'cataclysm:ignitium_ingot'], '250x kubejs:aurorial_call', 'gtceu:micro_processor_computer', 200, 512)
 idRemove('gtceu:circuit_assembler/workstation_ev_soldering_alloy')
 idRemove('gtceu:circuit_assembler/workstation_ev')

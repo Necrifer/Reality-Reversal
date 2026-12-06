@@ -6,7 +6,7 @@
 ProjectEEvents.setEMC(function (event) {
   var Registries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries');
 
-  var NO_EMC_MODS = ['excessive_utilities', 'pamhc2foodextended', 'productivebees', 'rftoolsutility'];
+  var NO_EMC_MODS = ['excessive_utilities', 'pamhc2foodextended', 'magicbees', 'rftoolsutility'];
 
   // An item is exempt when one of its ID words (split on '_') is a material word and none is a deny word.
   var MATERIAL_WORDS = ['planks', 'log', 'wood', 'stripped', 'stone', 'cobblestone', 'cobbled', 'deepslate', 'glass'];

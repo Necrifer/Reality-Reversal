@@ -1,0 +1,135 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "#base"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#base",
+          "cullface": "down",
+          "tintindex": 0
+        },
+        "up": {
+          "texture": "#base",
+          "cullface": "up",
+          "tintindex": 0
+        },
+        "north": {
+          "texture": "#base",
+          "cullface": "north",
+          "tintindex": 0
+        },
+        "south": {
+          "texture": "#base",
+          "cullface": "south",
+          "tintindex": 0
+        },
+        "west": {
+          "texture": "#base",
+          "cullface": "west",
+          "tintindex": 0
+        },
+        "east": {
+          "texture": "#base",
+          "cullface": "east",
+          "tintindex": 0
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#energy",
+          "cullface": "down",
+          "tintindex": 1
+        },
+        "up": {
+          "texture": "#energy",
+          "cullface": "up",
+          "tintindex": 1
+        },
+        "north": {
+          "texture": "#energy",
+          "cullface": "north",
+          "tintindex": 1
+        },
+        "south": {
+          "texture": "#energy",
+          "cullface": "south",
+          "tintindex": 1
+        },
+        "west": {
+          "texture": "#energy",
+          "cullface": "west",
+          "tintindex": 1
+        },
+        "east": {
+          "texture": "#energy",
+          "cullface": "east",
+          "tintindex": 1
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#glint",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#glint",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#glint",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#glint",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#glint",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#glint",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

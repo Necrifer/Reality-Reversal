@@ -30,7 +30,6 @@
   // Each entry is the block's stone form unless only another form exists. pickBlock prefers a deepslate form.
   var OTHER_ORES = {
     actuallyadditions: ['black_quartz_ore'],
-    aoa3: ['jade_ore', 'limonite_ore', 'runium_ore'],
     astralsorcery: ['rock_crystal_ore'],
     bigreactors: ['yellorite_ore'],
     croptopia: ['salt_ore'],
@@ -44,7 +43,6 @@
     mysticalagriculture: ['inferium_ore', 'prosperity_ore'],
     nuclearcraft: ['boron_ore', 'cobalt_ore', 'lead_ore', 'lithium_ore', 'magnesium_ore', 'platinum_ore', 'silver_ore', 'thorium_ore', 'tin_ore', 'uranium_ore', 'zinc_ore'],
     oritech: ['nickel_ore', 'platinum_ore', 'uranium_ore'],
-    primalmagick: ['quartz_ore', 'rock_salt_ore'],
     spectrum: ['amethyst_ore', 'azurite_ore', 'citrine_ore', 'shimmerstone_ore', 'topaz_ore'],
     thaumaturge: ['ore_amber', 'ore_cinnabar', 'ore_quartz'],
     theoreticalsciences: ['cherenkov_quartz_ore', 'pitchblende_ore']

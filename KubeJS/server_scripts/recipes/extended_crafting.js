@@ -125,20 +125,6 @@ ServerEvents.recipes(event => {
         Q: 'projecte:red_matter'
     })
 
-    table('ghastly_ingot', 2, '2x aoa3:ghastly_ingot', [
-        'AABCC',
-        'DEFED',
-        'GGBHH'
-    ], {
-        A: 'twilightforest:naga_scale',
-        B: 'twilightforest:carminite',
-        C: 'twilightforest:exanimate_essence',
-        D: 'twilightforest:fiery_ingot',
-        E: 'twilightforest:fiery_blood',
-        F: 'enderio:dark_steel_ingot',
-        G: 'twilightforest:steeleaf_ingot',
-        H: 'twilightforest:knightmetal_ingot'
-    })
 
     combination('snow_globe', 'divinerpg:snow_globe', 'divinerpg:ice_stone', [
         'divinerpg:shadow_stone',
@@ -180,7 +166,7 @@ ServerEvents.recipes(event => {
         A: 'extendedcrafting:enhanced_ender_ingot',
         B: 'mekanism:basic_control_circuit',
         C: 'enderio:energetic_alloy_ingot',
-        D: 'aoa3:ghastly_ingot',
+        D: 'twilightforest:wrought_iron_bar',
         E: 'extendedcrafting:ender_star'
     })
 
@@ -189,7 +175,7 @@ ServerEvents.recipes(event => {
         'BCB',
         'ABA'
     ], {
-        A: 'aoa3:ghastly_ingot',
+        A: 'twilightforest:wrought_iron_bar',
         B: 'divinerpg:arcanium',
         C: 'spectrum:citrine_shard'
     })
@@ -204,7 +190,7 @@ ServerEvents.recipes(event => {
         C: 'divinerpg:legendary_ender_eye'
     })
 
-    table('harsh_voidminers_rubetine', 0, 'voidminersremastered:rubetine', [
+    table('harsh_litherite_crystal', 0, 'envirocore:litherite_crystal', [
         'ABCDEDCBA',
         'FGHIJIHGF',
         'KLMNONPQK',
@@ -244,7 +230,7 @@ ServerEvents.recipes(event => {
         a: '#c:ingots/steel',
         b: 'enderio:dark_steel_ingot',
         c: 'divinerpg:arlemite_ingot',
-        d: 'aoa3:ghastly_ingot',
+        d: 'twilightforest:wrought_iron_bar',
         e: 'mekanism:ingot_refined_glowstone',
         f: 'extendedcrafting:redstone_ingot',
         g: '#c:ingots/lead',
@@ -327,7 +313,7 @@ ServerEvents.recipes(event => {
     ], {
         A: 'spectrum:lime_sapling',
         B: 'spectrum:yellow_sapling',
-        C: 'voidminersremastered:rubetine',
+        C: 'envirocore:litherite_crystal',
         D: 'spectrum:orange_sapling',
         E: 'spectrum:light_blue_sapling',
         F: 'divinerpg:arcanite_stone',
@@ -347,7 +333,7 @@ ServerEvents.recipes(event => {
     ], {
         A: 'spectrum:amethyst_powder',
         B: 'spectrum:topaz_powder',
-        C: 'primalmagick:primalite_ingot',
+        C: 'excessive_utilities:demon_ingot',
         D: 'dimdoors:amalgam_block',
         E: 'spectrum:citrine_powder',
         F: 'dimdoors:clod_block'
@@ -374,7 +360,7 @@ ServerEvents.recipes(event => {
         J: 'ae2:fluix_crystal',
         K: 'ae2:logic_processor',
         L: 'projecte:dark_matter',
-        M: 'primalmagick:primalite_ingot',
+        M: 'excessive_utilities:demon_ingot',
         N: 'ae2:engineering_processor',
         O: 'matc:prudentium_crystal',
         P: 'actuallyadditions:empowered_enori_crystal_block',
@@ -444,7 +430,7 @@ ServerEvents.recipes(event => {
     ], {
         A: 'enderio:dark_steel_ingot',
         B: 'minecraft:end_stone',
-        C: 'aoa3:ghastly_ingot'
+        C: 'twilightforest:wrought_iron_bar'
     })
 
     combination('modularium_simple', '8x kubejs:modular_ingot', 'malum:soul_stained_steel_ingot', [
@@ -480,58 +466,6 @@ ServerEvents.recipes(event => {
         G: withComponents('hostilenetworks:prediction', { 'hostilenetworks:data_model': 'hostilenetworks:enderman' })
     })
 
-    table('creative_grimoire', 0, 'primalmagick:grimoire_creative', [
-        'AAAAAAAAA',
-        'BBBBCBBBB',
-        'DEFGHIJKL',
-        'DMNOPQJRL',
-        'STNURVJWX',
-        'YZabRcJNX',
-        'dMefPgJNh',
-        'dRijklJmh',
-        'nnnnnnnnn'
-    ], {
-        A: 'woot_revived:stygian_ingot',
-        B: 'draconicevolution:draconium_ingot',
-        C: 'projectexpansion:fading_matter',
-        D: 'ars_nouveau:source_gem',
-        E: 'aether:zanite_gemstone',
-        F: 'actuallyadditions:empowered_restonia_crystal_block',
-        G: 'projecte:dark_matter',
-        H: 'divinerpg:parasecta_statue',
-        I: 'projectexpansion:violet_matter',
-        J: 'dimdoors:enduring_fibers',
-        K: 'actuallyadditions:empowered_enori_crystal_block',
-        L: 'divinerpg:arcanium_rich_sand',
-        M: 'mysticalagriculture:awakened_supremium_ingot_block',
-        N: 'spectrum:bedrock_dust',
-        O: 'projecte:red_matter',
-        P: 'nuclearcraft:plate_basic',
-        Q: 'projectexpansion:blue_matter',
-        R: 'dimdoors:black_fabric',
-        S: 'naturesaura:token_euphoria',
-        T: 'aether:enchanted_gravitite',
-        U: 'projectexpansion:magenta_matter',
-        V: 'projectexpansion:cyan_matter',
-        W: 'actuallyadditions:empowered_emeradic_crystal_block',
-        X: 'malum:blighted_gunk',
-        Y: 'naturesaura:token_grief',
-        Z: 'aether:ambrosium_shard',
-        a: 'actuallyadditions:empowered_void_crystal_block',
-        b: 'projectexpansion:pink_matter',
-        c: 'projectexpansion:green_matter',
-        d: 'divinerpg:icy_stone',
-        e: 'divinerpg:oxdrite_ingot',
-        f: 'projectexpansion:purple_matter',
-        g: 'projectexpansion:lime_matter',
-        h: 'mysticalextendedtier:ouranium_ingot_block',
-        i: 'actuallyadditions:empowered_palis_crystal_block',
-        j: 'projectexpansion:white_matter',
-        k: 'divinerpg:dramix_statue',
-        l: 'projectexpansion:orange_matter',
-        m: 'actuallyadditions:empowered_diamatine_crystal_block',
-        n: 'kubejs:modular_ingot'
-    })
 
     table('quantum_compressor', 2, 'extendedcrafting:compressor', [
         'ABCBA',
@@ -559,7 +493,7 @@ ServerEvents.recipes(event => {
         A: 'ae2:calculation_processor',
         B: 'ae2:logic_processor',
         C: 'ae2:fluix_crystal',
-        D: 'aoa3:ghastly_ingot',
+        D: 'twilightforest:wrought_iron_bar',
         E: 'ae2:engineering_processor'
     })
 
@@ -601,7 +535,7 @@ ServerEvents.recipes(event => {
         'IIIII'
     ], {
         B: 'oritech:machine_core_2',
-        A: 'aoa3:ghastly_ingot',
+        A: 'twilightforest:wrought_iron_bar',
         C: 'divinerpg:legendary_ender_eye',
         D: 'actuallyadditions:ender_star',
         E: 'immersiveengineering:ingot_constantan',
@@ -657,7 +591,7 @@ ServerEvents.recipes(event => {
     ], {
         A: 'spectrum:bedrock_dust',
         B: 'draconicevolution:draconium_ingot',
-        C: 'aoa3:jade',
+        C: 'thaumaturge:amber',
         D: 'kubejs:stellarium_ingot',
         E: 'divinerpg:hellstone_ingot',
         F: 'divinerpg:torridite_ingot',
@@ -676,7 +610,7 @@ ServerEvents.recipes(event => {
     ], {
         A: 'excessive_utilities:block_of_bedrockium',
         B: 'draconicevolution:draconium_ingot',
-        C: 'aoa3:jade',
+        C: 'thaumaturge:amber',
         D: 'kubejs:stellarium_ingot',
         E: 'divinerpg:hellstone_ingot',
         F: 'divinerpg:torridite_ingot',
@@ -710,7 +644,7 @@ ServerEvents.recipes(event => {
         B: 'naturesaura:gold_powder',
         C: 'extendedcrafting:crystaltine_ingot',
         D: 'mekanism:ingot_refined_glowstone',
-        E: 'voidminersremastered:citrinetine_block',
+        E: 'envirocore:kyronite',
         F: 'enderio:void_chassis',
         G: 'immersiveengineering:component_steel',
         H: 'industrialforegoing:machine_frame_supreme',
@@ -798,7 +732,7 @@ ServerEvents.recipes(event => {
         'AabDADbaA'
     ], {
         A: 'kubejs:void_sculk',
-        B: 'primalmagick:essence_cluster_void',
+        B: aspect('perditio'),
         C: 'astral_dimension:astranite_ingot',
         D: 'astral_dimension:void_shards',
         E: 'botania:rune_pride',
@@ -849,7 +783,7 @@ ServerEvents.recipes(event => {
         'DED',
         'ABC'
     ], {
-        A: withComponents('productivebees:configurable_honeycomb', { 'productivebees:bee_type': 'productivebees:magentite' }),
+        A: 'kubejs:magentite_comb',
         B: 'draconicevolution:draconium_core',
         C: 'projectexpansion:white_fuel',
         D: 'kubejs:law_ingot',
@@ -951,7 +885,7 @@ ServerEvents.recipes(event => {
         A: 'biomesoplenty:null_block',
         B: singularity('emerald'),
         C: 'gtceu:chaos_infused_ingot',
-        D: 'productivebees:honey_treat',
+        D: 'forestry:royal_jelly',
         E: singularity('iron'),
         F: 'kubejs:modular_ingot',
         G: singularity('lapis'),
@@ -982,7 +916,7 @@ ServerEvents.recipes(event => {
         f: singularity('awakened_supremium'),
         g: singularity('gold'),
         h: 'actuallyadditions:empowered_enori_crystal_block',
-        i: 'primalmagick:mana_singularity',
+        i: 'ars_nouveau:source_gem',
         j: 'draconicevolution:chaotic_core',
         k: 'minecraft:resin_bricks',
         l: 'naturesaura:infused_iron',
@@ -1044,7 +978,7 @@ ServerEvents.recipes(event => {
         H: 'nuclearcraft:fusion_reactor_connector',
         O: 'draconicevolution:chaotic_crafting_injector',
         R: 'enderio:weather_crystal',
-        S: 'voidminersremastered:ultimate_frame',
+        S: 'envirocore:xerothium_frame',
         T: 'gtceu:chaos_infused_frame',
         B: 'excessive_utilities:unstable_ingot'
     })
@@ -1058,7 +992,7 @@ ServerEvents.recipes(event => {
     ], {
         A: 'enderio:dark_steel_ingot',
         B: 'divinerpg:anthracite',
-        C: 'primalmagick:marble_hallowed',
+        C: 'astralsorcery:marble_raw',
         D: 'malum:runewood_planks',
         E: 'malum:sacred_spirit'
     })
@@ -1109,10 +1043,10 @@ ServerEvents.recipes(event => {
         'BCB',
         'ADA'
     ], {
-        A: 'aoa3:ghostly_powder',
+        A: 'iceandfire:ectoplasm',
         B: withComponents('astralsorcery:lumen_crystal', { 'astralsorcery:lumen': 'astralsorcery:prismatic' }),
         C: 'gtceu:good_electronic_circuit',
-        D: 'aoa3:warlock_gem'
+        D: 'divinerpg:bloodgem'
     })
 
     combination('glint_and_gold', 'gaiadimension:glint_and_gold', 'gaiadimension:keystone_block', [
@@ -1134,7 +1068,7 @@ ServerEvents.recipes(event => {
         'ABA',
         'ACA'
     ], {
-        A: 'aoa3:ghastly_ingot',
+        A: 'twilightforest:wrought_iron_bar',
         B: 'gtceu:gtna_chronomatic_glass_ingot',
         C: 'auroral:shimmersteel_ingot'
     })
@@ -1160,7 +1094,7 @@ ServerEvents.recipes(event => {
         H: 'malum:block_of_grim_talc',
         I: 'actuallyadditions:empowered_emeradic_crystal',
         J: 'astralsorcery:dynamism_gem_night',
-        K: 'primalmagick:hexium_ingot',
+        K: 'excessive_utilities:demon_ingot',
         L: 'nuclearcraft:fuel_berkelium_heb_248',
         M: 'gaiadimension:hot_dust',
         N: 'naturesaura:infused_iron',
@@ -1179,7 +1113,7 @@ ServerEvents.recipes(event => {
         a: singularity('eden'),
         b: singularity('desh'),
         c: singularity('bronze'),
-        d: 'primalmagick:primalite_ingot',
+        d: 'excessive_utilities:demon_ingot',
         e: 'astralsorcery:dynamism_gem_day',
         f: 'nuclearcraft:fuel_curium_hecm_243',
         g: 'ars_nouveau:manipulation_essence',
@@ -1224,9 +1158,9 @@ ServerEvents.recipes(event => {
         T: 'gaiadimension:white_opal',
         U: 'mekanism:alloy_reinforced',
         V: attunedCrystal('bootes'),
-        W: 'aoa3:runium_chunk',
+        W: 'actuallyadditions:black_quartz',
         X: 'cataclysm:witherite_ingot',
-        Y: 'aoa3:cooked_charger_shank',
+        Y: 'minecraft:cooked_beef',
         Z: attunedCrystal('pelotrio'),
         a: 'industrialforegoing:sludge_bucket',
         b: attunedCrystal('vicio'),
@@ -1292,16 +1226,4 @@ ServerEvents.recipes(event => {
         F: 'divinerpg:eden_heart'
     })
 
-    combination('hallowed_marble', 'primalmagick:marble_hallowed', 'astralsorcery:marble_raw', [
-        'primalmagick:hallowsteel_nugget',
-        'primalmagick:hallowsteel_nugget',
-        'primalmagick:hallowsteel_ingot',
-        'primalmagick:hallowsteel_ingot',
-        'primalmagick:hallowood_sapling',
-        'primalmagick:hallowood_sapling',
-        'primalmagick:rune_hallowed',
-        'primalmagick:rune_hallowed',
-        'primalmagick:essence_cluster_hallowed',
-        'primalmagick:essence_cluster_hallowed'
-    ], 100000)
 })

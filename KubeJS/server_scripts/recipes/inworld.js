@@ -44,7 +44,7 @@ ServerEvents.recipes(event => {
     }],
     block_in: { blocks: ['kubejs:eden_fluid'] },
     contextual: [{ type: 'location', predicate: { biomes: 'gaiadimension:green_agate_jungle' } }],
-    post: [{ type: 'set_item', id: 'aoa3:observing_eye', count: 1 }]
+    post: [{ type: 'set_item', id: 'botania:forest_eye', count: 1 }]
   }).id('modpack:lychee/observing_eye_dawn')
 
   event.custom({

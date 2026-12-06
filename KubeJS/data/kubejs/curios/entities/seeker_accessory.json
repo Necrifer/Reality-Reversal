@@ -1,0 +1,4 @@
+{
+  "entities": ["player"],
+  "slots": ["seeker_accessory"]
+}

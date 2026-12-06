@@ -56,9 +56,9 @@ ServerEvents.recipes(event => {
     IdRemoval('botania:runic_altar/deception')
     IdRemoval('botania:petal_apothecary/orechid_ignem')
     runicAltar('botania:rune_air', ['botania:ender_air_bottle', 'aether:golden_aercloud', 'enderio:cloud_seed_bucket', 'malum:aerial_spirit', 'aether:zanite_gemstone'], 5200);
-    runicAltar('botania:rune_earth', ['mysticalagriculture:prosperity_seed_base', 'cyclic:soil', 'primalmagick:essence_shard_earth', 'mysticalagriculture:earth_agglomeratio', 'minecraft:sculk'], 5200);
+    runicAltar('botania:rune_earth', ['mysticalagriculture:prosperity_seed_base', 'cyclic:soil', { type: 'neoforge:components', items: 'thaumaturge:essentia_crystal', components: { 'thaumaturge:crystal_aspect': { aspect: 'thaumaturge:terra' } }, strict: false }, 'mysticalagriculture:earth_agglomeratio', 'minecraft:sculk'], 5200);
     runicAltar('botania:rune_fire', [blazePrediction, 'ars_nouveau:red_archwood_log', 'twilightforest:fiery_block', 'malum:infernal_spirit', 'gtceu:blaze_bucket'], 5200);
-    runicAltar('botania:rune_water', ['minecraft:water_bucket', 'divinerpg:aquatic_ingot', 'minecraft:heart_of_the_sea', 'primalmagick:essence_shard_sea', 'projecte:evertide_amulet'], 5200);
+    runicAltar('botania:rune_water', ['minecraft:water_bucket', 'divinerpg:aquatic_ingot', 'minecraft:heart_of_the_sea', { type: 'neoforge:components', items: 'thaumaturge:essentia_crystal', components: { 'thaumaturge:crystal_aspect': { aspect: 'thaumaturge:aqua' } }, strict: false }, 'projecte:evertide_amulet'], 5200);
     runicAltar('botania:rune_winter', ['botania:rune_earth', 'botania:rune_water', 'divinerpg:frozen_stone', 'minecraft:blue_ice', undamagedIceRing], 8000);
     runicAltar('botania:rune_autumn', ['botania:rune_air', 'botania:rune_fire', 'malum:soulwood', 'malum:soulwood', 'malum:soulwood', 'spectrum:bottle_of_decay_away'], 10000);
     runicAltar('appliedas:astral_processor', ['appliedas:printed_astral_processor', 'appliedas:printed_astral_processor', 'ae2:logic_processor', 'astralsorcery:liquid_starlight_bucket', 'kubejs:sol_astral_ingot'], 20000)

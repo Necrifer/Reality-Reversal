@@ -1,5 +1,5 @@
 const steelcasing = 'mekanism:steel_casing'
-const twilight = 'aoa3:ghastly_ingot'
+const twilight = 'twilightforest:wrought_iron_bar'
 const steel = '#c:ingots/steel'
 const darksteel = '#c:ingots/dark_steel'
 const iron = '#c:ingots/iron'
@@ -33,7 +33,6 @@ ServerEvents.recipes(event => {
   const idRemoval = [
     'ae2:network/parts/quartz_fiber_part',
     'mysticalagriculture:seed/infusion/starmetal',
-    'productivebees:astralsorcery/starmetal_bee',
     'ae2:network/blocks/inscribers',
     'botania:runic_altar/earth',
     'botania:runic_altar/fire',
@@ -59,7 +58,6 @@ ServerEvents.recipes(event => {
     'projectexpansion:matter_upgrader_1',
     'projectexpansion:matter_upgrader_2',
     'ae2:network/blocks/crystal_processing_charger',
-    'voidminersremastered:rubetine',
     'hostilenetworks:loot_fabricator',
     'divinerpg:shaped/arcana_portal_frame',
     'mysticalagriculture:machine_frame',
@@ -116,7 +114,6 @@ ServerEvents.recipes(event => {
     'matc:imperium_crystal',
     'draconicevolution:components/awakened_core',
     'draconicevolution:components/chaotic_core',
-    'productivebees:draconicevolution/chaos_bee',
     'matc:master_infusion_crystal',
     'mekanism:energy_tablet',
     'astral_dimension:dustandsteelrecipe',
@@ -128,7 +125,6 @@ ServerEvents.recipes(event => {
     'avaritia:neutron_compressor',
     'oritech:crafting/alloy/adamant',
     'minecraft:ender_eye',
-    'productivebees/nests/beehive',
     'dog:cosmic_worm',
     'draconicevolution:crafting_core',
     'mysticalagriculture:infusion_pedestal',
@@ -175,7 +171,6 @@ ServerEvents.recipes(event => {
     'oritech:crafting/core3alt',
     'gtceu:centrifuge/ender_air_separation',
     'nuclearcraft:manufactory/ender_pearl',
-    'productivebees:nests/beehive',
     'cataclysm:flame_eye',
     'toomanyrecipeviewers:/cataclysm/flame_eye',
     // Mech Eye is puzzle-only (see rr_mech_eye_puzzle.js)
@@ -190,7 +185,7 @@ ServerEvents.recipes(event => {
     type: 'minecraft:crafting_shaped',
   },
   'minecraft:flower_pot',
-  'aoa3:ghastly_ingot'
+  twilight
 )
 //Todo: Split this whole chunky mess of removal recipes below and above into another script later.
   function replace(result, oldInput, newInput){
@@ -201,10 +196,6 @@ ServerEvents.recipes(event => {
     replace('gtceu:hv_extractor', 'gtceu:tempered_glass', 'enderio:clear_glass')
     replace('gtceu:hv_extractor', 'gtceu:gold_single_cable', 'gtceu:gold_single_wire')
     replace('nuclearcraft:actuator', 'minecraft:copper_ingot', '#c:plates/copper')
-    replace('productivebees:bottler', iron, twilight)
-    replace('productivebees:gene_indexer', iron, twilight)
-    replace('productivebees:catcher', iron, twilight)
-    replace('productivebees:catcher', 'minecraft:dispenser', 'actuallyadditions:dropper')
     replace('mekanism:laser','mekanism:alloy_reinforced', 'actuallyadditions:empowered_diamatine_crystal')
     replace('mna:resonating_lump', 'minecraft:glow_lichen', 'kubejs:stellarium_ingot')
     replace('gtceu:hv_electric_motor', 'gtceu:magnetic_steel_rod', '#c:rods/steel')
@@ -225,11 +216,6 @@ ServerEvents.recipes(event => {
     replace('minecraft:blast_furnace', iron, steel)
     replace('nuclearcraft:motor', 'minecraft:gold_nugget', 'malum:hallowed_gold_ingot')
     replace('nuclearcraft:motor', iron, darksteel)
-    replace('productivebees:nest_locator', "minecraft:iron_bars", 'enderio:dark_steel_bars')
-    replace('productivebees:nest_locator', 'minecraft:gold_nugget', 'malum:hallowed_gold_nugget')
-    replace('productivebees:incubator', iron, twilight)
-    replace('productivebees:incubator', "minecraft:hay_block", 'botania:pure_daisy')
-    replace('productivebees:gene_indexer', 'minecraft:comparator', 'actuallyadditions:empowered_restonia_crystal')
     replace('ae2:me_p2p_tunnel', iron, twilight)
     replace('mining_dimension:teleporter', '#minecraft:planks', 'cyclic:eye_redstone')
     replace('minecraft:crafter', iron, darksteel)
@@ -258,7 +244,7 @@ ServerEvents.recipes(event => {
     replace('ae2:chest', 'minecraft:copper_ingot', 'enderio:dark_bimetal_gear')
     replace('ae2:basic_card', iron, twilight)
     replace('draconicevolution:energy_pylon', 'minecraft:emerald', 'mysticalagriculture:emerald_seeds')
-    replace('draconicevolution:energy_pylon', 'minecraft:diamond', 'primalmagick:energized_diamond')
+    replace('draconicevolution:energy_pylon', 'minecraft:diamond', 'botania:mana_diamond')
     replace('ae2:wireless_booster', iron, twilight)
     replace('actuallyadditions:atomic_reconstructor', 'minecraft:redstone', 'mekanism:enriched_redstone')
     replace('actuallyadditions:atomic_reconstructor', 'minecraft:iron_ingot', '#c:ingots/steel')
@@ -299,7 +285,6 @@ ServerEvents.recipes(event => {
     replace('gtceu:hv_lathe', '#gtceu:circuits/hv', '#gtceu:circuits/lv')
     replace('gtceu:hv_laser_engraver', '#gtceu:circuits/hv', '#gtceu:circuits/lv')
     replace('gtceu:hv_distillery', '#gtceu:circuits/hv', '#gtceu:circuits/lv')
-    replace('primalmagick:quartz_nugget', 'minecraft:quartz', 'actuallyadditions:ethetic_green_block')
     replace('packagedauto:package_component', 'minecraft:gold_ingot', twilight)
     replace('mekanism:elite_fluid_tank', iron, '#c:ingots/end_steel')
     replace('ae2:item_cell_housing', 'redstone', 'excessive_utilities:eye_of_redstone')
@@ -314,7 +299,6 @@ ServerEvents.recipes(event => {
     replace('industrialforegoing:machine_frame_pity', "minecraft:redstone_block", 'mekanism:steel_casing')
     replace('nuclearcraft:empty_heat_sink', 'minecraft:bucket', 'rftoolsbase:machine_frame')
     replace('industrialforegoing:fluid_extractor', iron, darksteel)
-    replace('primalmagick:mundane_wand', '#c:rods/wooden', 'malum:hallowed_gold_ingot')
     replace('refinedstorage:machine_casing', '#c:stones', 'bigreactors:anglesite_crystal')
     replace('gtceu:hv_emitter', '#gtceu:circuits/hv', '#gtceu:circuits/lv')
     replace('gtceu:vacuum_freezer', '#gtceu:circuits/ev', '#gtceu:circuits/lv')
@@ -347,11 +331,6 @@ const shapelessCrafting = [
       inputs: ['minecraft:flint', darksteel]
     },
     {
-      id: 'modpack:wizard_wand_gem',
-      output: 'primalmagick:wizard_wand_gem_item',
-      inputs: ['#primalmagick:essences/terrestrial_crystals', 'minecraft:diamond']
-    },
-    {
       id: 'modpack:glass_tube',
       output: 'gtceu:glass_tube',
       inputs: ['enderio:clear_glass', 'enderio:clear_glass', 'enderio:clear_glass']
@@ -374,111 +353,11 @@ const shapelessCrafting = [
     {
       id: 'modpack:ars_nouveau/novice_spell_book',
       output: 'ars_nouveau:novice_spell_book',
-      inputs: ['malum:soulwood_log', 'botania:rune_fire', 'primalmagick:essence_cluster_hallowed']
+      inputs: ['malum:soulwood_log', 'botania:rune_fire', 'thaumaturge:essentia_crystal']
     },
     {id: 'modpack:divinerpg/divine_rock',
     output: 'divinerpg:divine_rock',
     inputs: ['divinerpg:arcanite_stone', 'divinerpg:eden_chunk', 'astralsorcery:starmetal_ingot']
-    },
-    {
-      id: 'modpack:primalmagick/earth_rune',
-      output: 'primalmagick:rune_earth',
-      inputs: ['botania:rune_earth']
-    },
-    {
-      id: 'modpack:primalmagick/sea_rune',
-      output: 'primalmagick:rune_sea',
-      inputs: ['botania:rune_water']
-    },
-    {
-      id: 'modpack:primalmagick/sun_rune',
-      output: 'primalmagick:rune_sun',
-      inputs: ['botania:rune_fire']
-    },
-    {
-      id: 'modpack:primalmagick/sky_rune',
-      output: 'primalmagick:rune_sky',
-      inputs: ['botania:rune_air']
-    },
-    {
-      id: 'modpack:primalmagick/moon_rune',
-      output: 'primalmagick:rune_moon',
-      inputs: ['spectrum:moonstone_shard']
-    },
-    {
-      id: 'modpack:primalmagick/blood_rune',
-      output: 'primalmagick:rune_blood',
-      inputs: ['divinerpg:bloodgem']
-    },
-    {
-      id: 'modpack:primalmagick/infernal_rune',
-      output: 'primalmagick:rune_infernal',
-      inputs: ['malum:blazing_quartz_fragment']
-    },
-    {
-      id: 'modpack:primalmagick/void_rune',
-      output: 'primalmagick:rune_void',
-      inputs: ['astral_dimension:void_gem']
-    },
-    {
-      id: 'modpack:primalmagick/hallowed_rune',
-      output: 'primalmagick:rune_hallowed',
-      inputs: ['botania:quartz_sunny']
-    },
-    {
-      id: 'modpack:primalmagick/absorb_rune',
-      output: 'primalmagick:rune_absorb',
-      inputs: ['botania:rune_gluttony']
-    },
-    {
-      id: 'modpack:primalmagick/dispel_rune',
-      output: 'primalmagick:rune_dispel',
-      inputs: ['botania:rune_winter']
-    },
-    {
-      id: 'modpack:primalmagick/project_rune',
-      output: 'primalmagick:rune_project',
-      inputs: ['botania:rune_summer']
-    },
-    {
-      id: 'modpack:primalmagick/summon_rune',
-      output: 'primalmagick:rune_summon',
-      inputs: ['primalmagick:ritual_altar']
-    },
-    {
-      id: 'modpack:primalmagick/area_rune',
-      output: 'primalmagick:rune_area',
-      inputs: ['malum:runewood_totem_base']
-    },
-    {
-      id: 'modpack:primalmagick/creature_rune',
-      output: 'primalmagick:rune_creature',
-      inputs: ['minecraft:porkchop']
-    },
-    {
-      id: 'modpack:primalmagick/item_rune',
-      output: 'primalmagick:rune_item',
-      inputs: ['minecraft:stone_slab']
-    },
-    {
-      id: 'modpack:primalmagick/self_rune',
-      output: 'primalmagick:rune_self',
-      inputs: ['spectrum:semi_permeable_glass']
-    },
-    {
-      id: 'modpack:primalmagick/insight_rune',
-      output: 'primalmagick:rune_insight',
-      inputs: ['botania:rune_mana']
-    },
-    {
-      id: 'modpack:primalmagick/power_rune',
-      output: 'primalmagick:rune_power',
-      inputs: ['aoa3:energy_rune']
-    },
-    {
-      id: 'modpack:primalmagick/grace_rune',
-      output: 'primalmagick:rune_grace',
-      inputs: ['cyclic:candle_peace']
     },
     {
       id: 'modpack:moonstone_block',
@@ -555,42 +434,6 @@ const shapedCrafting = [
       C: 'astralsorcery:stardust',
       D: 'divinerpg:eden_heart'
     }
-  },
-  {
-    id: 'modpack:unattuned_rune',
-    output: 'primalmagick:rune_unattuned',
-    pattern: ['AAA', 'ABA', 'AAA'],
-    keys: {
-      A: 'primalmagick:marble_raw',
-      B: 'twilightforest:castle_brick'
-    }
-  },
-  {
-    id: 'modpack:smoked_marble',
-    output: 'primalmagick:marble_smoked',
-    pattern: ['BBB', 'BAB', 'BBB'],
-    keys: {
-      A: 'immersiveengineering:coal_coke',
-      B: 'primalmagick:marble_raw'
-    }
-  },
-  {
-    id: 'modpack:purpur_wand_core',
-    output: 'primalmagick:purpur_wand_core_item',
-    pattern: ['AB ', 'BA ', '   '],
-    keys: {
-      A: 'astral_dimension:void_gem',
-      B: 'minecraft:purpur_block'
-    }
-  },
-  {
-    id: 'modpack:obsidian_staff_core',
-    output: 'primalmagick:obsidian_staff_core_item',
-    pattern: [' AB', 'ABA', 'BA '],
-    keys: {
-      A: 'primalmagick:essence_shard_earth',
-      B: 'cyclic:gem_obsidian'
-    },
   },
   {
     id: 'modpack:beehive',

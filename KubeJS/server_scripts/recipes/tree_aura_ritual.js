@@ -19,7 +19,7 @@ const records = [
       [
         "dirt",
         "mysticalagriculture:supremium_essence",
-        "aoa3:ghastly_ingot"
+        "twilightforest:wrought_iron_bar"
       ],
       "oak_sapling",
       200

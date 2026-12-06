@@ -81,7 +81,7 @@ const records = [
             "item": "industrialforegoing:pink_slime"
           },
           {
-            "item": "aoa3:ghastly_ingot"
+            "item": "twilightforest:wrought_iron_bar"
           }
         ],
         "inputFluid": {
@@ -118,7 +118,7 @@ const records = [
             "item": "minecraft:dirt"
           },
           {
-            "item": "aoa3:ghastly_ingot"
+            "item": "twilightforest:wrought_iron_bar"
           },
           {
             "item": "botania:manasteel_ingot"

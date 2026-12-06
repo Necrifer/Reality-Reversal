@@ -1,0 +1,594 @@
+{
+  "frames": [
+    {
+      "id": "rr_seeker_force_of_ruin",
+      "items": [
+        "kubejs:force_of_ruin"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#C9B79C",
+        "#7A6450",
+        "#2A231C"
+      ],
+      "dividerLineColor": "#C9B79C",
+      "specialEffect": "white_dust",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_ash",
+      "items": [
+        "kubejs:force_of_ash"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#FF8A3D",
+        "#9E3418",
+        "#371208"
+      ],
+      "dividerLineColor": "#FF8A3D",
+      "specialEffect": "cinder",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_tides",
+      "items": [
+        "kubejs:force_of_tides"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#4FD8D2",
+        "#2471A8",
+        "#0C273A"
+      ],
+      "dividerLineColor": "#4FD8D2",
+      "specialEffect": "bubbles",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_hours",
+      "items": [
+        "kubejs:force_of_hours"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#F4C95A",
+        "#B57E2C",
+        "#3F2C0F"
+      ],
+      "dividerLineColor": "#F4C95A",
+      "specialEffect": "spiral",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_the_void",
+      "items": [
+        "kubejs:force_of_the_void"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#A27BFF",
+        "#40206E",
+        "#160B26"
+      ],
+      "dividerLineColor": "#A27BFF",
+      "specialEffect": "nebula",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_wishes",
+      "items": [
+        "kubejs:force_of_wishes"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#C4B2FF",
+        "#FFE9A8",
+        "#59513A"
+      ],
+      "dividerLineColor": "#C4B2FF",
+      "specialEffect": "floating_stars",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_the_depths",
+      "items": [
+        "kubejs:force_of_the_depths"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#3F86D0",
+        "#173E6A",
+        "#081525"
+      ],
+      "dividerLineColor": "#3F86D0",
+      "specialEffect": "ripples",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_the_wilds",
+      "items": [
+        "kubejs:force_of_the_wilds"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#7FDA55",
+        "#33772D",
+        "#11290F"
+      ],
+      "dividerLineColor": "#7FDA55",
+      "specialEffect": "fireflies",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_the_nether",
+      "items": [
+        "kubejs:force_of_the_nether"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#F05A48",
+        "#7A2020",
+        "#2A0B0B"
+      ],
+      "dividerLineColor": "#F05A48",
+      "specialEffect": "eruption",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_the_end",
+      "items": [
+        "kubejs:force_of_the_end"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#E6DDA8",
+        "#9A78D0",
+        "#352A48"
+      ],
+      "dividerLineColor": "#E6DDA8",
+      "specialEffect": "moondust",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_the_timberlands",
+      "items": [
+        "kubejs:force_of_the_timberlands"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#C4945A",
+        "#66853A",
+        "#232E14"
+      ],
+      "dividerLineColor": "#C4945A",
+      "specialEffect": "fireflies_2",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_stone",
+      "items": [
+        "kubejs:force_of_stone"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#BDBDBD",
+        "#66666E",
+        "#232326"
+      ],
+      "dividerLineColor": "#BDBDBD",
+      "specialEffect": "metal_shining_2",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_frost",
+      "items": [
+        "kubejs:force_of_frost"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#D8F6FF",
+        "#79BDEE",
+        "#2A4253"
+      ],
+      "dividerLineColor": "#D8F6FF",
+      "specialEffect": "snowfall",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_the_seas",
+      "items": [
+        "kubejs:force_of_the_seas"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#5ADBCF",
+        "#2A6C9A",
+        "#0E2535"
+      ],
+      "dividerLineColor": "#5ADBCF",
+      "specialEffect": "bubbles",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_matter",
+      "items": [
+        "kubejs:force_of_matter"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#8CE8AA",
+        "#40987A",
+        "#16352A"
+      ],
+      "dividerLineColor": "#8CE8AA",
+      "specialEffect": "crystals",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_the_cosmos",
+      "items": [
+        "kubejs:force_of_the_cosmos"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#8090FF",
+        "#2A3080",
+        "#0E102C"
+      ],
+      "dividerLineColor": "#8090FF",
+      "specialEffect": "stars",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_force_of_the_abstract",
+      "items": [
+        "kubejs:force_of_the_abstract"
+      ],
+      "priority": 20,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#FFA4DC",
+        "#8A5AFF",
+        "#301F59"
+      ],
+      "dividerLineColor": "#FFA4DC",
+      "specialEffect": "prism",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_soul_of_horizons",
+      "items": [
+        "kubejs:soul_of_horizons"
+      ],
+      "priority": 30,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#7FDA55",
+        "#5ADBCF",
+        "#F05A48"
+      ],
+      "dividerLineColor": "#7FDA55",
+      "specialEffect": "wisps",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_soul_of_the_bladesworn",
+      "items": [
+        "kubejs:soul_of_the_bladesworn"
+      ],
+      "priority": 30,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#FF6A55",
+        "#FFD6A8",
+        "#A02828"
+      ],
+      "dividerLineColor": "#FF6A55",
+      "specialEffect": "steel_shining",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_soul_of_the_farsight",
+      "items": [
+        "kubejs:soul_of_the_farsight"
+      ],
+      "priority": 30,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#8CE88C",
+        "#F4F4A8",
+        "#339966"
+      ],
+      "dividerLineColor": "#8CE88C",
+      "specialEffect": "searchlights",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_soul_of_the_invoker",
+      "items": [
+        "kubejs:soul_of_the_invoker"
+      ],
+      "priority": 30,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#A27BFF",
+        "#66D6FF",
+        "#FF85E6"
+      ],
+      "dividerLineColor": "#A27BFF",
+      "specialEffect": "magic_orbs",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_soul_of_the_bulwark",
+      "items": [
+        "kubejs:soul_of_the_bulwark"
+      ],
+      "priority": 30,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#CDD5E4",
+        "#7888A8",
+        "#F4D886"
+      ],
+      "dividerLineColor": "#CDD5E4",
+      "specialEffect": "shield",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_soul_of_the_wayfarer",
+      "items": [
+        "kubejs:soul_of_the_wayfarer"
+      ],
+      "priority": 30,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#F4D886",
+        "#8CD8FF",
+        "#FFFFFF"
+      ],
+      "dividerLineColor": "#F4D886",
+      "specialEffect": "speed_lines",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_soul_of_the_skybound",
+      "items": [
+        "kubejs:soul_of_the_skybound"
+      ],
+      "priority": 30,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#C8EEFF",
+        "#FFFFFF",
+        "#8CB2FF"
+      ],
+      "dividerLineColor": "#C8EEFF",
+      "specialEffect": "aurora",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_soul_of_the_delver",
+      "items": [
+        "kubejs:soul_of_the_delver"
+      ],
+      "priority": 30,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#C4945A",
+        "#FFC855",
+        "#6E5638"
+      ],
+      "dividerLineColor": "#C4945A",
+      "specialEffect": "crystals",
+      "showRating": false
+    },
+    {
+      "id": "rr_seeker_soul_of_the_worlds",
+      "items": [
+        "kubejs:soul_of_the_worlds"
+      ],
+      "priority": 40,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#FF8A3D",
+        "#4FD8D2",
+        "#F4C95A"
+      ],
+      "dividerLineColor": "#FF8A3D",
+      "specialEffect": "galaxy",
+      "showRating": false,
+      "texture": "tooltipoverhaul:textures/overlay/angelical_frame.png"
+    },
+    {
+      "id": "rr_seeker_soul_of_conquest",
+      "items": [
+        "kubejs:soul_of_conquest"
+      ],
+      "priority": 40,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#FF4646",
+        "#FFD855",
+        "#A02828"
+      ],
+      "dividerLineColor": "#FF4646",
+      "specialEffect": "blasts",
+      "showRating": false,
+      "texture": "tooltipoverhaul:textures/overlay/angelical_frame.png"
+    },
+    {
+      "id": "rr_seeker_soul_of_the_pilgrim",
+      "items": [
+        "kubejs:soul_of_the_pilgrim"
+      ],
+      "priority": 40,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#F4D886",
+        "#C8EEFF",
+        "#7FDA55"
+      ],
+      "dividerLineColor": "#F4D886",
+      "specialEffect": "sunbeams",
+      "showRating": false,
+      "texture": "tooltipoverhaul:textures/overlay/angelical_frame.png"
+    },
+    {
+      "id": "rr_seeker_soul_of_the_seeker",
+      "items": [
+        "kubejs:soul_of_the_seeker"
+      ],
+      "priority": 40,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#FFEDB0",
+        "#FFC855",
+        "#FFFFFF"
+      ],
+      "dividerLineColor": "#FFEDB0",
+      "specialEffect": "rim_light",
+      "showRating": false,
+      "texture": "tooltipoverhaul:textures/overlay/angelical_frame.png"
+    },
+    {
+      "id": "rr_seeker_soul_of_the_sciences",
+      "items": [
+        "kubejs:soul_of_the_sciences"
+      ],
+      "priority": 40,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#8CE8AA",
+        "#8090FF",
+        "#FFA4DC"
+      ],
+      "dividerLineColor": "#8CE8AA",
+      "specialEffect": "matrix",
+      "showRating": false,
+      "texture": "tooltipoverhaul:textures/overlay/angelical_frame.png"
+    },
+    {
+      "id": "rr_seeker_soul_of_the_one",
+      "items": [
+        "kubejs:soul_of_the_one"
+      ],
+      "priority": 60,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#8CBFE6",
+        "#66A640",
+        "#FF731A"
+      ],
+      "dividerLineColor": "#8CBFE6",
+      "specialEffect": "astral",
+      "showRating": false,
+      "texture": "tooltipoverhaul:textures/overlay/king_frame.png",
+      "vignettes": [
+        "(ellipse, bottom_middle, #80FF731A, 0.6, 0, -39)"
+      ]
+    },
+    {
+      "id": "rr_seeker_heralds_hunger",
+      "items": [
+        "kubejs:heralds_hunger"
+      ],
+      "priority": 45,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#EDEBE6",
+        "#6B5A7A",
+        "#2A1A2E"
+      ],
+      "dividerLineColor": "#EDEBE6",
+      "specialEffect": "echo",
+      "showRating": false,
+      "texture": "tooltipoverhaul:textures/overlay/diamond_frame.png"
+    },
+    {
+      "id": "rr_seeker_the_first_prayer",
+      "items": [
+        "kubejs:the_first_prayer"
+      ],
+      "priority": 45,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#FFEDB0",
+        "#FFC855",
+        "#FFFFFF"
+      ],
+      "dividerLineColor": "#FFEDB0",
+      "specialEffect": "sunbeams",
+      "showRating": false,
+      "texture": "tooltipoverhaul:textures/overlay/diamond_frame.png"
+    },
+    {
+      "id": "rr_seeker_crest_of_the_answered",
+      "items": [
+        "kubejs:crest_of_the_answered"
+      ],
+      "priority": 45,
+      "gradientType": "custom",
+      "borderType": "gradient",
+      "gradientColors": [
+        "#FFC855",
+        "#EDEBE6",
+        "#8A7A9E"
+      ],
+      "dividerLineColor": "#FFC855",
+      "specialEffect": "metal_shining",
+      "showRating": false,
+      "texture": "tooltipoverhaul:textures/overlay/diamond_frame.png"
+    }
+  ]
+}

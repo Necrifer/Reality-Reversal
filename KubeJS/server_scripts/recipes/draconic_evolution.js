@@ -17,7 +17,7 @@ ServerEvents.recipes(event => {
   const JSON_OPS = RegistryOps.create(JsonOps.INSTANCE, event.registries.access())
 
   // Parse ingredient/item JSON with Minecraft's own codecs, so component matching
-  // (neoforge:components, productivebees:component) and result components are kept exactly.
+  // (neoforge:components) and result components are kept exactly.
   function parseWith(codec, json) {
     return codec.parse(JSON_OPS, JsonParser.parseString(JSON.stringify(json))).getOrThrow()
   }
@@ -28,10 +28,6 @@ ServerEvents.recipes(event => {
   function singularity(id) {
     return exactFusion({type: 'neoforge:components', items: 'extendedcrafting:singularity',
       components: {'extendedcrafting:singularity_id': id}, strict: true})
-  }
-  function beeEgg(beeType) {
-    return {type: 'productivebees:component', items: 'productivebees:spawn_egg_configurable_bee',
-      components: {'minecraft:entity_data': {type: beeType, id: 'productivebees:configurable_bee'}}}
   }
 // JSON metadata are, eternally, the worst things to code for.
 // What even is happening above, I don't even know anymore.
@@ -56,12 +52,10 @@ ServerEvents.recipes(event => {
     'extendedcompressor:extended_compressor', 'gtceu:taint_ingot', 'gtceu:taint_ingot', 'gtceu:hv_compressor'
   ], 'avaritia:neutron_compressor', 'draconium', 1000000)
 
-  // Fire Dragonsteel Block x5
-  var fireDragonsteelComb = exactFusion({type: 'neoforge:components', items: 'productivebees:configurable_comb',
-    components: {'productivebees:bee_type': 'productivebees:fire_dragonsteel'}, strict: true})
+  // Fire Dragonsteel Block x5 (Fire Dragonsteel comb from the custom Forestry bee, bees/forestry_bees.js)
   dragon('draconicevolution:awakened_draconium_block', [
     'draconicevolution:wyvern_core', 'malum:living_flesh', 'draconicevolution:wyvern_core',
-    fireDragonsteelComb, fireDragonsteelComb, 'gtceu:hot_silicon_ingot', 'botania:rune_fire', 'botania:rune_summer'
+    'kubejs:fire_dragonsteel_comb', 'kubejs:fire_dragonsteel_comb', 'gtceu:hot_silicon_ingot', 'botania:rune_fire', 'botania:rune_summer'
   ], Item.of('iceandfire:dragonsteel_fire_block', 5), 'wyvern', 3000000)
 
   // Awakened Crafting Injector
@@ -71,21 +65,12 @@ ServerEvents.recipes(event => {
     'mysticalagriculture:dragon_egg_essence', 'mysticalagriculture:dragon_egg_essence'
   ], 'draconicevolution:awakened_crafting_injector', 'wyvern', 3000000)
 
-  // Awakened bee egg -> Chaos bee egg
-  dragon(exact(beeEgg('productivebees:awakened')), [
-    'draconicevolution:awakened_core', 'draconicevolution:draconic_energy_core', 'draconicevolution:awakened_core',
-    'draconicevolution:draconic_energy_core', 'draconicevolution:medium_chaos_frag', 'kubejs:seeneyes2',
-    singularity('extendedcrafting:draconium'),
-    exactFusion({type: 'productivebees:component', items: 'productivebees:configurable_honeycomb',
-      components: {'productivebees:bee_type': 'productivebees:awakened'}}),
-    'mysticalagriculture:awakened_draconium_essence', 'gtceu:taint_ingot'
-  ], stack({id: 'productivebees:spawn_egg_configurable_bee', count: 1,
-    components: {'minecraft:entity_data': {type: 'productivebees:chaos', id: 'productivebees:configurable_bee'}}}),
-  'draconic', 10000000)
+  // (The old Awakened bee egg -> Chaos bee egg fusion is now a Forestry mutation: Awakened x Draconium over a
+  // Chaos Infused block, see bees/forestry_bees.js and the 'chaos' entry in startup_scripts/bees/bee_table.js.)
 
   // Witherite Block x6
   dragon('cataclysm:witherite_block', [
-    'minecraft:wither_rose', 'aoa3:wither_rune', 'minecraft:wither_rose', 'aoa3:wither_rune', 'kubejs:seeneyes2',
+    'minecraft:wither_rose', 'minecraft:wither_skeleton_skull', 'minecraft:wither_rose', 'minecraft:wither_skeleton_skull', 'kubejs:seeneyes2',
     'gtceu:chaos_infused_ingot', 'gtceu:chaos_infused_ingot', 'astralsorcery:vivid_powder', 'astralsorcery:vivid_powder',
     'gtceu:nether_star_lens', 'gtceu:nether_star_lens', 'kubejs:seeneyes2', 'kubejs:seeneyes2'
   ], Item.of('cataclysm:witherite_block', 6), 'draconic', 10000000)
@@ -94,7 +79,7 @@ ServerEvents.recipes(event => {
   dragon('draconicevolution:large_chaos_frag', [
     'draconicevolution:awakened_core', 'botania:black_hole_talisman', 'nuclearcraft:fuel_californium_lecf_249',
     'draconicevolution:chaos_shard', 'iceandfire:dragonsteel_lightning_block', 'iceandfire:dragonsteel_ice_block',
-    'iceandfire:dragonsteel_fire_block', 'projecte:black_hole_band', 'primalmagick:ambrosia_supreme_void'
+    'iceandfire:dragonsteel_fire_block', 'projecte:black_hole_band', 'aether:ambrosium_block'
   ], 'kubejs:chaos_infused', 'draconic', 10000000)
 
   // Disabled: Chaos bee egg -> Fire Dragonsteel bee egg (kept from the original file, not registered)
@@ -102,7 +87,7 @@ ServerEvents.recipes(event => {
   //   'draconicevolution:awakened_core', 'botania:black_hole_talisman', 'draconicevolution:awakened_core',
   //   'nuclearcraft:fuel_californium_lecf_249', 'draconicevolution:chaos_shard', 'iceandfire:dragonsteel_lightning_block',
   //   'iceandfire:dragonsteel_ice_block', 'iceandfire:dragonsteel_fire_block', 'projecte:black_hole_band',
-  //   'primalmagick:ambrosia_supreme_void'
+  //   'aether:ambrosium_block'
   // ], stack({id: 'productivebees:spawn_egg_configurable_bee', count: 1,
   //   components: {'minecraft:entity_data': {type: 'productivebees:fire_dragonsteel', id: 'productivebees:configurable_bee'}}}),
   // 'draconic', 10000000)

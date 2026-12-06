@@ -4,7 +4,7 @@
 // of different aspects; bowl and flint are returned), so replaceInput cannot change it.
 // It is replaced with a shapeless recipe that uses kubejs:eyes4 instead of redstone. The
 // "3 different aspects" rule is kept by the modifyRecipeResult check below.
-var SALIS_RESULT_KEY = 'rr_salis_mundus'
+let SALIS_RESULT_KEY = 'rr_salis_mundus'
 
 ServerEvents.recipes(event => {
     function idRemoval (idremove){
@@ -26,13 +26,13 @@ ServerEvents.modifyRecipeResult(SALIS_RESULT_KEY, event => {
     const ItemStack = Java.loadClass('net.minecraft.world.item.ItemStack')
     const CRYSTAL_ASPECT = Java.loadClass('com.leclowndu93150.thaumaturge.registry.TTDataComponents').CRYSTAL_ASPECT.get()
     const seen = {}
-    var count = 0
-    for (var i = 0; i < event.grid.size(); i++) {
-        var stack = event.grid.getItem(i)
+    let count = 0
+    for (let i = 0; i < event.grid.size(); i++) {
+        let stack = event.grid.getItem(i)
         if (stack.isEmpty() || stack.getId() != 'thaumaturge:essentia_crystal') continue
-        var aspect = stack.get(CRYSTAL_ASPECT)
+        let aspect = stack.get(CRYSTAL_ASPECT)
         if (aspect == null) return event.success(ItemStack.EMPTY)
-        var key = String(aspect.aspect().getKey().location())
+        let key = String(aspect.aspect().getKey().location())
         if (seen[key]) return event.success(ItemStack.EMPTY)
         seen[key] = true
         count++
