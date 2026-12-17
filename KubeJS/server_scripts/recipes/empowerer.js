@@ -1,6 +1,8 @@
 ServerEvents.recipes(event => {
+// The empowering schema takes (result, base, modifiers). The port passed the base first, which turned
+// chassis into basic plates and imperium farmland into dirt (fixed 2026-12-12).
 function empower(catalyst, output, input, rft, hexa, seconds){
-  return event.recipes.actuallyadditions.empowering(catalyst, output, input)
+  return event.recipes.actuallyadditions.empowering(output, catalyst, input)
   .energy(rft)
   .color(hexa)
   .time(seconds)

@@ -70,4 +70,11 @@ StartupEvents.registry('item', event => {
   event.create('void_sculk')
     .displayName('Void Containment Sculk mixture')
     .tooltip('A result of another failed experiment.')
+  // Kept from OmniSequence: Transfinite (removed 2026-12-13); textures in kubejs/assets/molecularmanipulator.
+  event.create('star_marrow_seed')
+    .displayName('Star Marrow Seed')
+    .texture('molecularmanipulator:item/star_marrow_seed')
+  event.create('miniature_supernova')
+    .displayName('Miniature Supernova')
+    .texture('molecularmanipulator:item/miniature_supernova')
 })

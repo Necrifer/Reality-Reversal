@@ -71,7 +71,7 @@
     'gtceu:rubber_plate': ['blue'],
     'kubejs:sol_astral_ingot': ['blue', 'gold'],
     'gaiadimension:glint_and_gold': ['blue', 'gold'],
-    'gtceu:gtna_chronomatic_glass_ingot': ['green', 'green'],
+    'gtceu:chronomatic_glass_ingot': ['green', 'green'],
     'spectrum:midnight_aberration': ['green', 'green'],
     'cataclysm:mech_eye': ['green', 'blue'],
     'mmcr:biomic_terraformer_controller': ['green', 'green'],

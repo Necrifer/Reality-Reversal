@@ -13,7 +13,6 @@
   var TooltipColor = Java.loadClass('net.neoforged.neoforge.client.event.RenderTooltipEvent$Color')
   var Component = Java.loadClass('net.minecraft.network.chat.Component')
   var Style = Java.loadClass('net.minecraft.network.chat.Style')
-  var TextColor = Java.loadClass('net.minecraft.network.chat.TextColor')
   var ChatFormatting = Java.loadClass('net.minecraft.ChatFormatting')
   var ResourceLocation = Java.loadClass('net.minecraft.resources.ResourceLocation')
   var BuiltInRegistries = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries')
@@ -32,7 +31,13 @@
   }
   function hex(c) { var s = (c & 0xFFFFFF).toString(16).toUpperCase(); while (s.length < 6) s = '0' + s; return s }
   function hexes(p) { return p.map(hex).join(',') }
-  function colour(c) { return Style.EMPTY.withColor(TextColor.fromRgb(c)) }
+  // KubeJS's type wrappers make Rhino call overloaded methods ambiguous even for exact argument types
+  // (withStyle(Style) vs withStyle(ChatFormatting), Style.withColor(TextColor) vs (ChatFormatting) vs (int)).
+  // Only single-overload methods are used: MutableComponent.withColor(int), setStyle(Style), Style.applyTo(Style),
+  // getSiblings().add(Component) (what append(Component) does inside).
+  function colour(c) { return Component.empty().withColor(c & 0xFFFFFF).getStyle() }
+  function styled(component, style) { return component.setStyle(style.applyTo(component.getStyle())) }
+  function join(parent, child) { parent.getSiblings().add(child); return parent }
   function grand(tier) { return tier === 'greater_soul' || tier === 'signature' || tier === 'relic' || tier === 'hitless' }
 
   // ---- the name and the tier line (EmberBridge) ---------------------------------------------------
@@ -49,10 +54,10 @@
       effects.push('grad colors=' + hexes(p) + ' cyclic=true f=1.4', 'neon c=FFFFFF', 'wave a=0.6 f=1.0')
       style = style.withFont(CINZEL_BOLD).withBold(true)
     }
-    return Ember.style(Component.literal(text).withStyle(style), effects)
+    return Ember.style(styled(Component.literal(text), style), effects)
   }
   function emberBanner(text, p) {
-    return Ember.style(Component.literal(text).withStyle(colour(p[0]).withItalic(true)), ['grad colors=' + hexes(p) + ' cyclic=true f=0.3'])
+    return Ember.style(styled(Component.literal(text), colour(p[0]).withItalic(true)), ['grad colors=' + hexes(p) + ' cyclic=true f=0.3'])
   }
 
   // Without Ember: AccessoryTooltips' own letter-by-letter colours (moves because tooltips are rebuilt every frame).
@@ -84,15 +89,15 @@
     for (var i = 0; i < text.length; i++) {
       var c = flow(p, i * spread - t * speed, tier !== 'force')
       if (tier !== 'force' && Math.abs(i - shineAt) < 2) c = mix(c, 0xFFFFFF, 0.75 * (1 - Math.abs(i - shineAt) / 2))
-      out.append(Component.literal(text.charAt(i)).withStyle(colour(c).withBold(bold).withItalic(false)))
+      join(out, styled(Component.literal(text.charAt(i)), colour(c).withBold(bold).withItalic(false)))
     }
     return out
   }
   function plainBanner(text, tier, p, t) {
-    if (tier === 'force' || tier === 'remnant') return Component.literal(text).withStyle(colour(shade(p[0], 0.8)).withItalic(true))
+    if (tier === 'force' || tier === 'remnant') return styled(Component.literal(text), colour(shade(p[0], 0.8)).withItalic(true))
     var out = Component.empty()
     for (var i = 0; i < text.length; i++) {
-      out.append(Component.literal(text.charAt(i)).withStyle(colour(shade(flow(p, i * 0.03 - t * 0.2, true), 0.85)).withItalic(true)))
+      join(out, styled(Component.literal(text.charAt(i)), colour(shade(flow(p, i * 0.03 - t * 0.2, true), 0.85)).withItalic(true)))
     }
     return out
   }
@@ -110,14 +115,20 @@
     })
     return lines
   }
+  // Applies ChatFormatting values through a Style (see styled()).
+  function fmt(component) {
+    var style = Style.EMPTY
+    for (var i = 1; i < arguments.length; i++) style = style.applyFormat(arguments[i])
+    return styled(component, style)
+  }
   function effectLines(out, effect, format, mark) {
     var d = S.effects[effect], text = (d && d.text) || T.effects[effect] || effect, off = !S.active(effect)
     if (off) text += ' (not yet active)'
     wrap(text, 50).forEach(function (l, i) {
       var body = Component.literal(l)
-      body = off ? body.withStyle(ChatFormatting.DARK_GRAY).withStyle(ChatFormatting.ITALIC) : body.withStyle(format)
-      if (mark == null) out.push(Component.literal(i === 0 ? '' : '  ').append(body))
-      else out.push(Component.literal(i === 0 ? '◆ ' : '   ').withStyle(colour(mark)).append(body))
+      body = off ? fmt(body, ChatFormatting.DARK_GRAY, ChatFormatting.ITALIC) : fmt(body, format)
+      if (mark == null) out.push(join(Component.literal(i === 0 ? '' : '  '), body))
+      else out.push(join(styled(Component.literal(i === 0 ? '◆ ' : '   '), colour(mark)), body))
     })
   }
   function body(def, palette, shift) {
@@ -127,17 +138,17 @@
     } else if (!shift) {
       fx.slice(0, def.own).forEach(function (e) { effectLines(out, e, ChatFormatting.GOLD, mark) })
       if (def.carries && def.carries.length) {
-        out.push(Component.literal(T.ui.carries).withStyle(ChatFormatting.GRAY))
+        out.push(fmt(Component.literal(T.ui.carries), ChatFormatting.GRAY))
         def.carries.forEach(function (c) {
           var name = Component.literal(S.items[c] ? S.items[c].name : c)
-          out.push(Component.literal('  ').append(also == null ? name.withStyle(ChatFormatting.DARK_AQUA) : name.withStyle(colour(also))))
+          out.push(join(Component.literal('  '), also == null ? fmt(name, ChatFormatting.DARK_AQUA) : styled(name, colour(also))))
         })
       }
-      out.push(Component.literal(T.ui.hold_shift.replace('%s', fx.length)).withStyle(ChatFormatting.DARK_GRAY))
+      out.push(fmt(Component.literal(T.ui.hold_shift.replace('%s', fx.length)), ChatFormatting.DARK_GRAY))
     } else {
       var pages = Math.ceil(fx.length / PAGE), page = Math.floor(Date.now() / 3000) % pages
       var from = page * PAGE, to = Math.min(fx.length, from + PAGE)
-      out.push(Component.literal(T.ui.effects_page.replace('%s', from + 1).replace('%s', to).replace('%s', fx.length)).withStyle(ChatFormatting.DARK_GRAY))
+      out.push(fmt(Component.literal(T.ui.effects_page.replace('%s', from + 1).replace('%s', to).replace('%s', fx.length)), ChatFormatting.DARK_GRAY))
       fx.slice(from, to).forEach(function (e) { effectLines(out, e, ChatFormatting.GRAY, mark) })
     }
     return out

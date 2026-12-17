@@ -1,6 +1,6 @@
 {
   "replace": false,
   "values": [
-    "molecularmanipulator:singularity_sequence_matter"
+    "kubejs:singularity_sequence_matter"
   ]
 }

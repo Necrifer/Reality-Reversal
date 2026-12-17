@@ -19,8 +19,26 @@
     { "id": "mecrh:ender_chicken", "required": false },
     { "id": "thaumaturge:eldritch_hierophant", "required": false },
     { "id": "thaumaturge:eldritch_warden", "required": false },
+    { "id": "thaumaturge:taintacle_giant", "required": false },
     { "id": "fdbosses:chesed", "required": false },
     { "id": "fdbosses:malkuth", "required": false },
-    { "id": "fdbosses:geburah", "required": false }
+    { "id": "fdbosses:geburah", "required": false },
+    { "id": "#trnightmare:bosses", "required": false },
+    { "id": "trnightmare:true_void_serpent", "required": false },
+    { "id": "tensura:supermassive_slime", "required": false },
+    { "id": "tensuramoreskills:avalon_novari", "required": false },
+    { "id": "tensuramoreskills:avalon_novari_transition", "required": false },
+    { "id": "tensuramoreskills:feldway", "required": false },
+    { "id": "tensuramoreskills:feldway_awakening", "required": false },
+    { "id": "tensuramoreskills:feldway_awakened", "required": false },
+    { "id": "tensuramoreskills:michael_manas", "required": false },
+    { "id": "tensuramoreskills:beretta", "required": false },
+    { "id": "nightmareutils:shinro_nakuba_maximum", "required": false },
+    { "id": "dateaslime:kurumi", "required": false },
+    { "id": "dateaslime:mukuro", "required": false },
+    { "id": "dateaslime:origami", "required": false },
+    { "id": "theoreticalsciences:alpha_omega", "required": false },
+    { "id": "ascension:blood_elemental", "required": false },
+    { "id": "mysticism:memoires", "required": false }
   ]
 }

@@ -12,7 +12,7 @@
     "secondary_color": 12569576,
     "icon_set": "rr_cosmic_eternal",
     "source": "GregTech Nexus",
-    "fluid": "gtna:eternity",
+    "fluid": "kubejs:eternity",
     "storage": "LIQUID",
     "base_icon_set": "SHINY"
   },
@@ -77,8 +77,8 @@
     "color": 7682749,
     "secondary_color": 2364992,
     "icon_set": "rr_cosmic_singularity_sequence_matter",
-    "source": "Omnisequence: Transfinite",
-    "fluid": "molecularmanipulator:singularity_sequence_matter",
+    "source": "Omnisequence: Transfinite (mod removed; textures kept in kubejs/assets/molecularmanipulator)",
+    "fluid": "kubejs:singularity_sequence_matter",
     "storage": "LIQUID",
     "base_icon_set": "SHINY"
   },
@@ -88,8 +88,7 @@
     "color": 14479103,
     "secondary_color": 8826851,
     "icon_set": "rr_cosmic_miniature_white_hole",
-    "source": "Omnisequence: Transfinite",
-    "source_item": "molecularmanipulator:white_hole",
+    "source": "Omnisequence: Transfinite (mod removed; textures kept in kubejs/assets/molecularmanipulator)",
     "base_icon_set": "BRIGHT"
   },
   {
@@ -98,8 +97,7 @@
     "color": 15039011,
     "secondary_color": 2429207,
     "icon_set": "rr_cosmic_miniature_black_hole",
-    "source": "Omnisequence: Transfinite",
-    "source_item": "molecularmanipulator:black_hole",
+    "source": "Omnisequence: Transfinite (mod removed; textures kept in kubejs/assets/molecularmanipulator)",
     "base_icon_set": "SHINY"
   },
   {

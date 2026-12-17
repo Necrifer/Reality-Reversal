@@ -2,6 +2,9 @@
 // Human race (set in startup_scripts/rr_tensura_delayed_race.js). It repeats what Tensura's
 // first login does (ReincarnationMenu.checkForFirstLogin), apart from setting the race.
 // The scroll is not used up (test item).
+// The right-click itself is caught in startup_scripts/rr_tensura_delayed_race.js (HIGHEST priority native
+// event), which calls global.rrServerHooks.rrRaceScrollUse below: ItemEvents.rightClicked never fired because
+// another mod cancels the right-click first (2026-12-09).
 (function () {
   const PENDING = 'rr_tensura_race_pending'
   const OPENED = 'rr_tensura_race_menu_opened'
@@ -29,10 +32,7 @@
     })
   }
 
-  ItemEvents.rightClicked('kubejs:race_awakening_scroll', event => {
-    const player = event.player
-    if (player.level.isClientSide()) return
-    event.cancel()
+  global.rrServerHooks.rrRaceScrollUse = player => {
     const data = player.persistentData
     const T = tensura()
     const inProgress = T.storages.getPlayerDataFrom(player).getInResetProgress() !== 0
@@ -52,7 +52,7 @@
       return
     }
 
-    const rules = player.level.getGameRules()
+    const rules = player.serverLevel().getGameRules()
     if (rules.getBoolean(T.rules.RIMURU_MODE)) {
       T.menu.reincarnateAsRimuru(player)
       data.remove(PENDING)
@@ -65,5 +65,5 @@
     openMenu(T, player)
     T.menu.grantLearningResistance(player)
     data.putBoolean(OPENED, true)
-  })
+  }
 })()

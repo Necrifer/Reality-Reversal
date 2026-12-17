@@ -3,7 +3,7 @@
 //
 // Ingredients: 'mod:item', '#tag', or one of the component helpers below.
 // table(name, tier, output, pattern, key): tier 0 = any table, 1-4 = basic..ultimate (Expanded Plus adds bigger tables).
-//   Rows may be shorter than the grid; a space is an empty slot.
+
 // combination(name, output, core, pedestals, powerCost[, powerRate])
 // compressor(name, output, input, inputCount, catalyst, powerCost[, powerRate]): the input must be a '#tag'.
 // enderShaped(name, output, pattern, key) / enderShapeless(name, output, inputs)
@@ -31,15 +31,16 @@ ServerEvents.recipes(event => {
         })
     }
 
-    // Matches only the listed components; anything else on the stack is ignored.
+    // Matches only the listed components. strict: false allows components to 
+    //not match exactly.
     const withComponents = (item, components) => ({ type: 'neoforge:components', items: item, components: components, strict: false })
     const singularity = id => withComponents('extendedcrafting:singularity', { 'extendedcrafting:singularity_id': 'extendedcrafting:' + id })
     const aspect = name => withComponents('thaumaturge:essentia_crystal', { 'thaumaturge:crystal_aspect': { aspect: 'thaumaturge:' + name } })
     const auraBottle = type => withComponents('naturesaura:aura_bottle', { 'naturesaura:aura_bottle_data': { aura_type: 'naturesaura:' + type } })
-    // Matched on the constellation only; the random crystal_attributes size/purity is ignored.
+    // Matched on the constellation only.
     const attunedCrystal = c => withComponents('astralsorcery:attuned_celestial_crystal', { 'astralsorcery:attuned_constellation': { constellation: 'astralsorcery:' + c } })
-    // Dynamism Gems are plain item IDs: KubeJS ingredients ignore their rolled dynamic_modifiers.
-
+    // Dynamism Gems are plain item IDs
+    const modular = 'kubejs:modular_ingot'
     function table(name, tier, output, pattern, key) {
         return event.custom({ type: 'extendedcrafting:shaped_table', tier: tier, pattern: pad(pattern), key: keyMap(key), result: out(output) }).id(recipeId(name))
     }
@@ -80,6 +81,20 @@ ServerEvents.recipes(event => {
         D: 'mekanism:ingot_refined_glowstone',
         E: 'mekanism:alloy_reinforced',
         F: 'projecte:philosophers_stone'
+    })
+table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
+        'ACBCA',
+        'DEFED',
+        'GHBHG'
+    ], {
+        A: 'twilightforest:naga_scale',
+        B: 'twilightforest:carminite',
+        C: 'twilightforest:lich_tower_miniature_structure',
+        D: 'twilightforest:fiery_ingot',
+        E: 'twilightforest:fiery_blood',
+        F: 'enderio:dark_steel_ingot',
+        G: 'twilightforest:steeleaf_ingot',
+        H: 'twilightforest:knightmetal_ingot'
     })
 
     table('philosophers_stone', 2, 'projecte:philosophers_stone', [
@@ -287,7 +302,7 @@ ServerEvents.recipes(event => {
         E: 'malum:sacred_spirit',
         F: 'mysticalagriculture:inferium_essence',
         G: 'malum:wicked_spirit',
-        H: 'kubejs:modular_ingot',
+        H: modular,
         I: 'malum:eldritch_spirit',
         J: 'malum:infernal_spirit',
         K: 'malum:arcane_spirit',
@@ -457,7 +472,7 @@ ServerEvents.recipes(event => {
         'DEF',
         'GBA'
     ], {
-        A: 'kubejs:modular_ingot',
+        A: modular,
         B: 'spectrum:midnight_chip',
         C: withComponents('hostilenetworks:prediction', { 'hostilenetworks:data_model': 'hostilenetworks:spider' }),
         D: 'enderio:pulsating_crystal',
@@ -474,7 +489,7 @@ ServerEvents.recipes(event => {
         'BGGGB',
         'ABCBA'
     ], {
-        A: 'kubejs:modular_ingot',
+        A: modular,
         B: 'extendedcrafting:black_iron_ingot',
         C: 'extendedcrafting:elite_catalyst',
         D: 'bigreactors:reinforced_reactorglass',
@@ -545,7 +560,7 @@ ServerEvents.recipes(event => {
         I: 'minecraft:vine'
     })
 
-    table('resonant_component', 3, 'oritech:machine_core_7', [
+    table('resonant_component', 3, 'oritech:machine_core_6', [
         'ABA    ',
         'CCCB   ',
         'DEFGA  ',
@@ -702,7 +717,7 @@ ServerEvents.recipes(event => {
 
     combination('maintenance_hatch', 'gtceu:maintenance_hatch', 'gtceu:hv_machine_hull', [
         'oritech:machine_frame_block',
-        'kubejs:modular_ingot',
+        modular,
         'oritech:steel_block',
         'rftoolsbase:machine_frame',
         'botania:rune_mana'
@@ -787,7 +802,7 @@ ServerEvents.recipes(event => {
         B: 'draconicevolution:draconium_core',
         C: 'projectexpansion:white_fuel',
         D: 'kubejs:law_ingot',
-        E: 'kubejs:modular_ingot'
+        E: modular
     })
 
     table('fire_dragonheart', 1, 'iceandfire:fire_dragon_heart', [
@@ -887,7 +902,7 @@ ServerEvents.recipes(event => {
         C: 'gtceu:chaos_infused_ingot',
         D: 'forestry:royal_jelly',
         E: singularity('iron'),
-        F: 'kubejs:modular_ingot',
+        F: modular,
         G: singularity('lapis'),
         H: 'biomesoplenty:anomaly',
         I: singularity('coal'),
@@ -970,7 +985,7 @@ ServerEvents.recipes(event => {
         q: withComponents('mob_grinding_utils:tank', {'mob_grinding_utils:fluid': {amount: 32000, id: 'kubejs:instability'}}),
         t: 'kubejs:eden_fluid_bucket',
         N: 'auroral:shimmersteel_ingot',
-        D: 'gtceu:gtna_chronomatic_glass_ingot',
+        D: 'gtceu:chronomatic_glass_ingot',
         C: 'kubejs:eyes3',
         E: 'kubejs:seeneyes2',
         A: 'botania:rune_deception',
@@ -1069,7 +1084,7 @@ ServerEvents.recipes(event => {
         'ACA'
     ], {
         A: 'twilightforest:wrought_iron_bar',
-        B: 'gtceu:gtna_chronomatic_glass_ingot',
+        B: 'gtceu:chronomatic_glass_ingot',
         C: 'auroral:shimmersteel_ingot'
     })
 
@@ -1098,7 +1113,7 @@ ServerEvents.recipes(event => {
         L: 'nuclearcraft:fuel_berkelium_heb_248',
         M: 'gaiadimension:hot_dust',
         N: 'naturesaura:infused_iron',
-        O: 'gtceu:gtna_chronomatic_glass_ingot',
+        O: 'gtceu:chronomatic_glass_ingot',
         P: 'nuclearcraft:plutonium_239',
         Q: singularity('coal_coke'),
         R: singularity('ender'),

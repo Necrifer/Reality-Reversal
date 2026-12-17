@@ -15,7 +15,6 @@ ServerEvents.tags('item', event => {
   event.add('c:ingots/stellarium', 'kubejs:stellarium_ingot')
   event.add('c:ingots/sol_astral', 'kubejs:sol_astral_ingot')
   event.add('c:ingots/modular', 'kubejs:modular_ingot')
-  // Compressor input in scripts/extendcrafting.zs: CraftTweaker <item:> inputs crash the compressor, tags work.
   event.add('c:ingots/enchanted', 'excessive_utilities:enchanted_ingot')
   event.add('c:singularity_materials/quicksilver', 'mna:transmuted_silver')
   event.add('c:singularity_materials/onyx', 'spectrum:onyx_shard')

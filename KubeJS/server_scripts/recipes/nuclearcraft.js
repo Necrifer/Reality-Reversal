@@ -6,15 +6,16 @@ ServerEvents.recipes(event => {
   //NuclearCraft reads tags as {tag, amount}.
   //Because why make things easy, right?
   function idRemoval(idremove) {return event.remove({id: idremove})}
-  function nuclearfluid (id, vol) {return id.startsWith('#') ? {tag: id.slice(1), amount: vol} : {fluid: id, amount: vol}}
-  function nuclearitem (id, count) {return id.startsWith('#') ? {tag: id.slice(1), count: count} : {item: id, count: count}}
-  // Pass '' as an id to leave fluid slot out. 
-  function chemreactor (in1, in1vol, in2, in2vol, out1, out1vol, out2, out2vol, time, rf) {
-    const fluids = (pairs) => pairs.filter(pair => pair[0] !== '').map(pair => nuclearfluid(pair[0], pair[1]))
+  function nuclearfluid (id, vol) {
+    return (String(id).startsWith('#')) ? {tag: id.slice(1), amount: vol} : {fluid: id, amount: vol}}
+  function nuclearitem (id, count) {
+    return (String(id).startsWith('#')) ? {tag: id.slice(1), count: count} : {item: id, count: count}
+  }
+  function chemreactor (input, volin, input2, volin2, output, time, rf) {
     return event.custom({
       type: 'nuclearcraft:chemical_reactor',
-      fluid_inputs: [nuclearfluids(in1, in1vol), nuclearfluids(in2, in2vol)],
-      fluid_outputs: [nuclearfluid(out1, out1vol), nuclearfluid(out2, out2vol)],
+      fluid_inputs: [nuclearfluid(input, volin), nuclearfluid(input2, volin2)],
+      fluid_outputs: output.map(([id, vol]) => nuclearfluid(id, vol)),
       process_time: time,
       energy_per_tick: rf
     })
@@ -28,6 +29,7 @@ ServerEvents.recipes(event => {
       energy_per_tick: 200
     })
   }
+  
   function fluidinfuse(fluidin, volin, itemin, countin, itemout, countout) {
     return event.custom({
       type: 'nuclearcraft:fluid_infuser',
@@ -87,11 +89,13 @@ ServerEvents.recipes(event => {
       energy_per_tick: 50
     })
   }
-  function assembler(input1, count1, input2, count2, input3, count3, input4, count4, input5, count5, input6, count6, output, count7) {
+  function assembler(input, output, count) {
     return event.custom({
-      type: 'nuclearcraft:assembler', 
-      item_inputs: [nuclearitem(input1, count1),nuclearitem(input2, count2),nuclearitem(input3, count3),nuclearitem(input4, count4),nuclearitem(input5, count5),nuclearitem(input6, count6)],
-      item_outputs: [nuclearitem(output, count7)],
+      type: 'nuclearcraft:assembler',
+      // .map function is used here as it accepts up to 6 inputs.
+      // nuclearitem function can only take one at a time.
+      item_inputs: input.map(([id, int]) => nuclearitem(id, int)),
+      item_outputs: [nuclearitem(output, count)],
       process_time: 200,
       energy_per_tick: 50
     })
@@ -105,6 +109,15 @@ ServerEvents.recipes(event => {
       energy_per_tick: 50
     })
   }
+  function ingotform(fluid, amt, output, count) {
+    return event.custom({
+      type: 'nucleacraft:ingot_former', 
+      fluid_inputs: [nuclearfluid(fluid, amt)],
+      item_outputs: [nuclearitem(output, count)],
+      process_time: 300,
+      energy_per_tick: 100
+    })
+  }
   fusionreact(15000000, '#c:tritium', 2500, 'nuclearcraft:molten_europium_155', 5, 1.6883E10, 'kubejs:instability', 2500, 'nuclearcraft:irradiated_boron', 1500, 'nuclearcraft:molten_polonium', 1500, 'nuclearcraft:helium_3', 2500, 2000)
   fusionreact(25000000, 'kubejs:eden_fluid', 500, '#c:hydrogen', 5000, 1.6883E10, 'kubejs:faint_arcane', 500, 'nuclearcraft:irradiated_lithium', 1500, 'nuclearcraft:molten_curium_243', 10, 'nuclearcraft:molten_curium_245', 5, 2000)
   idRemoval('nuclearcraft:fusion_reactor_casing')
@@ -112,11 +125,13 @@ ServerEvents.recipes(event => {
   idRemoval('nuclearcraft:basic_rf_amplifier')
   idRemoval('nuclearcraft:basic_electromagnet')
   idRemoval('nuclearcraft:fusion_reactor_connector')
-  chemreactor('nuclearcraft:sulfuric_acid', 1200, '#c:oxygen', 1000, 'nuclearcraft:sulfur_dioxide', 1000, '', 0, 350, 150)
+  // double square brackets used here due to .map function used to map output to each array element.
+  // without it .map will try to treat the fluidID and volume as separate arguments, resulting in an error.
+  chemreactor('#c:sulfuric_acid', 1200, '#c:oxygen', 1000, [['nuclearcraft:sulfur_dioxide', 1000,]], 350, 150)
   melter('auroral:aurora_shard', 9, 'kubejs:aurorial_call', 5)
   melter('divinerpg:frosted_allure', 1, 'nuclearcraft:cryotheum', 2000)
   fluidenrich('kubejs:aurorial_call', 1000, 'twilightforest:aurora_block', 32, 'kubejs:aurorial_call', 1100)
-  fluidenrich('water', 'astralsorcery:resonating_gem', 1, 'nuclearcraft:technical_water', 200)
+  fluidenrich('water', 3000, 'astralsorcery:resonating_gem', 1, 'nuclearcraft:technical_water', 200)
   fluidinfuse('kubejs:aurorial_call', 1500,'enderio:dark_steel_ingot', 5,  'auroral:shimmersteel_ingot', 1)
   fluidinfuse('kubejs:aurorial_call', 400,'botania:black_lotus', 5,  'auroral:aurora_shard', 1)
   fluidinfuse('kubejs:aurorial_call', 400, 'auroral:woven_leather', 5, 'auroral:shimmerweave_fabric', 1)
@@ -125,6 +140,8 @@ ServerEvents.recipes(event => {
   fluidinfuse('nuclearcraft:technical_water', 200, 'gtceu:chaos_infused_block', 1,  'gtceu:chaos_infused_ingot', 9)
   fluidinfuse('nuclearcraft:cryotheum', 1200, 'ad_astra:mars_stone', 1, 'ad_astra:mars_ice_shard_ore', 1)
   fluidinfuse('nuclearcraft:cryotheum', 1200, 'botania:bifrost_dirt', 1, 'gtceu:chaos_infused_ingot', 9)
+  ingotform('bigreactors:magentite', 144, 'bigreactors:magentite_ingot', 1)
+  ingotform('bigreactors:cyanite', 144, 'bigreactors:cyanite_ingot', 1)
   pressuriser('oritech:plutonium_dust', 9, 'mekanism:pellet_plutonium', 1)
   pressuriser('gtceu:hematite_dust', 9, 'gaiadimension:hematite', 1)
   pressuriser('gtceu:chaos_infused_ingot', 1, 'gtceu:chaos_infused_plate', 1)
@@ -132,9 +149,10 @@ ServerEvents.recipes(event => {
   extractor('ad_astra:moon_stone', 1, 'air', 1,'nuclearcraft:deuterium', 1200)
   extractor('ad_astra:moon_sand', 1, 'air', 1, 'nuclearcraft:deuterium', 1200)
   //Remember assembler has 6 input slots!
-  assembler('gtceu:hv_machine_hull', 1, 'enderio:fluid_tank', 1, 'mmcr:fluid_output_hatch_tiny', 1, '', 0, '', 0, '', 0, 'gtceu:hv_output_hatch', 1)
-  assembler('gtceu:hv_machine_hull', 1, 'enderio:fluid_tank', 1, 'mmcr:item_input_bus_tiny', 1, '', 0, '', 0, '', 0, 'gtceu:hv_input_bus', 1)
-  assembler('gtceu:hv_machine_hull', 1, 'mekanism:ultimate_universal_cable', 5, 'kubejs:stellarium_ingot', 3, 'mmcr:energy_input_hatch_tiny', 0, '', 0, '', 0, 'gtceu:hv_energy_input_hatch', 1)
-  assembler('gtceu:hv_machine_hull', 1, 'nuclearcraft:pipe', 5, 'kubejs:stellarium_ingot', 3, 'mmcr:energy_output_hatch_tiny', 0, '', 0, '', 0, 'gtceu:hv_energy_output_hatch', 1)
+  // Same reason as chemical reactor for the double square brackets.
+  assembler([['gtceu:hv_machine_hull', 1], ['enderio:fluid_tank', 1], ['mmcr:fluid_output_hatch_tiny', 1]], 'gtceu:hv_output_hatch', 1)
+  assembler([['gtceu:hv_machine_hull', 1], ['enderio:fluid_tank', 1], ['mmcr:item_input_bus_tiny', 1]], 'gtceu:hv_input_bus', 1)
+  assembler([['gtceu:hv_machine_hull', 1], ['mekanism:ultimate_universal_cable', 5], ['kubejs:stellarium_ingot', 3], ['mmcr:energy_input_hatch_tiny', 1]], 'gtceu:hv_energy_input_hatch', 1)
+  assembler([['gtceu:hv_machine_hull', 1], ['nuclearcraft:pipe', 5], ['kubejs:stellarium_ingot', 3], ['mmcr:energy_output_hatch_tiny', 1]], 'gtceu:hv_energy_output_hatch', 1)
   manufactory('kubejs:eyes2', 1, 'kubejs:seeneyes2', 4)
 })

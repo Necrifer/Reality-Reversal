@@ -4,8 +4,6 @@
 //   'mod:item'          consumed
 //   ['mod:item', false] kept (not consumed)
 //   exactFusion({...})  consumed, matched with an ingredient JSON (component/NBT matching)
-// Plain item strings are looked up in the item registry by the addon; a mistyped id silently
-// becomes an empty slot, so check new recipes in JEI after a /reload.
 ServerEvents.recipes(event => {
   const JsonOps = Java.loadClass('com.mojang.serialization.JsonOps')
   const JsonParser = Java.loadClass('com.google.gson.JsonParser')
@@ -33,32 +31,30 @@ ServerEvents.recipes(event => {
 // What even is happening above, I don't even know anymore.
   function dragon(catalyst, inputs, output, tier, energy) {
     return event.recipes.draconicevolution.fusion_crafting(catalyst, inputs, output, tier, energy)
+    // the 4 tiers are draconium, wyvern, draconic, chaotic
   }
 
   event.remove({id: 'draconicevolution:machines/awakened_crafting_injector'})
   event.remove({id: 'draconicevolution:machines/wyvern_crafting_injector'})
 
-  // Wyvern Crafting Injector
   dragon('draconicevolution:basic_crafting_injector', [
     'draconicevolution:draconium_block', 'draconicevolution:draconium_core', 'draconicevolution:wyvern_core',
     'draconicevolution:draconium_core', 'ad_astra:desh_ingot', 'ad_astra:desh_ingot', 'bigreactors:ludicrite_ingot',
     'kubejs:stellarium_ingot', 'kubejs:stellarium_ingot', 'malum:hallowed_gold_ingot'
   ], 'draconicevolution:wyvern_crafting_injector', 'draconium', 2000000)
 
-  // Neutron Compressor
   dragon('gtceu:hv_machine_hull', [
     'draconicevolution:draconium_block', singularity('extendedcrafting:lapis'), 'draconicevolution:wyvern_core',
     singularity('extendedcrafting:emerald'), singularity('extendedcrafting:copper'), 'extendedcrafting:compressor',
     'extendedcompressor:extended_compressor', 'gtceu:taint_ingot', 'gtceu:taint_ingot', 'gtceu:hv_compressor'
   ], 'avaritia:neutron_compressor', 'draconium', 1000000)
 
-  // Fire Dragonsteel Block x5 (Fire Dragonsteel comb from the custom Forestry bee, bees/forestry_bees.js)
+  // find the bees details under forestry_bees.js)
   dragon('draconicevolution:awakened_draconium_block', [
     'draconicevolution:wyvern_core', 'malum:living_flesh', 'draconicevolution:wyvern_core',
     'kubejs:fire_dragonsteel_comb', 'kubejs:fire_dragonsteel_comb', 'gtceu:hot_silicon_ingot', 'botania:rune_fire', 'botania:rune_summer'
   ], Item.of('iceandfire:dragonsteel_fire_block', 5), 'wyvern', 3000000)
 
-  // Awakened Crafting Injector
   dragon('draconicevolution:wyvern_crafting_injector', [
     'draconicevolution:awakened_core', 'draconicevolution:awakened_draconium_block', 'draconicevolution:awakened_core',
     'draconicevolution:awakened_draconium_dust', 'draconicevolution:awakened_draconium_dust', 'kubejs:law_ingot',
@@ -68,14 +64,12 @@ ServerEvents.recipes(event => {
   // (The old Awakened bee egg -> Chaos bee egg fusion is now a Forestry mutation: Awakened x Draconium over a
   // Chaos Infused block, see bees/forestry_bees.js and the 'chaos' entry in startup_scripts/bees/bee_table.js.)
 
-  // Witherite Block x6
   dragon('cataclysm:witherite_block', [
     'minecraft:wither_rose', 'minecraft:wither_skeleton_skull', 'minecraft:wither_rose', 'minecraft:wither_skeleton_skull', 'kubejs:seeneyes2',
     'gtceu:chaos_infused_ingot', 'gtceu:chaos_infused_ingot', 'astralsorcery:vivid_powder', 'astralsorcery:vivid_powder',
     'gtceu:nether_star_lens', 'gtceu:nether_star_lens', 'kubejs:seeneyes2', 'kubejs:seeneyes2'
   ], Item.of('cataclysm:witherite_block', 6), 'draconic', 10000000)
 
-  // Chaos Infused block
   dragon('draconicevolution:large_chaos_frag', [
     'draconicevolution:awakened_core', 'botania:black_hole_talisman', 'nuclearcraft:fuel_californium_lecf_249',
     'draconicevolution:chaos_shard', 'iceandfire:dragonsteel_lightning_block', 'iceandfire:dragonsteel_ice_block',

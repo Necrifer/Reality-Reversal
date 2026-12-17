@@ -42,4 +42,11 @@ StartupEvents.registry('fluid', function (event) {
     .flowingTexture('kubejs:block/thin_fluid_flow')
     .translucent()
     .tint(0x09700E6)
+
+  // Kept from OmniSequence: Transfinite (removed 2026-12-13); used by the GT material singularity_sequence_matter.
+  event.create('singularity_sequence_matter')
+    .displayName('Singularity Sequence Matter')
+    .stillTexture('molecularmanipulator:block/singularity_sequence_matter_still')
+    .flowingTexture('molecularmanipulator:block/singularity_sequence_matter_flow')
+    .translucent();
 });

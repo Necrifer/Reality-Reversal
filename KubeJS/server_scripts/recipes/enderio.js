@@ -13,9 +13,11 @@ ServerEvents.recipes(event => {
   event.remove({id: 'enderio_evolution:alloy_smelter/crystalline_pink_slime_ingot_synthetic'})
   event.remove({id:'enderio_evolution:alloy_smelter/crystalline_pink_slime_ingot'})
   idremoval('enderio:alloy_smelting/end_steel_ingot')
+  idremoval('enderio_evolution:alloy_smelter/crude_steel_ingot')
   idremoval('divinerpg:compat/enderio/alloy_smelting/end_steel_from_shadow_alloy_base')
   idremoval('enderio_evolution:alloy_smelter/crystalline_alloy_ingot_from_vibrant')
   alloysmelter('enderio:end_steel_ingot', ['2x end_stone', '3x divinerpg:shadow_bar', '3x mekanism:enriched_refined_obsidian'], 13000, 60)
+  alloysmelter('enderio_evolution:crude_steel_ingot', ['16x tconstruct:seared_stone', '2x twilightforest:wrought_iron_bar', '5x oritech:clay_catalyst_beads'], 13000, 60)
   alloysmelter(pinkingot, [crystalingot, 'industrialforegoing:pink_slime', 'industrialforegoing:pink_slime_ingot'], 15000, 50)
       event.recipes.enderio
         .alloy_smelting(Item.of("8x enderio:end_steel_ingot"), [

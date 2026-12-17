@@ -1,0 +1,5 @@
+{
+  "type": "neoforge:remove_spawns",
+  "biomes": { "type": "neoforge:not", "value": "#sunken_city:has_et_content" },
+  "entity_types": "#modpack:no_natural_spawn"
+}

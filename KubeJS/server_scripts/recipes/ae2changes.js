@@ -1,7 +1,10 @@
 ServerEvents.recipes(event => {
     function removeIn(removein){return event.remove({input: removein})}
     function removeOut(removeout){return event.remove({output:removeout})}
-    function replaceIn(result, oldInput, newInput){return event.replaceInput(result, oldInput, newInput)}
+    // A plain string filter is a recipe ID in KubeJS 7; filter by output instead (fixed 2026-12-12).
+    // Swaps are applied in one pass by rr_batch_replace.js.
+    const AE2C_swaps = rrBatchReplace(event, 'RR ae2changes')
+    function replaceIn(result, oldInput, newInput){ AE2C_swaps.add(result, oldInput, newInput) }
 
     const idRemoval= [
         'ae2:network/cells/item_storage_cell_1k',
@@ -28,4 +31,8 @@ ServerEvents.recipes(event => {
     })
     replaceIn('applied_thaumaturgy:essentia_cell_housing', 'iron_ingot', 'thaumaturge:ingot_void')
     replaceIn('applied_thaumaturgy:essentia_cell_housing', 'copper_ingot', '')
+    replaceIn('ae2:cell_component_1k', 'redstone', 'mekanism:enriched_redstone')
+    replaceIn('ae2:cell_component_4k', 'redstone', 'mekanism:enriched_redstone')
+    replaceIn('ae2:cell_component_16k', 'glowstone', 'mekanism:ingot_refined_glowstone')
+    AE2C_swaps.apply()
 })

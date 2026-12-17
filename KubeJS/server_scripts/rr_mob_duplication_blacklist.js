@@ -6,7 +6,8 @@
 //   Draconic Evolution    -> config/brandon3055/DraconicEvolution.cfg, "spawnerList"
 // See migration/mob-duplication-blacklist-20261103/.
 const DUPLICATION_BLACKLIST = [
-  'theoreticalsciences:black_swan'
+  'theoreticalsciences:black_swan',
+  '#c:bosses'                                         // no boss may be cloned or lassoed
 ];
 
 // Each mod's own entity-type blacklist tag, checked when that mod copies or spawns a mob.

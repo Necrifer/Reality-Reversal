@@ -8,29 +8,29 @@ const modular = 'kubejs:modular_ingot'
 const hvhull = 'gtceu:hv_machine_hull'
 const sunastral = 'kubejs:sol_astral_ingot'
 ServerEvents.recipes(event => {
-    const removalout = [
+    var removalout = [
         'dimdoors:tesselating_loom',
         'projecte:philosophers_stone',
         'minecraft:hopper', 
         'minecraft:flint_and_steel',
         'minecraft:anvil',
         'mekanismgenerators:heat_generator',
-        'projex:arcane_tablet',
         'ars_nouveau:novice_spell_book',
         'gtceu:text_module' // This item crashes the game on hover, do not enable it!
       ]
-    const removalin = [
+    var removalin = [
       'mysticalagriculture:soulium_seed_base'
     ]
 // This was needed because of Astral Sorcery artifacts.
   removalin.forEach(removalin => {
-    // A concrete stack tests native ingredients without enumerating artifact examples.
-    event.remove({input: Item.of(removalin)})
+    // Code was changed because for some reason KubeJS decide to change the method of acceptance.
+    // event.remove({input}) aborted this whole script on every game start (a mod ingredient threw); see rr_batch_replace.js.
+    rrSafeRemoveByInput(event, 'RR recipe_changes', removalin)
   })
   removalout.forEach(removalout => {
-    if (Item.exists(removalout)) event.remove({output: Item.of(removalout)})
+    event.remove({output: removalout})
   })
-  const idRemoval = [
+  var idRemoval = [
     'ae2:network/parts/quartz_fiber_part',
     'mysticalagriculture:seed/infusion/starmetal',
     'ae2:network/blocks/inscribers',
@@ -38,6 +38,7 @@ ServerEvents.recipes(event => {
     'botania:runic_altar/fire',
     'excessive_utilities:machine_block',
     'avaritia:eternal_singularity',
+    'envirocore:items/obsidian_plate',
     'nuclearcraft:plate_du',
     'nuclearcraft:fusion_reactor_core',
     'botania:runic_altar/water',
@@ -135,7 +136,7 @@ ServerEvents.recipes(event => {
     'appliedas:compat/extendedae/cutter/astral_processor',
     'appliedas:compat/extendedae/assembler/astral_processor',
     'oritech:crafting/alloy/electrum',
-    'jei:/divinerpg/fire_conversion/icy_fire/frozen_clock',
+    'divinerpg:fire_conversion/icy_fire/frozen_clock',
     'gtceu:shaped/hv_assembler',
     'ae2:materials/advancedcard',
     'gtceu:hv_assembler',
@@ -152,6 +153,8 @@ ServerEvents.recipes(event => {
     'tinymobfarm:ultimate_farm',
     'divinerpg:shapeless/divine_rock',
     'mmcr:basic_casing',
+    'mmcr:modularium', // unused: the pack uses kubejs:modular_ingot, made in modularium_simple (extended_crafting.js)
+    'modular_machinery_reborn:modularium_ingot',
     'ad_astra:ostrum_engine',
     'mysticalagriculture:soulium_seed_base',
     'gaiadimension:keystone_block',
@@ -173,7 +176,6 @@ ServerEvents.recipes(event => {
     'nuclearcraft:manufactory/ender_pearl',
     'cataclysm:flame_eye',
     'toomanyrecipeviewers:/cataclysm/flame_eye',
-    // Mech Eye is puzzle-only (see rr_mech_eye_puzzle.js)
     'cataclysm:mech_eye',
     'toomanyrecipeviewers:/cataclysm/mech_eye'
   ]
@@ -188,28 +190,28 @@ ServerEvents.recipes(event => {
   twilight
 )
 //Todo: Split this whole chunky mess of removal recipes below and above into another script later.
-  function replace(result, oldInput, newInput){
-    return event.replaceInput(result, oldInput, newInput)
-  }
+  // A plain string filter is a recipe ID in KubeJS 7, so most of these calls suddenly did nothing (fixed 2026-12-12).
+  // Swaps are matched by output and applied in one pass by rr_batch_replace.js (GT machine recipes skipped).
+  // All of these code were changed with no warning by KubeJS for some reason, breaking all my scripts.
+  // So tell me again: Why AI?
+  const RC_swaps = rrBatchReplace(event, 'RR recipe_changes') //The file is too heavy which started lagging.
+  function replace(result, oldInput, newInput){ RC_swaps.add(result, oldInput, newInput) }
     replace('extendedcrafting:basic_table', '#c:storage_blocks/iron', '#c:storage_blocks/dark_steel')
-    replace('mna:runeforge', "minecraft:iron_ingot", twilight)
     replace('gtceu:hv_extractor', 'gtceu:tempered_glass', 'enderio:clear_glass')
     replace('gtceu:hv_extractor', 'gtceu:gold_single_cable', 'gtceu:gold_single_wire')
     replace('nuclearcraft:actuator', 'minecraft:copper_ingot', '#c:plates/copper')
     replace('mekanism:laser','mekanism:alloy_reinforced', 'actuallyadditions:empowered_diamatine_crystal')
-    replace('mna:resonating_lump', 'minecraft:glow_lichen', 'kubejs:stellarium_ingot')
     replace('gtceu:hv_electric_motor', 'gtceu:magnetic_steel_rod', '#c:rods/steel')
     replace('projecte:condenser_mk1', '#c:gems/diamond', '#c:dusts/diamond')
     replace('gtceu:hv_circuit_assembler', '#gtceu:circuits/ev', '#gtceu:circuits/lv')
+    replace('excessive_utilities:iron_drum', iron, '#c:ingots/stainless_steel')
     replace('ad_astra:steel_tank', '#c:plates/steel', 'botania:terrasteel_ingot')
-    replace('ad_astra:steel_tank', '#c:steel_rods', '#c:rods/netherite')
+    replace('ad_astra:steel_tank', '#c:rods/steel', '#c:rods/netherite')
     replace('ad_astra:steel_engine', '#c:plates/steel', '#c:plates/stainless_steel')
     replace('ad_astra:rocket_nose_cone', 'minecraft:lightning_rod', 'astral_dimension:astral_eye')
-    replace('nuclearcraft:alloy_smelter', 'minecraft:redstone', '#c:ingots/redstone_alloy')
-    replace('extendedae:ex_molecular_assembler', 'ae2:engineering_processor', Item.of('extendedcrafting:singularity', {'extendedcrafting:singularity_id': 'extendedcrafting:eden'}))
     replace('extendedcrafting:epic_component', 'netherite_ingot', 'barrier')
     replace('projecte:condenser_mk1', 'minecraft:obsidian', 'enderio:reinforced_obsidian_block')
-    replace('oritech:fuel_generator_block', '#c:oritech/plating', 'ender_eye')
+    replace('oritech:fuel_generator_block', '#oritech:plating', 'ender_eye')
     replace('projectexpansion:basic_emc_link', 'projecte:condenser_mk1', 'projecte:condenser_mk2')
     replace('oritech:assembler_block', 'minecraft:copper_ingot', twilight)
     replace('ae2:interface', iron, twilight)
@@ -217,7 +219,6 @@ ServerEvents.recipes(event => {
     replace('nuclearcraft:motor', 'minecraft:gold_nugget', 'malum:hallowed_gold_ingot')
     replace('nuclearcraft:motor', iron, darksteel)
     replace('ae2:me_p2p_tunnel', iron, twilight)
-    replace('mining_dimension:teleporter', '#minecraft:planks', 'cyclic:eye_redstone')
     replace('minecraft:crafter', iron, darksteel)
     replace('extendedcrafting:black_iron_ingot', '#c:dyes/black', 'minecraft:basalt')
     replace('enderio:void_chassis', iron, darksteel)
@@ -229,22 +230,23 @@ ServerEvents.recipes(event => {
     replace('ae2:blank_pattern', iron, twilight)
     replace('ae2:quartz_glass', 'ae2:certus_quartz_dust', 'ae2:fluix_dust')
     replace('ae2:item_cell_housing', 'copper_ingot', twilight)
-    replace('ae2:item_cell_housing', 'iron_ingot', )
+    replace('ae2:item_cell_housing', 'iron_ingot', twilight)
     replace('ae2:wireless_receiver', iron, twilight)
     replace('ae2:quantum_ring', iron, twilight)
     replace('oritech:basic_generator_block', iron, '#c:ingots/nickel')
-    replace('ae2:pattern_provider', iron, twilight)
+    replace('ae2:pattern_provider', '#c:ingots/nickel', twilight)
     replace('ae2:crafting_unit', iron, twilight)
+    replace('cauldron', 'iron_ingot', steel)
     replace('appliedas:lumen_cell_housing', iron, 'kubejs:sol_astral_ingot')
     replace('draconicevolution:energy_core', 'draconicevolution:wyvern_core', 'mekanism:ultimate_energy_cube')
     replace('ae2:chest', iron, "#c:ingots/dark_steel")
-    replace('bigreactors:basic_reactorcasing', 'minecraft:iron_ingot', 'minecraft:barrier')
-    replace('draconicevolution:particle_generator', 'minecraft:redstone_block', 'enderio:redstone_alloy_grinding_ball')
-    replace('draconicevolution:energy_core_stabilizer', 'minecraft:diamond', 'botania:mana_diamond')
-    replace('ae2:chest', 'minecraft:copper_ingot', 'enderio:dark_bimetal_gear')
+    replace('bigreactors:basic_reactorcasing', 'iron_ingot', 'barrier')
+    replace('draconicevolution:particle_generator', 'redstone_block', 'enderio:redstone_alloy_grinding_ball')
+    replace('draconicevolution:energy_core_stabilizer', 'diamond', 'botania:mana_diamond')
+    replace('ae2:chest', 'copper_ingot', 'enderio:dark_bimetal_gear')
     replace('ae2:basic_card', iron, twilight)
-    replace('draconicevolution:energy_pylon', 'minecraft:emerald', 'mysticalagriculture:emerald_seeds')
-    replace('draconicevolution:energy_pylon', 'minecraft:diamond', 'botania:mana_diamond')
+    replace('draconicevolution:energy_pylon', 'emerald', 'mysticalagriculture:emerald_seeds')
+    replace('draconicevolution:energy_pylon', 'diamond', 'botania:mana_diamond')
     replace('ae2:wireless_booster', iron, twilight)
     replace('actuallyadditions:atomic_reconstructor', 'minecraft:redstone', 'mekanism:enriched_redstone')
     replace('actuallyadditions:atomic_reconstructor', 'minecraft:iron_ingot', '#c:ingots/steel')
@@ -253,13 +255,12 @@ ServerEvents.recipes(event => {
     replace('ae2:drive', iron, 'enderio:end_steel_ingot')
     replace('nuclearcraft:alloy_smelter', '#c:bricks', 'industrialforegoing:pink_slime_ingot')
     replace('nuclearcraft:alloy_smelter', 'minecraft:blast_furnace', 'oritech:foundry_block')
-    replace('nuclearcraft:alloy_smelter', 'enderio:redstone_alloy_ingot', 'enderio:alloy_smelter')
+    replace('nuclearcraft:alloy_smelter', 'redstone', 'enderio:alloy_smelter')
     replace('ae2:basic_card', 'minecraft:gold_ingot', 'mekanism:enriched_gold')
     replace('ae2:blank_pattern', 'minecraft:glowstone_dust', 'mekanism:ingot_refined_glowstone')
     replace('advanced_ae:small_adv_pattern_provider', 'minecraft:redstone', 'mekanism:alloy_infused')
     replace('advanced_ae:small_adv_pattern_provider', 'minecraft:ender_pearl', 'enderio:ender_crystal_powder')
-    replace('oritech:basic_generator_block', '#c:gears/iron', '#c:gears/steel')
-    replace('oritech:basic_generator_block', '#c:stone', "#c:storage_blocks/copper")
+    replace('oritech:basic_generator_block', 'copper_ingot', "#c:storage_blocks/copper")
     replace('mekanism:basic_fluid_tank', iron, steel)
     replace('mekanism:advanced_fluid_tank', iron, darksteel)
     replace('oritech:machine_core_1', 'minecraft:crafting_table', '#c:dusts/diamond')
@@ -280,7 +281,6 @@ ServerEvents.recipes(event => {
     replace('gtceu:terminal', 'gtceu:wrought_iron_plate', '#c:plates/steel')
     replace('gtceu:hv_bender', '#gtceu:circuits/hv', '#gtceu:circuits/lv')
     replace('gtceu:hv_cutter', '#gtceu:circuits/hv', '#gtceu:circuits/lv')
-    replace('mmcr:terminal', 'mmcr:modularium', 'kubejs:modular_ingot')
     replace('excessive_utilities:manual_mill', 'excessive_utilities:polished_stone', 'divinerpg:divine_rock')
     replace('gtceu:hv_lathe', '#gtceu:circuits/hv', '#gtceu:circuits/lv')
     replace('gtceu:hv_laser_engraver', '#gtceu:circuits/hv', '#gtceu:circuits/lv')
@@ -292,7 +292,8 @@ ServerEvents.recipes(event => {
     replace('oritech:small_tank_block', 'copper_ingot', 'enderio:conductive_alloy_ingot')
     replace('oritech:refinery_module_block', 'copper_ingot', 'enderio:conductive_alloy_ingot')
     replace('oritech:refinery_block', 'cauldron', 'ender_eye')
-    replace('oritech:machine_frame_block', iron, steel)
+    replace('oritech:machine_frame_block', '#c:ingots/nickel', steel)
+    replace('oritech:machine_frame_block', 'iron_bars', 'enderio:dark_steel_bars')
     replace('javd:portal_block', 'minecraft:ender_pearl', 'minecraft:ender_eye')
     replace('enderio:end_steel_ingot', 'minecraft:obsidian', 'mekanism:ingot_refined_obsidian')
     replace('industrialforegoing:machine_frame_pity', iron, 'enderio:end_steel_ingot')
@@ -304,8 +305,16 @@ ServerEvents.recipes(event => {
     replace('gtceu:vacuum_freezer', '#gtceu:circuits/ev', '#gtceu:circuits/lv')
     replace('gtceu:hv_robot_arm', '#gtceu:circuits/hv', '#gtceu:circuits/lv')
     replace('resourcestrees:water_essence', 'minecraft:clay_ball', 'botania:rune_water')
-    replace('thermal:dynamo_magmatic', iron, darksteel)
     replace('astralsorcery:astrolabe', 'gold_ingot', 'malum:gold_node')
+    replace('gendustry:receptacle', 'redstone', 'enderio:redstone_alloy_grinding_ball')
+    replace('gendustry:receptacle', 'light_weighted_pressure_plate', 'naturesaura:gold_powder')
+    replace('forestry:squeezer', 'mekanism:ingot_tin', 'nuclearcraft:tin_silver_ingot')
+    RC_swaps.apply()
+
+    // MMCR's own recipes (hatches, buses, casings...) ask for its Modularium, which has no recipe here.
+    ;['minecraft:crafting_shaped', 'minecraft:crafting_shapeless'].forEach(type => {
+      event.replaceInput({ mod: 'mmcr', type: type }, 'mmcr:modularium', modular)
+    })
 
   // The chaos honeycomb centrifuge recipe is now defined in recipes/bees.js.
 
@@ -324,6 +333,9 @@ ServerEvents.recipes(event => {
       E: 'extendedcrafting:black_iron_slate'
     }
   )
+  event.shapeless('oritech:chainsaw', '#minecraft:planks')
+    .damageIngredient('oritech:chainsaw')
+    .id('reality:gt_plank')
 const shapelessCrafting = [
     {
       id: 'minecraft:flint_and_steel',
@@ -343,7 +355,7 @@ const shapelessCrafting = [
     {
       id: 'modpack:glint_and_steel',
       output: Item.of('astral_dimension:astral_dimension', {'minecraft:damage': 0}),
-      inputs: ['kubejs:seeneyes2', 'kubejs:modular_ingot']
+      inputs: ['kubejs:seeneyes2', modular]
     },
     {
       id: 'modpack:programmed_circuit',
@@ -513,7 +525,7 @@ const shapedCrafting = [
     pattern: ['B  ', ' A ', '   '],
     keys: {
       A: 'gtceu:hv_machine_hull',
-      B: 'kubejs:modular_ingot'
+      B: modular
     }
   },
   {
@@ -523,7 +535,7 @@ const shapedCrafting = [
     keys: {
       A: 'gtceu:hv_machine_hull',
       B: 'nuclearcraft:uranium_238',
-      C: 'kubejs:modular_ingot'
+      C: modular
     }
   },
   {
@@ -532,7 +544,7 @@ const shapedCrafting = [
     pattern: ['   ', ' A ', '  B'],
     keys: {
       A: 'gtceu:hv_machine_hull',
-      B: 'kubejs:modular_ingot'
+      B: modular
     }
   },
   {
@@ -648,7 +660,7 @@ const shapedCrafting = [
     pattern: ['   ', ' AB', '   '],
     keys: {
       A: 'gtceu:hv_machine_hull',
-      B: 'kubejs:modular_ingot'
+      B: modular
     }
   },
   {
@@ -657,7 +669,7 @@ const shapedCrafting = [
     pattern: ['   ', ' A ', ' B '],
     keys: {
       A: 'gtceu:hv_machine_hull',
-      B: 'kubejs:modular_ingot'
+      B: modular
     }    
   },
   {
@@ -666,7 +678,7 @@ const shapedCrafting = [
     pattern: [' B ', ' A ', '   '],
     keys: {
       A: 'gtceu:hv_machine_hull',
-      B: 'kubejs:modular_ingot'
+      B: modular
     }    
   },
   {
@@ -675,7 +687,7 @@ const shapedCrafting = [
     pattern: ['   ', 'BA ', '   '],
     keys: {
       A: 'gtceu:hv_machine_hull',
-      B: 'kubejs:modular_ingot'
+      B: modular
     }    
   },
   {
@@ -943,7 +955,7 @@ const shapedCrafting = [
         ).id(recipe.id);
   });
     shapelessCrafting.forEach(recipe => {
-    event.shapeless(Item.of(recipe.output), recipe.inputs).id(recipe.id);
+    event.shapeless(recipe.output, recipe.inputs).id(recipe.id);
   });
 })
 

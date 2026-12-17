@@ -149,6 +149,9 @@
                 player.tell('You are already in ' + route.name + '.');
                 return;
             }
+            // EP requirement (server_scripts/rr_ep.js). Checked here so the item is kept and no transfer error is logged.
+            let epGate = global.rrServerHooks.rrEpGateAllows;
+            if (typeof epGate === 'function' && !epGate(player, 'dimension', DESTINATION)) return;
             if (player.isPassenger() || player.isVehicle()) {
                 player.tell('Dismount and release passengers before entering the rift.');
                 return;

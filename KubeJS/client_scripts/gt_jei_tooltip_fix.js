@@ -1,4 +1,4 @@
-// Restore GregTech recipe-slot tooltips in JEI 19.49+.
+// Restore GregTech recipe-slot tooltips in JEI 19.49+ (updated for JEI 19.76).
 // GT 8.1.0 embeds ldlib 1.0.35.a, whose JEI slot renderer (ModularUIRecipeCategory$2) only implements the
 // 3-argument getTooltip(builder, ingredient, flag). JEI 19.49+ calls the newer 5-argument overload, whose default
 // falls back to the legacy list method that ldlib returns empty, so only JEI's mod-name line was shown.
@@ -24,6 +24,21 @@
     return;
   }
 
+  // JEI 19.76+ wraps a slot's custom renderer in DecoratingIngredientRenderer (field `delegate`); older JEI does not.
+  var Decorating = null, IngredientRenderer = null;
+  try {
+    Decorating = Java.loadClass('mezz.jei.common.ingredients.DecoratingIngredientRenderer');
+    IngredientRenderer = Java.loadClass('mezz.jei.api.ingredients.IIngredientRenderer');
+  } catch (err) {
+    // older JEI: renderers are not wrapped
+  }
+  var unwrap = function (renderer) {
+    for (var depth = 0; Decorating != null && renderer != null && renderer instanceof Decorating && depth < 4; depth++) {
+      renderer = Reflection.getPrivateField('delegate', IngredientRenderer, renderer, Decorating);
+    }
+    return renderer;
+  };
+
   var warned = false;
 
   // Returns the ldlib slot widget behind the JEI recipe slot under the mouse, or null.
@@ -31,15 +46,21 @@
     var window = mc.getWindow();
     var mouseX = mc.mouseHandler.xpos() * window.getGuiScaledWidth() / window.getScreenWidth();
     var mouseY = mc.mouseHandler.ypos() * window.getGuiScaledHeight() / window.getScreenHeight();
-    var layout = screen.getRecipeLayoutUnderMouse(mouseX, mouseY).orElse(null);
-    if (layout == null) return null;
-    var slot = layout.getRecipeLayout().getRecipeSlotUnderMouse(mouseX, mouseY).orElse(null);
+    // JEI 19.76's getRecipeLayoutUnderMouse returns empty while its new interactive-tooltip controller claims the
+    // mouse, which is the case while a slot tooltip is showing; so ask every visible layout for its slot instead.
+    var slot = null;
+    var layouts = screen.getVisibleRecipeLayouts();
+    for (var i = 0; i < layouts.size() && slot == null; i++) {
+      slot = layouts.get(i).getRecipeSlotUnderMouse(mouseX, mouseY).orElse(null);
+    }
+    // null when hovering JEI's ingredient list rather than a recipe
     if (slot == null || !(slot instanceof RecipeSlot)) return null;
     var displayed = slot.getDisplayedIngredient().orElse(null);
     if (displayed == null) return null;
     var overrides = Reflection.getPrivateField('rendererOverrides', RendererOverrides, slot, RecipeSlot);
+    // No overrides = the slot uses JEI's default renderer, so it is not an ldlib (GregTech) slot.
     if (overrides == null) return null;
-    var renderer = overrides.getIngredientRenderer(displayed.getType()).orElse(null);
+    var renderer = unwrap(overrides.getIngredientRenderer(displayed.getType()).orElse(null));
     if (renderer == null || !(renderer instanceof LdlibRenderer)) return null;
     return Reflection.getPrivateField('val$slot', LdlibSlot, renderer, LdlibRenderer);
   };

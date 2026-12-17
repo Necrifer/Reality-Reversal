@@ -1,8 +1,7 @@
 // priority: 1000000
 
 // Registers declarations on GT's native registry bus. Full restart required.
-// Supports the installed GTCEu 7.0.2 API on Minecraft 1.21.1 NeoForge.
-// Documentation and examples: migration/material-adapter-20261015/adapter-reference.json
+
 (function () {
   var EventPriority = Java.loadClass('net.neoforged.bus.api.EventPriority')
   var NewRegistryEvent = Java.loadClass('net.neoforged.neoforge.registries.NewRegistryEvent')

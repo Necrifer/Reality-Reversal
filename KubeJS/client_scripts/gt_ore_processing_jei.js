@@ -22,12 +22,17 @@
       GuiTextures: 'com.gregtechceu.gtceu.api.gui.GuiTextures',
       NeoForgeTypes: 'mezz.jei.api.neoforge.NeoForgeTypes',
       RecipeIngredientRole: 'mezz.jei.api.recipe.RecipeIngredientRole',
-      AlmostUnified: 'com.almostreliable.unified.api.AlmostUnified',
       JList: 'java.util.List',
       ArrayList: 'java.util.ArrayList'
     };
     var loaded = {};
     for (var key in names) loaded[key] = Java.loadClass(names[key]);
+    // Optional: without Almost Unified nothing is hidden in JEI, so pages keep their own items.
+    try {
+      loaded.AlmostUnified = Java.loadClass('com.almostreliable.unified.api.AlmostUnified');
+    } catch (err) {
+      loaded.AlmostUnified = null;
+    }
     C = loaded;
     return C;
   };
@@ -78,6 +83,7 @@
 
   // Returns the item Almost Unified keeps visible, or null if this item stays as it is.
   var unifiedTarget = function (item) {
+    if (C.AlmostUnified == null) return null;
     try {
       var target = C.AlmostUnified.INSTANCE.getVariantItemTarget(item);
       return target == null || String(target) === String(item) ? null : target;

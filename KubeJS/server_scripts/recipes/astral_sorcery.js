@@ -12,11 +12,13 @@ const stardust = 'astralsorcery:stardust'
 const shinygem = 'astralsorcery:resonating_gem'
 const solingot = 'kubejs:sol_astral_ingot'
 AstralSorcery.recipes(event => {
-   function inputchange (result, itemin, itemout) {event.replaceInput({output: Item.of(result)}, itemin, itemout)}
+   function inputchange (result, itemin, itemout) {return event.replaceInput({output: Item.of(result)}, itemin, itemout)}
     event.remove({id: 'astralsorcery:focal_combine/altar_illumination'})
     event.remove({id: 'astralsorcery:altar/astrolabe'})
     event.remove({id: 'appliedas:me_starlight_infuser'})
     event.remove({output: 'appliedas:constellation_core'})
+    function removeId (id) {return event.remove({id: id})}
+    removeId('appliedas:lumen_storage_component_1k_from_astral_processor')
     event.focal_combine('astralsorcery:altar_illumination', ['astralsorcery:marble_raw', 'astralsorcery:marble_raw', 'astralsorcery:marble_raw', 'crafting_table', 'kubejs:eyes3'])
         .duration(100)
     event.infusion('appliedas:lumen_processor', 'appliedas:printed_lumen_processor')
