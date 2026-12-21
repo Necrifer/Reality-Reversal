@@ -111,7 +111,7 @@ ServerEvents.recipes(event => {
   }
   function ingotform(fluid, amt, output, count) {
     return event.custom({
-      type: 'nucleacraft:ingot_former', 
+      type: 'nuclearcraft:ingot_former', 
       fluid_inputs: [nuclearfluid(fluid, amt)],
       item_outputs: [nuclearitem(output, count)],
       process_time: 300,

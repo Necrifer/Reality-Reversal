@@ -20,6 +20,9 @@ LootJS.modifiers(event => {
     .replaceLoot('minecraft:ice', 'ad_astra:glacian_leaves')
 
   event
+
+
+  event
     .addEntityModifier('ad_astra:corrupted_lunarian')
     .addLoot('ad_astra:raw_desh')
 
@@ -73,6 +76,24 @@ LootJS.modifiers(event => {
     .addTableModifier('minecraft:chests/woodland_mansion').removeLoot('minecraft:resin_chunk')
 });
 
+const divstone = ['divinity:divine_stone', 'divinity:divine_deepslate']
+// these blocks do not have any loot when broken, so the below stuff is needed.
+// first make it breakable by a tool, then when broken, it drops itself as a loot.
+ServerEvents.tags('block', event => {
+  event.add('minecraft:mineable/pickaxe', divstone) //add the above blocks as a tag to breakable by pickaxe.
+})
+const divblock = ['divinity:divine_dirt', 'divinity:divine_sand', 'divinity:divine_gravel']
+// these do not need tools.
+divstone.forEach(id => {
+  BlockEvents.drops(id, event => {
+    event.addItem(Item.of(id))
+  })
+})
+divblock.forEach(id => {
+  BlockEvents.drops(id, event => {
+    event.addItem(Item.of(id))
+  })
+})
   // sample for removing from loot table
 //  event
 //    .addTableModifier(

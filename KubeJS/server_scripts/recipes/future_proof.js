@@ -18,4 +18,5 @@ ServerEvents.recipes(event => {
     idRemove('excessive_utilities:rainbow_generator')
     idRemove('thaumaturge:dust_trigger/cauldron_to_crucible')
     idRemove('extendedae:ex_molecular_assembler')
+    idRemove('divinity:divine_core_jei')
 })

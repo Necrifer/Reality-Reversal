@@ -14,7 +14,7 @@
   const RESERVE = 0.1
   // Limit Break: aura and magicule must both be at CAP (the most Tensura stores). Each LB takes CAP from max
   // aura and from max magicule, down to MAX_FLOOR each, and leaves RESERVE of the new maximum as current EP.
-  const CAP = 2147483647
+  const CAP = 2000000000
   const MAX_FLOOR = 50000
   const CONFIRM_MS = 10000
   // Power = max EP below LB 1, then 4.29 billion x POWER_PER_LB^LB. Condensed Power is added on top.
@@ -103,7 +103,7 @@
 
   const pendingBreaks = {} // player UUID -> time of the first use (memory only)
   const limitBreak = player => {
-    const s = read(player), uuid = String(player.getStringUUID()), now = Date.now()
+    const s = read(player), uuid = String(player.getStringUuid()), now = Date.now()
     if (s.aura < CAP || s.magicule < CAP) {
       delete pendingBreaks[uuid]
       bar(player, Text.of('Limit Break needs ' + fmt(CAP) + ' aura and magicule (you have ' + fmt(s.aura) + ' and ' + fmt(s.magicule) + ').').red())
