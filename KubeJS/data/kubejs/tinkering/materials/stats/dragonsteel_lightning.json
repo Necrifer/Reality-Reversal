@@ -1,0 +1,58 @@
+{
+  "stats": {
+    "tconstruct:head": {
+      "durability": 8000,
+      "melee_attack": 24.0,
+      "mining_speed": 10.0,
+      "mining_tier": "minecraft:netherite"
+    },
+    "tconstruct:handle": {
+      "durability": 0.0,
+      "melee_damage": 0.0,
+      "melee_speed": 0.0,
+      "mining_speed": 0.0
+    },
+    "tconstruct:binding": {},
+    "tconstruct:limb": {
+      "accuracy": 0.0,
+      "draw_speed": 0.0,
+      "durability": 8000,
+      "velocity": 0.0
+    },
+    "tconstruct:grip": {
+      "accuracy": 0.0,
+      "durability": 0.0,
+      "melee_damage": 24.0
+    },
+    "tconstruct:maille": {},
+    "tconstruct:plating_helmet": {
+      "armor": 2.0,
+      "durability": 660,
+      "knockback_resistance": 0.0,
+      "toughness": 2.0
+    },
+    "tconstruct:plating_chestplate": {
+      "armor": 7.0,
+      "durability": 960,
+      "knockback_resistance": 0.0,
+      "toughness": 2.0
+    },
+    "tconstruct:plating_leggings": {
+      "armor": 5.0,
+      "durability": 900,
+      "knockback_resistance": 0.0,
+      "toughness": 2.0
+    },
+    "tconstruct:plating_boots": {
+      "armor": 2.0,
+      "durability": 780,
+      "knockback_resistance": 0.0,
+      "toughness": 2.0
+    },
+    "tconstruct:plating_shield": {
+      "durability": 1080,
+      "knockback_resistance": 0.0,
+      "toughness": 2.0
+    }
+  }
+}

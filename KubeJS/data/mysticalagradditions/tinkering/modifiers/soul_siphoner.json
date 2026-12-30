@@ -1,0 +1,14 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:volatile_float",
+      "each_level": 0.2,
+      "flag": "tconstruct:experience",
+      "hooks": [
+        "tconstruct:volatile_data",
+        "tconstruct:projectile_launch"
+      ]
+    }
+  ]
+}

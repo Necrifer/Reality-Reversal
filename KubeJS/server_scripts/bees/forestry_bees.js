@@ -9,7 +9,7 @@
 // falls back to when a mutation has no Forestry parent (Productive Bees nest-only / item-crafted bees).
 var RR_BEE_GENERA = {
   fabrapis:    ['forestry:industrious', 'forestry:diligent'],   // metals, alloys, tech mods
-  elementapis: ['forestry:industrious', 'forestry:austere'],    // chemlib elements
+  elementapis: ['forestry:industrious', 'forestry:austere'],    // chemical elements
   gemmapis:    ['forestry:majestic', 'forestry:diligent'],      // gems
   arcanapis:   ['magicbees:mystical', 'magicbees:sorcerous'],   // magic mods
   peregrapis:  ['forestry:ended', 'forestry:demonic'],          // other dimensions
@@ -45,8 +45,11 @@ ServerEvents.recipes(function (event) {
   var BlockRegistry = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').BLOCK
   var missing = []
 
+  // An empty tag comes back as one Barrier (NeoForge), which must not count as an item.
   function tagStacks(tag) {
-    try { return Ingredient.of('#' + tag).getStackArray() } catch (e) { return [] }
+    try {
+      return Ingredient.of('#' + tag).getStackArray().filter(function (s) { return String(s.id) !== 'minecraft:barrier' })
+    } catch (e) { return [] }
   }
   function auTarget(tag) {
     try {
@@ -88,14 +91,15 @@ ServerEvents.recipes(function (event) {
     })
     return outs
   }
+  function hasFluid(v) { return !!(v.f && v.f[0] && Fluid.exists(v.f[0])) }
   // First variant whose tag conditions hold (same rule as the Productive Bees recipe conditions) and that has an
-  // output which resolves; the generator always puts the inferred material variants last as the fallback.
+  // output which resolves (gas bees only have a fluid, for the GT centrifuge); the generator always puts the inferred material variants last as the fallback.
   function variantOf(name, entry) {
     for (var i = 0; i < entry.o.length; i++) {
       var v = entry.o[i]
       if (!v.w.every(function (w) { return (hasItems(w[0]) ? 1 : 0) === w[1] })) continue
       var outs = outputsOf(name, v)
-      if (outs.length) return {v: v, outs: outs}
+      if (outs.length || hasFluid(v)) return {v: v, outs: outs}
     }
     return null
   }
@@ -135,11 +139,24 @@ ServerEvents.recipes(function (event) {
     var extras = comb ? [{item: 'forestry:beeswax', chance: 0.5}, {item: 'forestry:honey_drop', chance: 0.6}] : []
     event.custom({type: 'forestry:centrifuge', id: fid, input: {item: input}, time: 20, products: extras.concat(outs)}).id(fid)
 
-    var gt = event.recipes.gtceu.centrifuge('kubejs:bees/' + name).itemInputs(input)
-    if (comb) gt.chancedOutput('forestry:beeswax', 5000, 0)
-    outs.forEach(function (o) { gt.chancedOutput(Item.of(o.item, o.count), Math.round(o.chance * 10000), 0) })
-    if (v.f && v.f[0] && Fluid.exists(v.f[0])) gt.outputFluids(v.f[1] + 'x ' + v.f[0])
-    gt.duration(160).EUt(16)
+    var gtOutputs = {item: outs.map(function (o) { return gtItem(o.item, o.count, Math.round(o.chance * 10000)) })}
+    if (comb) gtOutputs.item.unshift(gtItem('forestry:beeswax', 1, 5000))
+    if (hasFluid(v)) gtOutputs.fluid = [gtContent({amount: v.f[1], value: [{fluid: v.f[0]}]}, 10000)]
+    event.custom({
+      type: 'gtceu:centrifuge',
+      duration: 160,
+      inputs: {item: [gtItem(input, 1, 10000)]},
+      outputs: gtOutputs,
+      tickInputs: {eu: [gtContent(16, 10000)]}
+    }).id('kubejs:centrifuge/bees/' + name)
+  }
+
+  // GregTech 7.5.3 recipe JSON parts (its KubeJS support does not work with KubeJS 7); chance is out of 10000.
+  function gtContent(content, chance) {
+    return {content: content, chance: chance, maxChance: 10000, tierChanceBoost: 0}
+  }
+  function gtItem(id, count, chance) {
+    return gtContent({type: 'gtceu:sized', count: count, ingredient: {item: id}}, chance)
   }
 
   if (missing.length) console.warn('[forestry_bees] unresolved (' + missing.length + '): ' + missing.join('; '))

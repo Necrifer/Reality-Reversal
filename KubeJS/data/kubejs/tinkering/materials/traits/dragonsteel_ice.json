@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:permafrost",
+      "level": 1
+    }
+  ]
+}

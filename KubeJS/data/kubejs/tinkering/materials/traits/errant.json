@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:race_condition",
+      "level": 1
+    }
+  ]
+}

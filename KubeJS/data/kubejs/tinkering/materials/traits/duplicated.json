@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:stack_overflow",
+      "level": 1
+    }
+  ]
+}

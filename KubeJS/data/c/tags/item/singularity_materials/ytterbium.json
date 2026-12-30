@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/ytterbium"
+    {
+      "id": "#c:ingots/ytterbium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/ytterbium",
+      "required": false
+    }
   ]
 }

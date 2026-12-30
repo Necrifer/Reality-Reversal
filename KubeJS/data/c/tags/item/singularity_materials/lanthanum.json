@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/lanthanum"
+    {
+      "id": "#c:ingots/lanthanum",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/lanthanum",
+      "required": false
+    }
   ]
 }

@@ -53,7 +53,7 @@ ServerEvents.recipes(event => {
     function replace(result, oldInput, newInput){ BOT_swaps.add(result, oldInput, newInput) }
     replace('botania:glimmering_livingwood_log', 'glowstone', 'botania:terrasteel_nugget')
     replace('botania:glimmergin_livingwood', 'glowstone', 'botania:terrasteel_nugget')
-    replace('botania:mana_pylon', 'gold_ingot', 'malum:hallowed_gold_ingot')
+    replace('botania:mana_pylon', 'gold_ingot', 'kubejs:placeholder_ingot') // was malum:hallowed_gold_ingot
     BOT_swaps.apply()
     // The default apothecary is gated (extended_crafting.js). The 14 cosmetic variants used to skip that gate
     // with petals; they now need a default apothecary in the petal slot (2026-12-12).
@@ -73,12 +73,12 @@ ServerEvents.recipes(event => {
     });
     IdRemoval('botania:runic_altar/deception')
     IdRemoval('botania:petal_apothecary/orechid_ignem')
-    runicAltar('botania:rune_air', ['botania:ender_air_bottle', 'aether:golden_aercloud', 'enderio:cloud_seed_bucket', 'malum:aerial_spirit', 'aether:zanite_gemstone'], 5200);
+    runicAltar('botania:rune_air', ['botania:ender_air_bottle', 'aether:golden_aercloud', 'enderio:cloud_seed_bucket', 'kubejs:placeholder_ingot', 'aether:zanite_gemstone'], 5200); // was malum:aerial_spirit
     runicAltar('botania:rune_earth', ['mysticalagriculture:prosperity_seed_base', 'cyclic:soil', visCrystal('terra'), 'mysticalagriculture:earth_agglomeratio', 'minecraft:sculk'], 5200);
-    runicAltar('botania:rune_fire', [blazePrediction, 'ars_nouveau:red_archwood_log', 'twilightforest:fiery_block', 'malum:infernal_spirit', 'gtceu:blaze_bucket'], 5200);
+    runicAltar('botania:rune_fire', [blazePrediction, 'ars_nouveau:red_archwood_log', 'twilightforest:fiery_block', 'kubejs:placeholder_ingot', 'gtceu:blaze_bucket'], 5200); // was malum:infernal_spirit
     runicAltar('botania:rune_water', ['minecraft:water_bucket', 'divinerpg:aquatic_ingot', 'minecraft:heart_of_the_sea', visCrystal('aqua'), 'projecte:evertide_amulet'], 5200);
     runicAltar('botania:rune_winter', ['botania:rune_earth', 'botania:rune_water', 'divinerpg:frozen_stone', 'minecraft:blue_ice', undamagedIceRing], 8000);
-    runicAltar('botania:rune_autumn', ['botania:rune_air', 'botania:rune_fire', 'malum:soulwood', 'malum:soulwood', 'malum:soulwood', 'spectrum:bottle_of_decay_away'], 10000);
+    runicAltar('botania:rune_autumn', ['botania:rune_air', 'botania:rune_fire', 'kubejs:placeholder_ingot', 'kubejs:placeholder_ingot', 'kubejs:placeholder_ingot', 'spectrum:bottle_of_decay_away'], 10000); // was malum:soulwood
     runicAltar('appliedas:astral_processor', ['appliedas:printed_astral_processor', 'appliedas:printed_astral_processor', 'ae2:logic_processor', 'astralsorcery:liquid_starlight_bucket', 'kubejs:sol_astral_ingot'], 20000)
     runicAltar('botania:rune_deception', ['botania:rune_greed', 'botania:rune_wrath', 'botania:rune_gluttony', 'botania:rune_sloth', 'botania:rune_lust', 'botania:rune_pride', 'botania:rune_envy'], 20000);
 

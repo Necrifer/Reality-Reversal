@@ -296,17 +296,17 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         'AKCLA'
     ], {
         A: 'aether:enchanted_gravitite',
-        B: 'malum:aqueous_spirit',
+        B: 'kubejs:placeholder_ingot', // was malum:aqueous_spirit
         C: 'actuallyadditions:black_quartz',
-        D: 'malum:earthen_spirit',
-        E: 'malum:sacred_spirit',
+        D: 'kubejs:placeholder_ingot', // was malum:earthen_spirit
+        E: 'kubejs:placeholder_ingot', // was malum:sacred_spirit
         F: 'mysticalagriculture:inferium_essence',
-        G: 'malum:wicked_spirit',
+        G: 'kubejs:placeholder_ingot', // was malum:wicked_spirit
         H: modular,
-        I: 'malum:eldritch_spirit',
-        J: 'malum:infernal_spirit',
-        K: 'malum:arcane_spirit',
-        L: 'malum:aerial_spirit'
+        I: 'kubejs:placeholder_ingot', // was malum:eldritch_spirit
+        J: 'kubejs:placeholder_ingot', // was malum:infernal_spirit
+        K: 'kubejs:placeholder_ingot', // was malum:arcane_spirit
+        L: 'kubejs:placeholder_ingot' // was malum:aerial_spirit
     })
 
     table('infernium_crystal', 1, 'matc:inferium_crystal', [
@@ -314,7 +314,7 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         'BCB',
         'ABA'
     ], {
-        A: 'malum:soul_stained_steel_ingot',
+        A: 'kubejs:placeholder_ingot', // was malum:soul_stained_steel_ingot
         B: 'mysticalagriculture:prosperity_shard',
         C: 'mysticalagriculture:inferium_gemstone'
     })
@@ -448,7 +448,7 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         C: 'twilightforest:wrought_iron_bar'
     })
 
-    combination('modularium_simple', '8x kubejs:modular_ingot', 'malum:soul_stained_steel_ingot', [
+    combination('modularium_simple', '8x kubejs:modular_ingot', 'kubejs:placeholder_ingot', [ // was malum:soul_stained_steel_ingot
         'nuclearcraft:tough_alloy_ingot',
         'extendedcrafting:crystaltine_block',
         'spectrum:liquid_crystal_bucket',
@@ -458,7 +458,7 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         'projectexpansion:magenta_matter',
         'botania:dreamwood',
         'kubejs:law_ingot',
-        'malum:warp_flux',
+        'kubejs:placeholder_ingot', // was malum:warp_flux
         'botania:elementium_ingot',
         auraBottle('end'),
         'bigreactors:redfrigium_bucket',
@@ -531,14 +531,14 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         'AA   '
     ], {
         A: 'oritech:electrum_ingot',
-        B: 'malum:sacred_spirit',
+        B: 'kubejs:placeholder_ingot', // was malum:sacred_spirit
         C: 'ae2:printed_calculation_processor',
         D: 'mekanism:ultimate_control_circuit',
         E: 'oritech:machine_core_4',
-        F: 'malum:hallowed_gold_ingot',
+        F: 'kubejs:placeholder_ingot', // was malum:hallowed_gold_ingot
         // NuclearCraft's melter makes Cyclic's redstone fluid, so either redstone bucket is accepted.
         G: [{ item: 'nuclearcraft:redstone_bucket' }, { item: 'cyclic:redstone_bucket' }],
-        H: 'malum:wicked_spirit',
+        H: 'kubejs:placeholder_ingot', // was malum:wicked_spirit
         I: 'ae2:printed_engineering_processor'
     })
 
@@ -707,7 +707,7 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         R: 'gtceu:invar_rod',
         S: 'projectexpansion:dark_emc_link',
         T: 'botania:terrasteel_ingot',
-        U: 'malum:ether',
+        U: 'kubejs:placeholder_ingot', // was malum:ether
         V: 'woot_revived:stygian_ingot',
         W: 'nuclearcraft:uranium_233',
         X: 'nuclearcraft:neptunium_236',
@@ -913,7 +913,7 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         N: 'projectexpansion:green_matter',
         O: 'draconicevolution:awakened_core',
         P: 'gtceu:taint_rod',
-        Q: withComponents('malum:twisted_iridescent_ether_brazier', { 'malum:secondary_dye_color': { rgb: 7238307 } }),
+        Q: 'kubejs:placeholder_ingot', // was malum:twisted_iridescent_ether_brazier (secondary dye rgb 7238307)
         R: 'bigreactors:energycore',
         S: 'actuallyadditions:empowered_void_crystal_block',
         T: 'draconicevolution:draconium_core',
@@ -985,7 +985,7 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         q: withComponents('mob_grinding_utils:tank', {'mob_grinding_utils:fluid': {amount: 32000, id: 'kubejs:instability'}}),
         t: 'kubejs:eden_fluid_bucket',
         N: 'auroral:shimmersteel_ingot',
-        D: 'gtceu:chronomatic_glass_ingot',
+        D: 'gtna:chronomatic_glass_ingot',
         C: 'kubejs:eyes3',
         E: 'kubejs:seeneyes2',
         A: 'botania:rune_deception',
@@ -1008,8 +1008,8 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         A: 'enderio:dark_steel_ingot',
         B: 'divinerpg:anthracite',
         C: 'astralsorcery:marble_raw',
-        D: 'malum:runewood_planks',
-        E: 'malum:sacred_spirit'
+        D: 'kubejs:placeholder_ingot', // was malum:runewood_planks
+        E: 'kubejs:placeholder_ingot' // was malum:sacred_spirit
     })
 
     table('constellation_core', 2, '8x appliedas:constellation_core', [
@@ -1084,7 +1084,7 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         'ACA'
     ], {
         A: 'twilightforest:wrought_iron_bar',
-        B: 'gtceu:chronomatic_glass_ingot',
+        B: 'gtna:chronomatic_glass_ingot',
         C: 'auroral:shimmersteel_ingot'
     })
 
@@ -1106,14 +1106,14 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         E: 'gaiadimension:aura_block',
         F: 'nuclearcraft:curium_246',
         G: 'astralsorcery:resonating_gem',
-        H: 'malum:block_of_grim_talc',
+        H: 'kubejs:placeholder_ingot', // was malum:block_of_grim_talc
         I: 'actuallyadditions:empowered_emeradic_crystal',
         J: 'astralsorcery:dynamism_gem_night',
         K: 'excessive_utilities:demon_ingot',
         L: 'nuclearcraft:fuel_berkelium_heb_248',
         M: 'gaiadimension:hot_dust',
         N: 'naturesaura:infused_iron',
-        O: 'gtceu:chronomatic_glass_ingot',
+        O: 'gtna:chronomatic_glass_ingot',
         P: 'nuclearcraft:plutonium_239',
         Q: singularity('coal_coke'),
         R: singularity('ender'),
@@ -1241,4 +1241,38 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         F: 'divinerpg:eden_heart'
     })
 
+    event.remove({ id: 'bloodmagic:sacrificial_dagger' })
+    event.custom({
+        type: 'extendedcrafting:shaped_table',
+        key: {
+            B: { tag: 'c:ingots/platinum' },
+            C: { item: 'immersiveengineering:stick_treated' },
+            D: { item: 'twilightforest:wrought_iron_bar' },
+            F: { tag: 'c:rods/steel' },
+            G: { tag: 'c:plates/end_steel' },
+            E: { tag: 'botania:manasteel_ingots' },
+            H: { tag: 'c:gems/fluix' },
+            A: { tag: 'forge:gems/prescient_crystal' },
+            I: { tag: 'forge:gems/shadow' }
+        },
+        pattern: ['A   I', ' BEH ', ' GDE ', ' FGB ', 'C   A'],
+        tier: 2,
+        result: { id: 'bloodmagic:sacrificialdagger', count: 1 }
+    }).id('modpack:bloodmagic/sacrificialdagger')
+    event.remove({ id: 'bloodmagic:blood_altar' })
+    event.custom({
+        type: 'extendedcrafting:shaped_table',
+        key: { A: { item: 'tconstruct:seared_bricks' }, B: { item: 'tconstruct:seared_brick' }, C: { item: 'mekanism:enriched_redstone' }, D: { item: 'spectrum:blood_orchid_petal' }, E: { item: 'abyssalcraft:cpearl' }, F: { item: 'thaumaturge:essentia_crystal' }, H: { item: 'actuallyadditions:empowered_restonia_crystal_block' }, G: { item: 'immersiveengineering:wirecoil_redstone' }, I: { item: 'minecraft:wither_skeleton_skull' }, J: { item: 'minecraft:dragon_egg' } },
+        pattern: ['AIJIA', 'DFIFD', 'AEHEA', 'CGFGC', 'ABABA'],
+        tier: 2,
+        result: { id: 'bloodmagic:altar', count: 1 }
+    }).id('modpack:crafttweaker/nuclearcraft_basic_plating_easy')
+    event.remove({ id: 'forestry:sturdy_casing' })
+    event.custom({
+        type: 'extendedcrafting:shaped_table',
+        key: { A: { tag: 'c:ingots/bronze' } },
+        pattern: ['AAA', 'A A', 'AAA'],
+        tier: 1,
+        result: { id: 'forestry:sturdy_casing', count: 1 }
+    }).id('modpack:crafttweaker/nuclearcraft_basic_plating_easy_3')
 })

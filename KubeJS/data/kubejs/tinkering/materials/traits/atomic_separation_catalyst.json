@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:volatile",
+      "level": 1
+    }
+  ]
+}

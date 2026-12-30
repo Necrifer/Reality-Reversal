@@ -1,0 +1,41 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:fiery_attack",
+      "seconds": {
+        "each_level": 3.0
+      }
+    },
+    {
+      "type": "tconstruct:conditional_melee_damage",
+      "each_level": 0.06,
+      "percent": true,
+      "target": "mantle:on_fire"
+    },
+    {
+      "type": "tconstruct:conditional_power",
+      "each_level": 0.06,
+      "percent": true,
+      "target": "mantle:on_fire"
+    },
+    {
+      "type": "tconstruct:protection",
+      "damage_source": {
+        "type": "mantle:and",
+        "predicates": [
+          "mantle:can_protect",
+          {
+            "type": "mantle:tag",
+            "tag": "tconstruct:protection/fire"
+          }
+        ]
+      },
+      "each_level": 2,
+      "tool": {
+        "type": "mantle:tag",
+        "tag": "tconstruct:modifiable/armor"
+      }
+    }
+  ]
+}

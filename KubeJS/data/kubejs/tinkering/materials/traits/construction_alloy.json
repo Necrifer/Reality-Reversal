@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:work_hardened",
+      "level": 1
+    }
+  ]
+}

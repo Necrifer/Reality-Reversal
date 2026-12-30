@@ -1,7 +1,7 @@
-// Seven MMR machines migrated to installed MMCR 0.1.0; restart after editing startup definitions.
+// Six MMR machines migrated to installed MMCR 0.1.0; restart after editing startup definitions.
 ;(function () {
   var machines = JsonIO.read('config/reality_reversal/mmcr_port_machines.json').machines;
-  if (machines == null || machines.length !== 7) throw new Error('Incomplete MMCR machine catalogue');
+  if (machines == null || machines.length !== 6) throw new Error('Incomplete MMCR machine catalogue');
   global.rrMmcrMachines = machines;
   global.rrMmcrMissingBlocks = function (machineId) {
     var Registry = Java.loadClass('net.minecraft.core.registries.BuiltInRegistries').BLOCK;

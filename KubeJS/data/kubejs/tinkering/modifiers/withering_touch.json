@@ -1,0 +1,32 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:weapon_mob_effect",
+      "effect": "minecraft:wither",
+      "level": {
+        "flat": 2.0
+      },
+      "time": {
+        "flat": 60.0
+      }
+    },
+    {
+      "type": "tconstruct:counter_mob_effect",
+      "chance": {
+        "each_level": 0.12
+      },
+      "effect": "minecraft:wither",
+      "level": {
+        "flat": 1.0
+      },
+      "time": {
+        "flat": 80.0
+      },
+      "tool": {
+        "type": "mantle:tag",
+        "tag": "tconstruct:modifiable/armor"
+      }
+    }
+  ]
+}

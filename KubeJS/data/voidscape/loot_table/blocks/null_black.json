@@ -6,7 +6,7 @@
       "entries": [
         {
           "type": "minecraft:item",
-          "name": "voidscape:null_black"
+          "name": "dimdoors:clod"
         }
       ],
       "conditions": [

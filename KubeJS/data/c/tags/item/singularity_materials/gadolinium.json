@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/gadolinium"
+    {
+      "id": "#c:ingots/gadolinium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/gadolinium",
+      "required": false
+    }
   ]
 }

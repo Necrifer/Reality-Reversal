@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/praseodymium"
+    {
+      "id": "#c:ingots/praseodymium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/praseodymium",
+      "required": false
+    }
   ]
 }

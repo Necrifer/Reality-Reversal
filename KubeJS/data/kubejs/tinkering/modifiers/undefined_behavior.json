@@ -1,0 +1,42 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:weapon_mob_effect",
+      "effect": "minecraft:nausea",
+      "level": {
+        "flat": 1.0
+      },
+      "time": {
+        "flat": 100.0
+      }
+    },
+    {
+      "type": "tconstruct:weapon_mob_effect",
+      "effect": "minecraft:blindness",
+      "level": {
+        "flat": 1.0
+      },
+      "time": {
+        "flat": 20.0,
+        "random": 20.0
+      }
+    },
+    {
+      "type": "tconstruct:teleport_dodge",
+      "chance": {
+        "each_level": 0.04
+      },
+      "cooldown": {
+        "flat": 200
+      },
+      "damage_source": {
+        "type": "mantle:and",
+        "predicates": [
+          "mantle:can_protect",
+          "mantle:has_entity"
+        ]
+      }
+    }
+  ]
+}

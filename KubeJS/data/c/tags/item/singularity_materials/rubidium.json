@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/rubidium"
+    {
+      "id": "#c:ingots/rubidium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/rubidium",
+      "required": false
+    }
   ]
 }

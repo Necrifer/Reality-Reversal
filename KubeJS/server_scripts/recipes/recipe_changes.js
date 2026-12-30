@@ -36,6 +36,8 @@ ServerEvents.recipes(event => {
     'ae2:network/blocks/inscribers',
     'botania:runic_altar/earth',
     'botania:runic_altar/fire',
+    'excessive_utilities:diamond_spike',
+    'excessive_utilities:golden_spike',
     'excessive_utilities:machine_block',
     'avaritia:eternal_singularity',
     'envirocore:items/obsidian_plate',
@@ -79,8 +81,6 @@ ServerEvents.recipes(event => {
     'ad_astra:fuel_refinery',
     'mysticalagriculture:prudentium_farmland_till',
     'mysticalagriculture:prudentium_farmland',
-    'mysticalagriculture:tertium_farmland_till',
-    'mysticalagriculture:tertium_farmland',
     'mysticalagriculture:imperium_farmland',
     'mysticalagriculture:imperium_farmland_till',
     'mysticalagriculture:supremium_farmland_till',
@@ -104,7 +104,6 @@ ServerEvents.recipes(event => {
     'projecte:transmutation_table',
     'oritech:crafting/foundry',
     'mekanismgenerators:generator/bio',
-    'nuclearcraft:plate_advanced',
     'extendedcrafting:crystaltine_ingot',
     'botania:petal_apothecary',
     'matc:supremium_crystal',
@@ -126,6 +125,7 @@ ServerEvents.recipes(event => {
     'avaritia:neutron_compressor',
     'oritech:crafting/alloy/adamant',
     'minecraft:ender_eye',
+    'appliedas:inscriber/astral_processor',
     'dog:cosmic_worm',
     'draconicevolution:crafting_core',
     'mysticalagriculture:infusion_pedestal',
@@ -165,6 +165,7 @@ ServerEvents.recipes(event => {
     'bswb:command_block',
     'draconicevolution:components/wyvern_core',
     'jei:/mekanismgenerators/rotary/deuterium',
+    'immersiveengineering:crafting/electrum_mix',
     'gaiadimension:glint_and_gold',
     'spectrum:liquid_crystal_converting/resin_clump_from_log',
     'spectrum:liquid_crystal_converting/resin_clump_from_heart',
@@ -216,7 +217,7 @@ ServerEvents.recipes(event => {
     replace('oritech:assembler_block', 'minecraft:copper_ingot', twilight)
     replace('ae2:interface', iron, twilight)
     replace('minecraft:blast_furnace', iron, steel)
-    replace('nuclearcraft:motor', 'minecraft:gold_nugget', 'malum:hallowed_gold_ingot')
+    replace('nuclearcraft:motor', 'minecraft:gold_nugget', 'kubejs:placeholder_ingot') // was malum:hallowed_gold_ingot
     replace('nuclearcraft:motor', iron, darksteel)
     replace('ae2:me_p2p_tunnel', iron, twilight)
     replace('minecraft:crafter', iron, darksteel)
@@ -305,8 +306,10 @@ ServerEvents.recipes(event => {
     replace('gtceu:vacuum_freezer', '#gtceu:circuits/ev', '#gtceu:circuits/lv')
     replace('gtceu:hv_robot_arm', '#gtceu:circuits/hv', '#gtceu:circuits/lv')
     replace('resourcestrees:water_essence', 'minecraft:clay_ball', 'botania:rune_water')
-    replace('astralsorcery:astrolabe', 'gold_ingot', 'malum:gold_node')
+    replace('astralsorcery:astrolabe', 'gold_ingot', 'kubejs:placeholder_ingot') // was malum:gold_node
     replace('gendustry:receptacle', 'redstone', 'enderio:redstone_alloy_grinding_ball')
+    replace('gendustry:genetics_processor', '#c:singularity_materials/quartz', 'botania:quartz_elven')
+    replace('gendustry:genetics_processor', 'diamond', 'excessive_utilities:diamond_spike')
     replace('gendustry:receptacle', 'light_weighted_pressure_plate', 'naturesaura:gold_powder')
     replace('forestry:squeezer', 'mekanism:ingot_tin', 'nuclearcraft:tin_silver_ingot')
     RC_swaps.apply()
@@ -337,6 +340,7 @@ ServerEvents.recipes(event => {
     .damageIngredient('oritech:chainsaw')
     .id('reality:gt_plank')
 const shapelessCrafting = [
+  
     {
       id: 'minecraft:flint_and_steel',
       output: 'minecraft:flint_and_steel',
@@ -365,7 +369,7 @@ const shapelessCrafting = [
     {
       id: 'modpack:ars_nouveau/novice_spell_book',
       output: 'ars_nouveau:novice_spell_book',
-      inputs: ['malum:soulwood_log', 'botania:rune_fire', 'thaumaturge:essentia_crystal']
+      inputs: ['kubejs:placeholder_ingot', 'botania:rune_fire', 'thaumaturge:essentia_crystal'] // was malum:soulwood_log
     },
     {id: 'modpack:divinerpg/divine_rock',
     output: 'divinerpg:divine_rock',
@@ -398,6 +402,26 @@ const shapedCrafting = [
       G: 'gaiadimension:labradorite',
       H: 'gaiadimension:proustite',
       I: 'gaiadimension:stibnite'
+    }
+  },
+  {
+    id: 'reality:diamond_spike',
+    output: 'excessive_utilities:diamond_spike',
+    pattern: [' A ', 'ABA', 'BCB'],
+    keys: {
+      A: 'abyssalcraft:diamondu',
+      B: 'excessive_utilities:golden_spike',
+      C: 'tconstruct:molten_diamond_bucket'
+    }
+  },
+  {
+    id: 'reality:golden_spike',
+    output: 'excessive_utilities:golden_spike',
+    pattern: [' A ', 'ABA', 'BCB'],
+    keys: {
+      A: 'golden_sword',
+      B: 'excessive_utilities:iron_spike',
+      C: 'astral_dimension:golden_bone_meal'
     }
   },
   {
@@ -452,7 +476,7 @@ const shapedCrafting = [
     output: 'minecraft:beehive',
     pattern: ['DCD', 'BAB', 'DCD'],
     keys: {
-      A: 'malum:sacred_spirit',
+      A: 'bloodmagic:etherealslate',
       B: '#c:honeycombs',
       C: '#minecraft:planks',
       D: 'naturesaura:gold_powder'
@@ -662,15 +686,6 @@ const shapedCrafting = [
       A: 'gtceu:hv_machine_hull',
       B: modular
     }
-  },
-  {
-    id: 'mmcr:soul_capturer',
-    output: 'mmcr:soul_capturer_controller',
-    pattern: ['   ', ' A ', ' B '],
-    keys: {
-      A: 'gtceu:hv_machine_hull',
-      B: modular
-    }    
   },
   {
     id: 'mmcr:anomalous_condenser',
@@ -957,5 +972,38 @@ const shapedCrafting = [
     shapelessCrafting.forEach(recipe => {
     event.shapeless(recipe.output, recipe.inputs).id(recipe.id);
   });
+    event.remove({ id: 'galacticraftcore:shaped/circuit_fabricator' })
+    event.custom({
+        type: 'minecraft:crafting_shaped',
+        key: {
+            U: { item: 'minecraft:stone_button' },
+            V: { item: 'galacticraftcore:aluminumwire' },
+            W: { tag: 'c:ingots/aluminum' },
+            X: { item: 'minecraft:lever' },
+            Z: { item: 'minecraft:redstone_torch' },
+            A: { item: 'minecraft:barrier' }
+        },
+        pattern: ['WXW', 'UAU', 'VZV'],
+        category: 'misc',
+        result: { id: 'galacticraftcore:circuit_fabricator', count: 1 }
+    }).id('modpack:galacticraftcore/shaped/circuit_fabricator')
+
+    // Lethality's own recipe never loads: its pattern uses a "W" that it doesn't define. W (the centre) is our choice.
+    event.remove({ id: 'lethality:broken_biome_blade' })
+    event.shaped('lethality:broken_biome_blade', [
+        '184',
+        '5W7',
+        '263'
+    ], {
+        1: 'terramity:topaz_sword',
+        2: 'terramity:ruby_sword',
+        3: 'terramity:sapphire_sword',
+        4: 'terramity:onyx_sword',
+        5: '#c:gems/sapphire',
+        6: '#c:gems/ruby',
+        7: '#c:gems/topaz',
+        8: 'terramity:onyx',
+        W: 'minecraft:wooden_sword'
+    }).id('modpack:lethality/broken_biome_blade')
 })
 

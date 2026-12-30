@@ -17,6 +17,7 @@ ServerEvents.recipes(event => {
     })
   })
   removeId('oritech:foundry/alloy/compat/enderio/darksteel')
+  removeId('oritech:crafting/alloy/steel')
 //Side note: This script may need to be split later, as it covers all Oritech machines.
 function pulverise(itemin, itemout, time){
   return event.recipes.oritech

@@ -1,0 +1,41 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:protection",
+      "damage_source": {
+        "type": "mantle:and",
+        "predicates": [
+          "mantle:can_protect",
+          {
+            "type": "mantle:tag",
+            "tag": "tconstruct:protection/magic"
+          }
+        ]
+      },
+      "each_level": 2,
+      "tool": {
+        "type": "mantle:tag",
+        "tag": "tconstruct:modifiable/armor"
+      }
+    },
+    {
+      "type": "tconstruct:volatile_float",
+      "each_level": 0.2,
+      "flag": "tconstruct:experience",
+      "hooks": [
+        "tconstruct:volatile_data",
+        "tconstruct:projectile_launch"
+      ]
+    },
+    {
+      "type": "tconstruct:reduce_tool_damage",
+      "each_level": 0.04,
+      "cause": {
+        "type": "mantle:inverted",
+        "inverted_type": "tconstruct:tag",
+        "tag": "tconstruct:durability/bypass_reinforced"
+      }
+    }
+  ]
+}

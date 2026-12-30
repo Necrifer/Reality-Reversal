@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:dead_weight",
+      "level": 1
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:graphitic",
+      "level": 1
+    }
+  ]
+}

@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/thulium"
+    {
+      "id": "#c:ingots/thulium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/thulium",
+      "required": false
+    }
   ]
 }

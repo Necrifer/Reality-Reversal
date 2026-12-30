@@ -86,11 +86,11 @@
     }
 
     RecipeViewerEvents.addInformation('item', function (event) {
-        // This event also runs for EMI, which has no JEI recipe manager.
-        var InformationEvent = Java.loadClass('dev.latvian.mods.kubejs.integration.jei.JEIAddInformationKubeEvent');
-        if (event instanceof InformationEvent) {
+        // This event also runs for EMI, which has no JEI recipe manager. Without JEI its event class can't be used.
+        if (Platform.isLoaded('jei')) {
             try {
-                addCatalysts(event);
+                var InformationEvent = Java.loadClass('dev.latvian.mods.kubejs.integration.jei.JEIAddInformationKubeEvent');
+                if (event instanceof InformationEvent) addCatalysts(event);
             } catch (error) {
                 warnOnce('catalysts', 'Catalysts not added: ' + error);
             }

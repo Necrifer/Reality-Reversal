@@ -72,8 +72,11 @@
   const LM_old1710 = text => LM_Stack1710().mcc$wrap(LM_modernStack(text))
   const LM_id1710 = stack => LM_idOf(stack.mcc$modern())
 
+  // Legacy Connector renamed its package (org.kylebeep from nightly 726, org.kylepitcock before).
+  const LM_connectorClass = name => Java.tryLoadClass('org.kylebeep.legacyconnector.' + name) || Java.loadClass('org.kylepitcock.legacyconnector.' + name)
+
   // 1.12.2 items (AbyssalCraft)
-  const LM_Stacks1122 = () => Java.loadClass('org.kylepitcock.legacyconnector.v1_12_2.bridge.Stacks1122')
+  const LM_Stacks1122 = () => LM_connectorClass('v1_12_2.bridge.Stacks1122')
   const LM_old1122 = text => LM_Stacks1122().fromModern(LM_modernStack(text))
   const LM_id1122 = stack => LM_idOf(LM_Stacks1122().toModern(stack))
 

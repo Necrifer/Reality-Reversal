@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    { "id": "hadal_depths:abyssal_ocean", "required": false },
+    { "id": "hadal_depths:abyssal_volcanic", "required": false },
+    { "id": "hadal_depths:abyssal_barren", "required": false },
+    { "id": "hadal_depths:abyssal_glacial", "required": false },
+    { "id": "hadal_depths:abyssal_luminous_reef", "required": false },
+    { "id": "hadal_depths:hadal_trench", "required": false }
+  ]
+}

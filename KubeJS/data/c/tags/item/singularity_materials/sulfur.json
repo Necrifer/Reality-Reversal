@@ -6,7 +6,7 @@
       "required": false
     },
     {
-      "id": "chemlib:sulfur",
+      "id": "#c:dusts/sulfur",
       "required": false
     }
   ]

@@ -1,5 +1,14 @@
 ServerEvents.recipes(event => {
-
+function smeltery (iin, iout) {
+    return event.custom({
+        type: 'minecraft:smelting',
+        id: out,
+        input: iin,
+        output: iout,
+        experience: 0.7,
+        cookingtime: 100
+    })
+}
 const furnaceLike = [
     {
       type: 'minecraft:smelting',

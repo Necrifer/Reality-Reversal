@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/dysprosium"
+    {
+      "id": "#c:ingots/dysprosium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/dysprosium",
+      "required": false
+    }
   ]
 }

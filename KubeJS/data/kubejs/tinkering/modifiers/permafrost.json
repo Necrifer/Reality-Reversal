@@ -1,0 +1,39 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:freezing_attack",
+      "seconds": {
+        "each_level": 3.0,
+        "flat": 3.0
+      }
+    },
+    {
+      "type": "tconstruct:weapon_mob_effect",
+      "effect": "minecraft:slowness",
+      "level": {
+        "flat": 1.0
+      },
+      "time": {
+        "flat": 40.0
+      }
+    },
+    {
+      "type": "tconstruct:freezing_counter",
+      "chance": {
+        "each_level": 0.12
+      },
+      "constant_seconds": {
+        "flat": 2.0
+      },
+      "durability_usage": 1,
+      "random_seconds": {
+        "flat": 4.0
+      },
+      "tool": {
+        "type": "mantle:tag",
+        "tag": "tconstruct:modifiable/armor"
+      }
+    }
+  ]
+}

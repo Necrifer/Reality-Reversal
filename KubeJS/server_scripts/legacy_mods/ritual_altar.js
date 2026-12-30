@@ -19,8 +19,11 @@
   }
   const RALT_BOOK_NAMES = ['Necronomicon', 'Abyssal Wasteland Necronomicon', 'Dreadlands Necronomicon', 'Omothol Necronomicon', 'Abyssalnomicon']
 
+  // Legacy Connector renamed its package (org.kylebeep from nightly 726, org.kylepitcock before).
+  const RALT_connectorClass = name => Java.tryLoadClass('org.kylebeep.legacyconnector.' + name) || Java.loadClass('org.kylepitcock.legacyconnector.' + name)
+
   const RALT_altarAt = (level, pos) => {
-    const RALT_BlockEntity = Java.loadClass('org.kylepitcock.legacyconnector.v1_12_2.adapter.Legacy1122BlockEntity')
+    const RALT_BlockEntity = RALT_connectorClass('v1_12_2.adapter.Legacy1122BlockEntity')
     const RALT_Altar = Java.loadClass('com.shinoow.abyssalcraft.common.blocks.tile.TileEntityRitualAltar')
     let be = level.getBlockEntity(pos)
     let tile = be instanceof RALT_BlockEntity ? be.legacy() : null

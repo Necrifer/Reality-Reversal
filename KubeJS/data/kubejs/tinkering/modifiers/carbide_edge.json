@@ -1,0 +1,40 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:stat_boost",
+      "each_level": 0.05,
+      "operation": "multiply_base",
+      "stat": "tconstruct:attack_damage"
+    },
+    {
+      "type": "tconstruct:stat_boost",
+      "each_level": 0.05,
+      "operation": "multiply_base",
+      "stat": "tconstruct:projectile_damage"
+    },
+    {
+      "type": "tconstruct:conditional_melee_damage",
+      "formula": [
+        "$armor_coverage",
+        1.2,
+        "*",
+        "$level",
+        "*",
+        "$multiplier",
+        "*",
+        "$damage",
+        "+"
+      ],
+      "percent": false,
+      "variables": {
+        "armor_coverage": {
+          "type": "tconstruct:entity",
+          "entity_type": "tconstruct:armor_coverage",
+          "fallback": 1.0,
+          "which": "target"
+        }
+      }
+    }
+  ]
+}

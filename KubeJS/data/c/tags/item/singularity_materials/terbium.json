@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/terbium"
+    {
+      "id": "#c:ingots/terbium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/terbium",
+      "required": false
+    }
   ]
 }

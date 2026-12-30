@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:live_wire",
+      "level": 1
+    }
+  ]
+}

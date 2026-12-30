@@ -22,7 +22,7 @@ ServerEvents.recipes(event => {
 
   treeritual('minecraft:creaking_heart', [
     'minecraft:pale_oak_log',
-    'malum:soulwood_log',
+    'kubejs:placeholder_ingot', // was malum:soulwood_log
     'dog:draconic_soul_fragment',
     'gtceu:taint_dust',
     'nuclearcraft:polonium_dust'
@@ -36,6 +36,6 @@ ServerEvents.recipes(event => {
   ], 'spectrum:cyan_sapling', 200)
 
   // animal_spawner(entity, [ingredients], aura = 10000, time = 120)
-  event.recipes.naturesaura.animal_spawner('minecraft:sulfur_cube', ['#c:dusts/sulfur', 'malum:sacred_spirit'])
+  event.recipes.naturesaura.animal_spawner('minecraft:sulfur_cube', ['#c:dusts/sulfur', 'kubejs:placeholder_ingot']) // was malum:sacred_spirit
     .id('modpack:animal_spawner/sulfur_cube')
 })

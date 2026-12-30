@@ -3,7 +3,7 @@ ServerEvents.recipes(event => {
   event.remove({id: 'nuclearcraft:crystallizer/salt'})
   const replace = (result, oldin, newin) => {event.replaceInput({output:Item.of(result)}, oldin, newin)}
   replace('nuclearcraft:heat_exchanger_controller', 'bucket', 'barrier' )
-  //NuclearCraft reads tags as {tag, amount}.
+  //NuclearCraft reads tags as {tag, amount}, and items as {id, amount}
   //Because why make things easy, right?
   function idRemoval(idremove) {return event.remove({id: idremove})}
   function nuclearfluid (id, vol) {
@@ -132,6 +132,7 @@ ServerEvents.recipes(event => {
   melter('divinerpg:frosted_allure', 1, 'nuclearcraft:cryotheum', 2000)
   fluidenrich('kubejs:aurorial_call', 1000, 'twilightforest:aurora_block', 32, 'kubejs:aurorial_call', 1100)
   fluidenrich('water', 3000, 'astralsorcery:resonating_gem', 1, 'nuclearcraft:technical_water', 200)
+  fluidenrich('nuclearcraft:technical_water', 500, 'witherstormmod:withered_flesh', 2, 'gaiadimension:mineral_water_still', 250)
   fluidinfuse('kubejs:aurorial_call', 1500,'enderio:dark_steel_ingot', 5,  'auroral:shimmersteel_ingot', 1)
   fluidinfuse('kubejs:aurorial_call', 400,'botania:black_lotus', 5,  'auroral:aurora_shard', 1)
   fluidinfuse('kubejs:aurorial_call', 400, 'auroral:woven_leather', 5, 'auroral:shimmerweave_fabric', 1)

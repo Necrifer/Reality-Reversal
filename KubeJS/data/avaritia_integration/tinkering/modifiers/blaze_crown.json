@@ -1,0 +1,16 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:fiery_attack",
+      "seconds": {
+        "each_level": 15.0
+      }
+    },
+    {
+      "type": "tconstruct:autosmelt",
+      "extra_drop_chance": 0.2,
+      "recipe_types": "minecraft:smelting"
+    }
+  ]
+}

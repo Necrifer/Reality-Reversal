@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/holmium"
+    {
+      "id": "#c:ingots/holmium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/holmium",
+      "required": false
+    }
   ]
 }

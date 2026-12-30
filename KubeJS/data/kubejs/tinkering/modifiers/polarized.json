@@ -1,0 +1,43 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:tool_usage_mob_effect",
+      "effect": "tconstruct:magnetic",
+      "level": {
+        "flat": 1.0
+      },
+      "time": {
+        "flat": 40.0
+      }
+    },
+    {
+      "type": "tconstruct:volatile_int",
+      "each_level": 1,
+      "flag": "tconstruct:magnet"
+    },
+    {
+      "type": "tconstruct:armor_level",
+      "allow_broken": false,
+      "key": "tconstruct:magnet"
+    },
+    {
+      "type": "tconstruct:protection",
+      "damage_source": {
+        "type": "mantle:and",
+        "predicates": [
+          "mantle:can_protect",
+          {
+            "type": "mantle:tag",
+            "tag": "tconstruct:protection/projectile"
+          }
+        ]
+      },
+      "each_level": 1.25,
+      "tool": {
+        "type": "mantle:tag",
+        "tag": "tconstruct:modifiable/armor"
+      }
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "type": "rr_compat:strip_locked_biomes",
+  "biomes": "#rr_compat:worldgen_locked",
+  "keep_namespaces": ["hadal_depths"],
+  "strip_features": true,
+  "strip_spawns": true
+}

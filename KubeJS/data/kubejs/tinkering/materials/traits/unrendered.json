@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:undefined_behavior",
+      "level": 1
+    }
+  ]
+}

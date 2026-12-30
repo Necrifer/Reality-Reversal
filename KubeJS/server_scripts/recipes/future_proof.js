@@ -12,6 +12,8 @@ ServerEvents.recipes(event => {
     result('projecte:tome', 'book', ban)
     result('advanced_ae:reaction_chamber', 'bucket', ban)
     result('extendedae:entro_seed', 'redstone', ban)
+    result('magichem:alembic', 'copper_block', ban)
+    result('mna:manaweaving_altar', 'minecraft:water_bucket', ban)
     result('excessive_utilities:rainbow_generator_bottom_slab', 'excessive_utilities:resonating_redstone_crystal', ban)
     result('excessive_utilities:rainbow_generator_top_slab', 'excessive_utilities:resonating_redstone_crystal', ban)
     result('excessive_utilities:furnace_generator', 'furnace', ban)

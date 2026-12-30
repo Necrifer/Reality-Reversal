@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:stored_charge",
+      "level": 1
+    }
+  ]
+}

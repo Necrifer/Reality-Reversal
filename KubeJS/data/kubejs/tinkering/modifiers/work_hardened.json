@@ -1,0 +1,38 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:conditional_melee_damage",
+      "formula": [
+        "$lost",
+        "$max",
+        "/",
+        "$level",
+        "*",
+        0.2,
+        "*",
+        1.0,
+        "+",
+        "$damage",
+        "*"
+      ],
+      "percent": true,
+      "variables": {
+        "lost": "tconstruct:tool_lost_durability",
+        "max": {
+          "type": "tconstruct:stat_multiplier",
+          "stat": "tconstruct:durability"
+        }
+      }
+    },
+    {
+      "type": "tconstruct:reduce_tool_damage",
+      "each_level": 0.04,
+      "cause": {
+        "type": "mantle:inverted",
+        "inverted_type": "tconstruct:tag",
+        "tag": "tconstruct:durability/bypass_reinforced"
+      }
+    }
+  ]
+}

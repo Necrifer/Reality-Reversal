@@ -1,0 +1,39 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:weapon_mob_effect",
+      "effect": "minecraft:glowing",
+      "level": {
+        "flat": 1.0
+      },
+      "time": {
+        "flat": 200.0
+      }
+    },
+    {
+      "type": "tconstruct:stat_boost",
+      "each_level": 0.05,
+      "operation": "add",
+      "stat": "tconstruct:accuracy"
+    },
+    {
+      "type": "tconstruct:conditional_melee_damage",
+      "each_level": 1.0,
+      "percent": false,
+      "target": {
+        "type": "mantle:mob_type",
+        "mobs": "minecraft:undead"
+      }
+    },
+    {
+      "type": "tconstruct:conditional_power",
+      "each_level": 0.5,
+      "percent": false,
+      "target": {
+        "type": "mantle:mob_type",
+        "mobs": "minecraft:undead"
+      }
+    }
+  ]
+}

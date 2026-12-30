@@ -1,0 +1,21 @@
+{
+	"type": "neoforge:remove_features",
+	"biomes": "#minecraft:is_overworld",
+	"features": [
+		"nuclearcraft:tin_ore",
+		"forestry:ore_tin",
+		"immersiveengineering:lead",
+		"nuclearcraft:lead_ore",
+		"immersiveengineering:uranium",
+		"nuclearcraft:uranium_ore",
+		"immersiveengineering:silver",
+		"iceandfire:silver_ore",
+		"enderio_evolution:silver_ore",
+		"enderio_evolution:silver_ore_lower",
+		"enderio_evolution:silver_ore_extra",
+		"immersiveengineering:nickel",
+		"immersiveengineering:deep_nickel",
+		"nuclearcraft:platinum_ore",
+		"iceandfire:sapphire_ore"
+	]
+}

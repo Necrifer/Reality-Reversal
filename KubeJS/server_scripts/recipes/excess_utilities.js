@@ -19,6 +19,7 @@ ServerEvents.recipes(event => {
     idRemove('excessive_utilities:division/semi_unstable_nugget')
     idRemove('excessive_utilities:division/unstable_ingot')
     idRemove('excessive_utilities:magmatic_generator')
+    idRemove('excessive_utilities:iron_spike')
     const replacein = (result, oldInput, newInput) => {
     event.replaceInput({output: Item.of(result)}, oldInput, newInput)
     }
@@ -90,6 +91,16 @@ ServerEvents.recipes(event => {
         },
         result: { id: 'excessive_utilities:magmatic_generator', count: 1 }
     }).id('modpack:excessive_utilities/magmatic_generator')
+    shapedCraft('excessive_utilities:iron_spike',[' a ', 'aba', 'bcb'],{
+        a: 'iron_sword',
+        b: 'excessive_utilities:stone_spike',
+        c: 'actuallyadditions:iron_casing'
+    })
+    shapedCraft('excessive_utilities:stone_spike', [' a ', 'aba', 'bcb'],{
+        a: 'stone_sword',
+        b: 'excessive_utilities:wooden_spike',
+        c: 'excessive_utilities:compressed_cobblestone_3'
+    })
     shapedCraft('excessive_utilities:fire_mill', ['ABA', 'CDC', 'EFE'], {
         A: 'excessive_utilities:resonating_redstone_crystal',
         B: 'minecraft:redstone_block',
@@ -128,7 +139,7 @@ ServerEvents.recipes(event => {
         C: solar,
         D: machineblock,
         E: stoneburnt,
-        F: 'malum:wind_nucleus'
+        F: 'kubejs:placeholder_ingot' // was malum:wind_nucleus
     })
     shapedCraft('excessive_utilities:resonator', ['ABA', 'ECE', 'DBD'], {
         A: 'excessive_utilities:resonating_redstone_crystal',

@@ -1,5 +1,4 @@
 // Environmental Tech void miner drops (replaces Void Miner Remastered, 2026-12-05).
-// See migration/void-miner-to-envirotech-20261205/NOTES.md. Old VMR list: that folder's removed/void_miner.js.
 //
 // ET drops are recipes of type envirotech:void_miner_drops (ids envirotech:envirotech/void_miner_drops/<path>):
 //   item      {"raw:item": id, count} or {"raw:item_tag": tag, count, selector: {type, values}}
@@ -54,10 +53,8 @@
     ['ore/nether/ma_soulium', '#c:ores/soulium', {type: 'first'}, 'magical_ore', 190, 'brown', 1520, 1],
     ['ore/overworld/nickel', '#c:ores/nickel', {type: 'first_preferred', values: ['thermal', 'immersiveengineering']}, 'metallic_ore', 232, 'gray', 1856, 1],
     ['ore/overworld/aluminum', '#c:ores/aluminum', {type: 'first_preferred', values: ['immersiveengineering']}, 'metallic_ore', 422, 'white', 3376, 1],
-    ['ore/overworld/rft_dim_shard', 'rftoolsbase:dimensionalshard_overworld', null, 'gemstone_ore', 350, 'white', 2800, 1],
+    ['ore/overworld/rft_dim_shard', 'rftoolsbase:dimensionalshard_overworld', null, 'gemstone_ore', 350, 'white', 2800, 1]
     // VMR minimum tier 2
-    ['ore/overworld/malum_soulstone', 'malum:soulstone_ore', null, 'magical_ore', 150, 'purple', 1200, 2],
-    ['ore/nether/malum_blazing_quartz', 'malum:blazing_quartz_ore', null, 'gemstone_ore', 150, 'orange', 1200, 2]
   ]
 
   // On the VMR list but not in ET: weight = 20x the VMR weight, lens weight 8x that.
@@ -71,8 +68,7 @@
     ['ore/rr/zanite', 'aether:zanite_ore', null, 'gemstone_ore', 220, 'purple', 1760, 2],
     ['ore/rr/gravitite', 'aether:gravitite_ore', null, 'magical_ore', 220, 'pink', 1760, 2],
     ['ore/rr/anthracite', 'divinerpg:anthracite_ore', null, 'mineral_ore', 180, 'black', 1440, 2],
-    ['ore/rr/oxdrite', 'divinerpg:oxdrite_ore', null, 'metallic_ore', 180, 'cyan', 1440, 2],
-    ['ore/rr/cthonic_gold', 'malum:cthonic_gold_ore', null, 'magical_ore', 180, 'yellow', 1440, 2]
+    ['ore/rr/oxdrite', 'divinerpg:oxdrite_ore', null, 'metallic_ore', 180, 'cyan', 1440, 2]
   ]
 
   // ET's crafting recipes for Litherite Crystals: removed like VMR's Rubetine recipe was. Litherite comes from

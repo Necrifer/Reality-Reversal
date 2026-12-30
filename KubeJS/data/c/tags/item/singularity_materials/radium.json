@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/radium"
+    {
+      "id": "#c:ingots/radium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/radium",
+      "required": false
+    }
   ]
 }

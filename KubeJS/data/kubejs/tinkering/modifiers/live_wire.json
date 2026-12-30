@@ -1,0 +1,34 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:weapon_mob_effect",
+      "effect": "tconstruct:conductive",
+      "level": {
+        "flat": 1.0
+      },
+      "time": {
+        "flat": 100.0,
+        "random": 60.0
+      }
+    },
+    {
+      "type": "tconstruct:thorns",
+      "chance": {
+        "each_level": 0.12
+      },
+      "constant_damage": {
+        "flat": 1.0
+      },
+      "damage_type": "tconstruct:shock",
+      "durability_usage": 1,
+      "random_damage": {
+        "flat": 2.0
+      },
+      "tool": {
+        "type": "mantle:tag",
+        "tag": "tconstruct:modifiable/armor"
+      }
+    }
+  ]
+}

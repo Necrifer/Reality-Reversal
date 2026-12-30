@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:grace",
+      "level": 1
+    }
+  ]
+}

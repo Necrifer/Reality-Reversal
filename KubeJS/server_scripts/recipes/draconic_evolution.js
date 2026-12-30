@@ -40,7 +40,7 @@ ServerEvents.recipes(event => {
   dragon('draconicevolution:basic_crafting_injector', [
     'draconicevolution:draconium_block', 'draconicevolution:draconium_core', 'draconicevolution:wyvern_core',
     'draconicevolution:draconium_core', 'ad_astra:desh_ingot', 'ad_astra:desh_ingot', 'bigreactors:ludicrite_ingot',
-    'kubejs:stellarium_ingot', 'kubejs:stellarium_ingot', 'malum:hallowed_gold_ingot'
+    'kubejs:stellarium_ingot', 'kubejs:stellarium_ingot', 'kubejs:placeholder_ingot' // was malum:hallowed_gold_ingot
   ], 'draconicevolution:wyvern_crafting_injector', 'draconium', 2000000)
 
   dragon('gtceu:hv_machine_hull', [
@@ -51,7 +51,7 @@ ServerEvents.recipes(event => {
 
   // find the bees details under forestry_bees.js)
   dragon('draconicevolution:awakened_draconium_block', [
-    'draconicevolution:wyvern_core', 'malum:living_flesh', 'draconicevolution:wyvern_core',
+    'draconicevolution:wyvern_core', 'kubejs:placeholder_ingot', 'draconicevolution:wyvern_core', // was malum:living_flesh
     'kubejs:fire_dragonsteel_comb', 'kubejs:fire_dragonsteel_comb', 'gtceu:hot_silicon_ingot', 'botania:rune_fire', 'botania:rune_summer'
   ], Item.of('iceandfire:dragonsteel_fire_block', 5), 'wyvern', 3000000)
 

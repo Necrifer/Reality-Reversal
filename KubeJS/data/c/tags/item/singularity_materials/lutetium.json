@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/lutetium"
+    {
+      "id": "#c:ingots/lutetium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/lutetium",
+      "required": false
+    }
   ]
 }

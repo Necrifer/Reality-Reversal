@@ -1,0 +1,23 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:lifesteal",
+      "durability_usage": {
+        "each_level": 1
+      },
+      "percentage": {
+        "each_level": 0.02
+      }
+    },
+    {
+      "type": "tconstruct:volatile_float",
+      "each_level": 0.25,
+      "flag": "tconstruct:experience",
+      "hooks": [
+        "tconstruct:volatile_data",
+        "tconstruct:projectile_launch"
+      ]
+    }
+  ]
+}

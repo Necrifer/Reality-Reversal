@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:plasma_edge",
+      "level": 1
+    }
+  ]
+}

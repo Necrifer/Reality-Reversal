@@ -1,0 +1,35 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:conditional_melee_damage",
+      "formula": [
+        "$lost",
+        "$max",
+        "/",
+        "$level",
+        "*",
+        0.3,
+        "*",
+        1.0,
+        "+",
+        "$damage",
+        "*"
+      ],
+      "percent": true,
+      "variables": {
+        "lost": "tconstruct:tool_lost_durability",
+        "max": {
+          "type": "tconstruct:stat_multiplier",
+          "stat": "tconstruct:durability"
+        }
+      }
+    },
+    {
+      "type": "tconstruct:stat_boost",
+      "each_level": -0.05,
+      "operation": "multiply_base",
+      "stat": "tconstruct:durability"
+    }
+  ]
+}

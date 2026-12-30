@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/polonium"
+    {
+      "id": "#c:ingots/polonium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/polonium",
+      "required": false
+    }
   ]
 }

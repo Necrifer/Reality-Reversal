@@ -32,10 +32,13 @@
 
   const RIT_ANY_DIMENSION = -1
 
+  // Legacy Connector renamed its package (org.kylebeep from nightly 726, org.kylepitcock before).
+  const RIT_connectorClass = name => Java.tryLoadClass('org.kylebeep.legacyconnector.' + name) || Java.loadClass('org.kylepitcock.legacyconnector.' + name)
+
   const RIT_stack = text => {
     let stack = Item.of(text)
     if (stack.isEmpty()) throw new Error('unknown item ' + text)
-    return Java.loadClass('org.kylepitcock.legacyconnector.v1_12_2.bridge.Stacks1122').fromModern(stack)
+    return RIT_connectorClass('v1_12_2.bridge.Stacks1122').fromModern(stack)
   }
   const RIT_input = text => text.startsWith('ore:') ? text.substring(4) : RIT_stack(text)
 

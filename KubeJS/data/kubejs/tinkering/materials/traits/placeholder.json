@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:technical_debt",
+      "level": 1
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:rustproof",
+      "level": 1
+    }
+  ]
+}

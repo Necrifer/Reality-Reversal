@@ -1,0 +1,29 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:stat_boost",
+      "each_level": 0.08,
+      "operation": "multiply_base",
+      "stat": "tconstruct:attack_damage"
+    },
+    {
+      "type": "tconstruct:stat_boost",
+      "each_level": 0.08,
+      "operation": "multiply_base",
+      "stat": "tconstruct:projectile_damage"
+    },
+    {
+      "type": "tconstruct:conditional_melee_damage",
+      "each_level": 0.08,
+      "percent": true,
+      "target": "tconstruct:full_health"
+    },
+    {
+      "type": "tconstruct:conditional_power",
+      "each_level": 0.08,
+      "percent": true,
+      "target": "tconstruct:full_health"
+    }
+  ]
+}

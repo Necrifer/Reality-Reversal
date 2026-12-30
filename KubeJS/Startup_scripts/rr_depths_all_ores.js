@@ -3,7 +3,7 @@
 // ServerEvents.generateData runs after worldgen registries load, so it cannot add biome modifiers.
 // New chunks only. Full restart required after edits. See migration/exu-depths-all-ores-20261104/.
 (function () {
-  if (!Platform.isLoaded('excessive_utilities')) return;
+  if (!Platform.isLoaded('excessive_utilities')) return; // Needed for checking Deep Dark from Xu2
 
   // One attempt in this many chunks, per ore type and per surface. Lower = more ore on the walls.
   var RARITY = 3;
@@ -27,6 +27,7 @@
     'yellow_garnet', 'yellow_limonite', 'zeolite'
   ];
 
+  // One mod per ore name (GregTech aside), matching DUPLICATES in rr_duplicate_ores.js.
   // Each entry is the block's stone form unless only another form exists. pickBlock prefers a deepslate form.
   var OTHER_ORES = {
     actuallyadditions: ['black_quartz_ore'],
@@ -35,14 +36,13 @@
     croptopia: ['salt_ore'],
     divinerpg: ['arlemite_ore', 'realmite_ore', 'rupee_ore'],
     draconicevolution: ['draconium_ore'],
-    iceandfire: ['sapphire_ore', 'silver_ore'],
-    immersiveengineering: ['ore_aluminum', 'ore_lead', 'ore_nickel', 'ore_silver', 'ore_uranium'],
-    malum: ['cthonic_gold_ore', 'quartz_ore', 'soulstone_ore'],
+    iceandfire: ['sapphire_ore'],
+    immersiveengineering: ['ore_aluminum'],
     mekanism: ['fluorite_ore', 'lead_ore', 'osmium_ore', 'tin_ore', 'uranium_ore'],
     minecraft: ['coal_ore', 'copper_ore', 'diamond_ore', 'emerald_ore', 'gold_ore', 'iron_ore', 'lapis_ore', 'redstone_ore'],
     mysticalagriculture: ['inferium_ore', 'prosperity_ore'],
-    nuclearcraft: ['boron_ore', 'cobalt_ore', 'lead_ore', 'lithium_ore', 'magnesium_ore', 'platinum_ore', 'silver_ore', 'thorium_ore', 'tin_ore', 'uranium_ore', 'zinc_ore'],
-    oritech: ['nickel_ore', 'platinum_ore', 'uranium_ore'],
+    nuclearcraft: ['boron_ore', 'cobalt_ore', 'lithium_ore', 'magnesium_ore', 'silver_ore', 'thorium_ore', 'zinc_ore'],
+    oritech: ['nickel_ore', 'platinum_ore'],
     spectrum: ['amethyst_ore', 'azurite_ore', 'citrine_ore', 'shimmerstone_ore', 'topaz_ore'],
     thaumaturge: ['ore_amber', 'ore_cinnabar', 'ore_quartz'],
     theoreticalsciences: ['cherenkov_quartz_ore', 'pitchblende_ore']

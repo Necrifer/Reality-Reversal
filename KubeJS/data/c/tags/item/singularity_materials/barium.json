@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/barium"
+    {
+      "id": "#c:ingots/barium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/barium",
+      "required": false
+    }
   ]
 }

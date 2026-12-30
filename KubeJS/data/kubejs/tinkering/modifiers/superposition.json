@@ -1,0 +1,33 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:teleport_dodge",
+      "chance": {
+        "each_level": 0.05
+      },
+      "cooldown": {
+        "flat": 200
+      },
+      "damage_source": {
+        "type": "mantle:and",
+        "predicates": [
+          "mantle:can_protect",
+          "mantle:has_entity"
+        ]
+      }
+    },
+    {
+      "type": "tconstruct:stat_boost",
+      "each_level": 0.06,
+      "operation": "multiply_base",
+      "stat": "tconstruct:attack_damage"
+    },
+    {
+      "type": "tconstruct:stat_boost",
+      "each_level": 0.06,
+      "operation": "multiply_base",
+      "stat": "tconstruct:projectile_damage"
+    }
+  ]
+}

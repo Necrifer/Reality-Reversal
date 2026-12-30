@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:hexbound",
+      "level": 1
+    }
+  ]
+}

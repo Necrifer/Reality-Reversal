@@ -1,0 +1,8 @@
+{
+  "default": [
+    {
+      "name": "kubejs:bulwark",
+      "level": 1
+    }
+  ]
+}

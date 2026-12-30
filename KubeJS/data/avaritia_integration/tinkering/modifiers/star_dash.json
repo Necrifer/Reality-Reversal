@@ -1,0 +1,37 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:fiery_attack",
+      "seconds": {
+        "each_level": 4.0
+      }
+    },
+    {
+      "type": "tconstruct:conditional_melee_damage",
+      "formula": [
+        "$temperature",
+        "non-negative",
+        0.15,
+        "*",
+        0.2,
+        "+",
+        "$level",
+        "*",
+        1.0,
+        "+",
+        "$damage",
+        "*"
+      ],
+      "percent": true,
+      "variables": {
+        "temperature": {
+          "type": "tconstruct:entity",
+          "entity_type": "tconstruct:biome_temperature",
+          "fallback": 0.75,
+          "which": "attacker"
+        }
+      }
+    }
+  ]
+}

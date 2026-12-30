@@ -1,0 +1,64 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:reduce_tool_damage",
+      "each_level": 0.18,
+      "cause": {
+        "type": "mantle:inverted",
+        "inverted_type": "tconstruct:tag",
+        "tag": "tconstruct:durability/bypass_reinforced"
+      }
+    },
+    {
+      "type": "tconstruct:conditional_mining_speed",
+      "formula": [
+        "$durability",
+        "$max",
+        "/",
+        "$level",
+        "*",
+        0.6,
+        "*",
+        1.0,
+        "+",
+        "$speed",
+        "*"
+      ],
+      "percent": true,
+      "variables": {
+        "durability": "tconstruct:tool_durability",
+        "max": {
+          "type": "tconstruct:tool_stat",
+          "stat": "tconstruct:durability"
+        }
+      },
+      "require_effective": true
+    },
+    {
+      "type": "tconstruct:conditional_stat",
+      "formula": [
+        "$durability",
+        "$max",
+        "/",
+        "$level",
+        "*",
+        0.6,
+        "*",
+        1.0,
+        "+",
+        "$value",
+        "*"
+      ],
+      "percent": true,
+      "variables": {
+        "durability": "tconstruct:tool_durability",
+        "max": {
+          "type": "tconstruct:tool_stat",
+          "stat": "tconstruct:durability"
+        }
+      },
+      "stat": "tconstruct:velocity"
+    }
+  ]
+}

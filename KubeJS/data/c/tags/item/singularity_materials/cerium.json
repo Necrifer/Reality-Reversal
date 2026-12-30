@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/cerium"
+    {
+      "id": "#c:ingots/cerium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/cerium",
+      "required": false
+    }
   ]
 }

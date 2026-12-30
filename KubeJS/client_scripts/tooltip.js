@@ -38,7 +38,6 @@
     'envirocore:litherite_crystal': ['darkPurple'],
     'envirotech:litherite_void_miner_ccu': ['darkRed', 'darkGreen'],
     'mbtool:mbtool': ['blue'],
-    'malum:wicked_spirit': ['green', 'blue'],
     'aether:sentry_stone': ['gold'],
     'mysticalagriculture:master_infusion_crystal': ['gold'],
     'dimdoors:clod': ['green'],
@@ -71,11 +70,13 @@
     'gtceu:rubber_plate': ['blue'],
     'kubejs:sol_astral_ingot': ['blue', 'gold'],
     'gaiadimension:glint_and_gold': ['blue', 'gold'],
-    'gtceu:chronomatic_glass_ingot': ['green', 'green'],
+    'gtna:chronomatic_glass_ingot': ['green', 'green'],
     'spectrum:midnight_aberration': ['green', 'green'],
     'cataclysm:mech_eye': ['green', 'blue'],
     'mmcr:biomic_terraformer_controller': ['green', 'green'],
-    'thaumaturge:salis_mundus': ['green']
+    'thaumaturge:salis_mundus': ['green'],
+    'abyssalcraft:shadowgem': ['green'],
+    'twilightforest:lamp_of_cinders': ['green']
   }
 
   // Extended Crafting singularities, keyed by singularity ID (all share one item).

@@ -1,0 +1,18 @@
+{
+  "modifier.avaritia_integration.infinitum.description": "Never loses durability, cannot be destroyed as an item, and gains an ability slot",
+  "modifier.avaritia_integration.rule_over.description": "Grants Fortune X and Looting X, and deals 25% more damage",
+  "modifier.avaritia_integration.vault_split.description": "Greatly increases projectile power, and projectiles pierce through 3 targets",
+  "modifier.avaritia_integration.eternity.description": "Makes harmful effects end at once. Each piece strongly protects you and grants 2 hearts",
+  "modifier.avaritia_integration.blaze_crown.description": "Sets targets on fire for 15 seconds per level and smelts dropped items. Skeletons have a 15% chance per level to drop a Wither Skeleton Skull",
+  "modifier.avaritia_integration.crystalshine.description": "Up to 60% more mining speed and projectile velocity per level, best at full durability. 18% chance per level to ignore durability loss",
+  "modifier.avaritia_integration.condensing.description": "Slightly increases gravity and deals 10% more damage per level. Kills and mined ores have a 5% chance per level to drop a Pile of Neutrons",
+  "modifier.avaritia_integration.superheat.description": "Sets targets on fire, and deals 25% more damage per level to burning targets",
+  "modifier.avaritia_integration.star_dash.description": "Sets targets on fire and deals 20% more damage per level, rising further in hot biomes",
+  "modifier.avaritia_integration.crystaluix.description": "Hits you take have a chance to restore part of the health they cost. Protects against explosions",
+  "material.avaritia_integration.infinity.encyclopedia": "Rule Over: Grants Fortune X and Looting X, and deals 25% more damage. Infinitum: Never loses durability, cannot be destroyed as an item, and gains an ability slot",
+  "material.avaritia_integration.blaze_cube.encyclopedia": "Sets targets on fire for 15 seconds per level and smelts dropped items. Skeletons have a 15% chance per level to drop a Wither Skeleton Skull",
+  "material.avaritia_integration.crystal_matrix.encyclopedia": "Up to 60% more mining speed and projectile velocity per level, best at full durability. 18% chance per level to ignore durability loss",
+  "material.avaritia_integration.neutronium.encyclopedia": "Slightly increases gravity and deals 10% more damage per level. Kills and mined ores have a 5% chance per level to drop a Pile of Neutrons",
+  "material.avaritia_integration.infinity.ranged": "Greatly increases projectile power, and projectiles pierce through 3 targets",
+  "material.avaritia_integration.infinity.armor": "Makes harmful effects end at once. Each piece strongly protects you and grants 2 hearts"
+}

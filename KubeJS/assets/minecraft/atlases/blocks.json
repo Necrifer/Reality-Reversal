@@ -1,0 +1,18 @@
+{
+  "sources": [
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^(thaumaturge|extrabotany)$",
+        "path": "^misc/"
+      }
+    },
+    {
+      "type": "minecraft:filter",
+      "pattern": {
+        "namespace": "^(iceandfire|cataclysm|divinity)$",
+        "path": "^entity/(?!ghost/ghost_chest$)"
+      }
+    }
+  ]
+}

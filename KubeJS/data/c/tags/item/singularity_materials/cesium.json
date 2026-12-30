@@ -1,6 +1,13 @@
 {
   "replace": false,
   "values": [
-    "#c:ingots/cesium"
+    {
+      "id": "#c:ingots/cesium",
+      "required": false
+    },
+    {
+      "id": "#c:dusts/caesium",
+      "required": false
+    }
   ]
 }

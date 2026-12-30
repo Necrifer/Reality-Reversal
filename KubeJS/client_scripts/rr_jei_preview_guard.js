@@ -62,7 +62,8 @@ function rrCreateJeiSortingAdapter(delegate, kind) {
 }
 
 RecipeViewerEvents.addInformation('item', function (event) {
-  // This shared event also runs for EMI, which has no JEI sorting holder.
+  // This shared event also runs for EMI, which has no JEI sorting holder. Without JEI its event class can't be used.
+  if (!Platform.isLoaded('jei')) return;
   var InformationEvent = Java.loadClass('dev.latvian.mods.kubejs.integration.jei.JEIAddInformationKubeEvent');
   if (!(event instanceof InformationEvent)) return;
   var receipt = {complete: false, passed: false, phase: 'RecipeViewerEvents.addInformation/item',

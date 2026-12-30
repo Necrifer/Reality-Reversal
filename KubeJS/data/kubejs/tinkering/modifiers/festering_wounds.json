@@ -1,0 +1,33 @@
+{
+  "level_display": "tconstruct:default",
+  "modules": [
+    {
+      "type": "tconstruct:weapon_mob_effect",
+      "effect": "minecraft:poison",
+      "level": {
+        "flat": 1.0
+      },
+      "time": {
+        "flat": 80.0,
+        "random": 40.0
+      }
+    },
+    {
+      "type": "tconstruct:counter_mob_effect",
+      "chance": {
+        "each_level": 0.15
+      },
+      "effect": "minecraft:poison",
+      "level": {
+        "flat": 1.0
+      },
+      "time": {
+        "flat": 80.0
+      },
+      "tool": {
+        "type": "mantle:tag",
+        "tag": "tconstruct:modifiable/armor"
+      }
+    }
+  ]
+}
