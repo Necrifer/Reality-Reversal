@@ -1,0 +1,113 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "botania:dandelifeon",
+      "required": false
+    },
+    {
+      "id": "botania:endoflame",
+      "required": false
+    },
+    {
+      "id": "botania:entropinnyum",
+      "required": false
+    },
+    {
+      "id": "botania:gourmaryllis",
+      "required": false
+    },
+    {
+      "id": "botania:hydroangeas",
+      "required": false
+    },
+    {
+      "id": "botania:kekimurus",
+      "required": false
+    },
+    {
+      "id": "botania:munchdew",
+      "required": false
+    },
+    {
+      "id": "botania:narslimmus",
+      "required": false
+    },
+    {
+      "id": "botania:rafflowsia",
+      "required": false
+    },
+    {
+      "id": "botania:rosa_arcana",
+      "required": false
+    },
+    {
+      "id": "botania:shulk_me_not",
+      "required": false
+    },
+    {
+      "id": "botania:spectrolus",
+      "required": false
+    },
+    {
+      "id": "botania:thermalily",
+      "required": false
+    },
+    {
+      "id": "botania:wither_mana_rose",
+      "required": false
+    },
+    {
+      "id": "botania:crysanthermum",
+      "required": false
+    },
+    {
+      "id": "botania:asgardandelion",
+      "required": false
+    },
+    {
+      "id": "extrabotany:reikarlily",
+      "required": false
+    },
+    {
+      "id": "extrabotany:bellflower",
+      "required": false
+    },
+    {
+      "id": "extrabotany:stonesia",
+      "required": false
+    },
+    {
+      "id": "extrabotany:edelweiss",
+      "required": false
+    },
+    {
+      "id": "extrabotany:resoncund",
+      "required": false
+    },
+    {
+      "id": "extrabotany:sunshine_lily",
+      "required": false
+    },
+    {
+      "id": "extrabotany:moonlight_lily",
+      "required": false
+    },
+    {
+      "id": "extrabotany:twinstar",
+      "required": false
+    },
+    {
+      "id": "extrabotany:omniviolet",
+      "required": false
+    },
+    {
+      "id": "extrabotany:tinkle",
+      "required": false
+    },
+    {
+      "id": "extrabotany:blood_enchantress",
+      "required": false
+    }
+  ]
+}

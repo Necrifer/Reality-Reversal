@@ -1,0 +1,101 @@
+{
+  "replace": true,
+  "values": [
+    {
+      "id": "#botania:misc_floating_flowers",
+      "required": false
+    },
+    {
+      "id": "#botania:generating_floating_flowers",
+      "required": false
+    },
+    {
+      "id": "#botania:functional_floating_flowers",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_annoyingflower",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_bellflower",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_blood_enchantress",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_edelweiss",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_enchanter",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_manalink",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_mirrowtunia",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_moonlight_lily",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_necrofleur",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_necrofleur_chibi",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_omniviolet",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_reikarlily",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_resoncund",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_serenitian",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_stardustlotus",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_stonesia",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_sunshine_lily",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_tinkle",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_trade_orchid",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_twinstar",
+      "required": false
+    },
+    {
+      "id": "extrabotany:floating_woodienia",
+      "required": false
+    }
+  ]
+}
