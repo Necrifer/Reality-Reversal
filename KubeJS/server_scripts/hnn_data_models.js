@@ -18,7 +18,7 @@ ServerEvents.generateData('after_mods', function (event) {
   var MODELS = [
     {id: 'sunstorm', entity: 'divinerpg:sunstorm', color: '#F5E727', sim_cost: 12500,
       base_drop: 'kubejs:eden_prediction', display: {scale: 0.8}, name: 'entity.divinerpg.sunstorm',
-      drops: [['divinerpg:eden_heart', 1], ['kubejs:chaos_infused', 1], ['minecraft:sugar', 32]]}
+      drops: [['divinerpg:eden_heart', 1], ['kubejs:chaos_infused', 1], ['kubejs:astral_projection', 1]]}
   ];
 
   var stack = function (drop) {

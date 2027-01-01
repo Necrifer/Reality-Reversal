@@ -53,7 +53,7 @@ ServerEvents.recipes(event => {
     function replace(result, oldInput, newInput){ BOT_swaps.add(result, oldInput, newInput) }
     replace('botania:glimmering_livingwood_log', 'glowstone', 'botania:terrasteel_nugget')
     replace('botania:glimmergin_livingwood', 'glowstone', 'botania:terrasteel_nugget')
-    replace('botania:mana_pylon', 'gold_ingot', 'kubejs:placeholder_ingot') // was malum:hallowed_gold_ingot
+    replace('botania:mana_pylon', 'gold_ingot', 'enderio_evolution:stellar_alloy_ingot') // was malum:hallowed_gold_ingot
     BOT_swaps.apply()
     // The default apothecary is gated (extended_crafting.js). The 14 cosmetic variants used to skip that gate
     // with petals; they now need a default apothecary in the petal slot (2026-12-12).
@@ -69,21 +69,21 @@ ServerEvents.recipes(event => {
         const id = 'botania:apothecary_' + variant;
         event.remove({ id: id });
         event.shaped(id, ['CAC', ' C ', 'CCC'], { C: BOT_apothecaryVariants[variant], A: 'botania:apothecary_default' })
-            .id('modpack:botania/apothecary_' + variant);
+            .id('modpack:botania/apothecary_' + variant);'kubejs:placeholder_ingot'
     });
     IdRemoval('botania:runic_altar/deception')
     IdRemoval('botania:petal_apothecary/orechid_ignem')
-    runicAltar('botania:rune_air', ['botania:ender_air_bottle', 'aether:golden_aercloud', 'enderio:cloud_seed_bucket', 'kubejs:placeholder_ingot', 'aether:zanite_gemstone'], 5200); // was malum:aerial_spirit
+    runicAltar('botania:rune_air', ['botania:ender_air_bottle', 'aether:golden_aercloud', 'enderio:cloud_seed_bucket', 'minecraft:wind_charge', 'aether:zanite_gemstone'], 5200); // was malum:aerial_spirit
     runicAltar('botania:rune_earth', ['mysticalagriculture:prosperity_seed_base', 'cyclic:soil', visCrystal('terra'), 'mysticalagriculture:earth_agglomeratio', 'minecraft:sculk'], 5200);
-    runicAltar('botania:rune_fire', [blazePrediction, 'ars_nouveau:red_archwood_log', 'twilightforest:fiery_block', 'kubejs:placeholder_ingot', 'gtceu:blaze_bucket'], 5200); // was malum:infernal_spirit
+    runicAltar('botania:rune_fire', [blazePrediction, 'ars_nouveau:red_archwood_log', 'twilightforest:fiery_block', 'minecraft:blaze_powder', 'gtceu:blaze_bucket'], 5200); // was malum:infernal_spirit
     runicAltar('botania:rune_water', ['minecraft:water_bucket', 'divinerpg:aquatic_ingot', 'minecraft:heart_of_the_sea', visCrystal('aqua'), 'projecte:evertide_amulet'], 5200);
     runicAltar('botania:rune_winter', ['botania:rune_earth', 'botania:rune_water', 'divinerpg:frozen_stone', 'minecraft:blue_ice', undamagedIceRing], 8000);
-    runicAltar('botania:rune_autumn', ['botania:rune_air', 'botania:rune_fire', 'kubejs:placeholder_ingot', 'kubejs:placeholder_ingot', 'kubejs:placeholder_ingot', 'spectrum:bottle_of_decay_away'], 10000); // was malum:soulwood
+    runicAltar('botania:rune_autumn', ['botania:rune_air', 'botania:rune_fire', '#minecraft:leaves', '#minecraft:leaves', '#minecraft:leaves', 'spectrum:bottle_of_decay_away'], 10000); // was malum:soulwood
     runicAltar('appliedas:astral_processor', ['appliedas:printed_astral_processor', 'appliedas:printed_astral_processor', 'ae2:logic_processor', 'astralsorcery:liquid_starlight_bucket', 'kubejs:sol_astral_ingot'], 20000)
     runicAltar('botania:rune_deception', ['botania:rune_greed', 'botania:rune_wrath', 'botania:rune_gluttony', 'botania:rune_sloth', 'botania:rune_lust', 'botania:rune_pride', 'botania:rune_envy'], 20000);
 
     petalApothecary('botania:orechid', ['draconicevolution:awakened_draconium_ingot', 'botania:rune_pride', 'botania:rune_greed', '#botania:petals/yellow', '#botania:petals/gray', '#botania:petals/green', '#botania:petals/red', 'kubejs:taint_ore']);
-    petalApothecary('botania:orechid_ignem', ['botania:orechid', 'botania:rune_pride', 'botania:rune_greed', '#botania:petals/white', '#botania:petals/pink', '#botania:petals/red', 'spectrum:onyx_powder']);
+    petalApothecary('botania:orechid_ignem', ['botania:orechid', 'botania:rune_pride', 'botania:rune_greed', '#botania:petals/white', '#botania:petals/pink', '#botania:petals/red', 'thaumaturge:void_seed']);
     infusion('undergarden:utherium_crystal', 1,'spectrum:topaz_shard',200);
 // elvenTrade requires both input and output as arrays, because the recipe
 // can have multiple inputs and outputs.

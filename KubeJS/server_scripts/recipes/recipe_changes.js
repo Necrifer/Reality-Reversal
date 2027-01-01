@@ -91,7 +91,6 @@ ServerEvents.recipes(event => {
     'nuclearcraft:coil_copper',
     'undergarden:catalyst',
     'minecraft:creaking_heart',
-    'oritech:crafting/core7',
     'oritech:crafting/core6',
     'oritech:crafting/core5',
     'nuclearcraft:plate_basic',
@@ -217,7 +216,7 @@ ServerEvents.recipes(event => {
     replace('oritech:assembler_block', 'minecraft:copper_ingot', twilight)
     replace('ae2:interface', iron, twilight)
     replace('minecraft:blast_furnace', iron, steel)
-    replace('nuclearcraft:motor', 'minecraft:gold_nugget', 'kubejs:placeholder_ingot') // was malum:hallowed_gold_ingot
+    replace('nuclearcraft:motor', 'minecraft:gold_nugget', 'enderio_evolution:crystalline_pink_slime_nugget') // was malum:hallowed_gold_ingot
     replace('nuclearcraft:motor', iron, darksteel)
     replace('ae2:me_p2p_tunnel', iron, twilight)
     replace('minecraft:crafter', iron, darksteel)
@@ -306,7 +305,7 @@ ServerEvents.recipes(event => {
     replace('gtceu:vacuum_freezer', '#gtceu:circuits/ev', '#gtceu:circuits/lv')
     replace('gtceu:hv_robot_arm', '#gtceu:circuits/hv', '#gtceu:circuits/lv')
     replace('resourcestrees:water_essence', 'minecraft:clay_ball', 'botania:rune_water')
-    replace('astralsorcery:astrolabe', 'gold_ingot', 'kubejs:placeholder_ingot') // was malum:gold_node
+    replace('astralsorcery:astrolabe', 'gold_ingot', 'aether:golden_amber') // was malum:gold_node
     replace('gendustry:receptacle', 'redstone', 'enderio:redstone_alloy_grinding_ball')
     replace('gendustry:genetics_processor', '#c:singularity_materials/quartz', 'botania:quartz_elven')
     replace('gendustry:genetics_processor', 'diamond', 'excessive_utilities:diamond_spike')
@@ -369,7 +368,7 @@ const shapelessCrafting = [
     {
       id: 'modpack:ars_nouveau/novice_spell_book',
       output: 'ars_nouveau:novice_spell_book',
-      inputs: ['kubejs:placeholder_ingot', 'botania:rune_fire', 'thaumaturge:essentia_crystal'] // was malum:soulwood_log
+      inputs: ['naturesaura:ancient_log', 'botania:rune_fire', 'thaumaturge:essentia_crystal'] // was malum:soulwood_log
     },
     {id: 'modpack:divinerpg/divine_rock',
     output: 'divinerpg:divine_rock',

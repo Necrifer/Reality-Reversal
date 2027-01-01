@@ -139,7 +139,7 @@ ServerEvents.recipes(event => {
         C: solar,
         D: machineblock,
         E: stoneburnt,
-        F: 'kubejs:placeholder_ingot' // was malum:wind_nucleus
+        F: 'bloodmagic:steadfastcrystal' // was malum:wind_nucleus
     })
     shapedCraft('excessive_utilities:resonator', ['ABA', 'ECE', 'DBD'], {
         A: 'excessive_utilities:resonating_redstone_crystal',

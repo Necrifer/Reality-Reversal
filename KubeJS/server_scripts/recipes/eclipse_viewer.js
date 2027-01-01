@@ -8,6 +8,7 @@ ServerEvents.recipes(event => {
     const ref = (key, id) => { if (typeof id !== 'string') return id; const o = {}; if (id.startsWith('#')) o.tag = id.slice(1); else o[key] = id; return o }
     const itemIn = (id, count) => ({ type: 'minecraft:item', io: 'input', item: ref('item', id), count: count || 1 })
     const fluidIn = (id, amount) => ({ type: 'minecraft:fluid', io: 'input', fluid: ref('fluid', id), amount: amount })
+    // Note: DO NOT copy-paste the item Input and use it as output! They take different fields!
     const itemOut = (id, count) => ({ type: 'minecraft:item', io: 'output', stack: { id: id, count: count || 1 } })
     const fluidOut = (id, amount) => ({ type: 'minecraft:fluid', io: 'output', stack: { id: id, amount: amount } })
 
@@ -29,7 +30,7 @@ ServerEvents.recipes(event => {
     viewer('eden_fluid', 200, [
         itemIn('divinerpg:eden_chunk', 5),
         itemIn('divinerpg:eden_heart', 1),
-        fluidIn('jaopca:molten.starmetal', 3000), // JAOPCA IDs are form.material
+        fluidIn('jaopca:molten.starmetal', 3000), // JAOPCA use form.material
         fluidOut('kubejs:eden_fluid', 10)
     ])
     viewer('aberrant_crystal', 300, [

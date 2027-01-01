@@ -296,17 +296,17 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         'AKCLA'
     ], {
         A: 'aether:enchanted_gravitite',
-        B: 'kubejs:placeholder_ingot', // was malum:aqueous_spirit
+        B: 'bloodmagic:reagentair', // was malum:aqueous_spirit
         C: 'actuallyadditions:black_quartz',
-        D: 'kubejs:placeholder_ingot', // was malum:earthen_spirit
-        E: 'kubejs:placeholder_ingot', // was malum:sacred_spirit
+        D: 'bloodmagic:reagentlava', // was malum:earthen_spirit
+        E: 'bloodmagic:reagentvoid', // was malum:sacred_spirit
         F: 'mysticalagriculture:inferium_essence',
-        G: 'kubejs:placeholder_ingot', // was malum:wicked_spirit
+        G: 'bloodmagic:reagentfrost', // was malum:wicked_spirit
         H: modular,
-        I: 'kubejs:placeholder_ingot', // was malum:eldritch_spirit
-        J: 'kubejs:placeholder_ingot', // was malum:infernal_spirit
-        K: 'kubejs:placeholder_ingot', // was malum:arcane_spirit
-        L: 'kubejs:placeholder_ingot' // was malum:aerial_spirit
+        I: 'bloodmagic:reagentwater', // was malum:eldritch_spirit
+        J: 'bloodmagic:reagentgrowth', // was malum:infernal_spirit
+        K: 'bloodmagic:reagentbinding', // was malum:arcane_spirit
+        L: 'bloodmagic:reagentholding' // was malum:aerial_spirit
     })
 
     table('infernium_crystal', 1, 'matc:inferium_crystal', [
@@ -314,7 +314,7 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         'BCB',
         'ABA'
     ], {
-        A: 'kubejs:placeholder_ingot', // was malum:soul_stained_steel_ingot
+        A: 'industrialforegoing:pink_slime_ingot', // was malum:soul_stained_steel_ingot
         B: 'mysticalagriculture:prosperity_shard',
         C: 'mysticalagriculture:inferium_gemstone'
     })
@@ -448,7 +448,7 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         C: 'twilightforest:wrought_iron_bar'
     })
 
-    combination('modularium_simple', '8x kubejs:modular_ingot', 'kubejs:placeholder_ingot', [ // was malum:soul_stained_steel_ingot
+    combination('modularium_simple', '8x kubejs:modular_ingot', 'industrialforegoing:pink_slime_ingot', [ // was malum:soul_stained_steel_ingot
         'nuclearcraft:tough_alloy_ingot',
         'extendedcrafting:crystaltine_block',
         'spectrum:liquid_crystal_bucket',
@@ -458,7 +458,7 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         'projectexpansion:magenta_matter',
         'botania:dreamwood',
         'kubejs:law_ingot',
-        'kubejs:placeholder_ingot', // was malum:warp_flux
+        'bloodmagic:reagentbinding', // was malum:warp_flux
         'botania:elementium_ingot',
         auraBottle('end'),
         'bigreactors:redfrigium_bucket',
@@ -531,14 +531,14 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         'AA   '
     ], {
         A: 'oritech:electrum_ingot',
-        B: 'kubejs:placeholder_ingot', // was malum:sacred_spirit
+        B: 'bloodmagic:reagentsight', // was malum:sacred_spirit
         C: 'ae2:printed_calculation_processor',
         D: 'mekanism:ultimate_control_circuit',
         E: 'oritech:machine_core_4',
-        F: 'kubejs:placeholder_ingot', // was malum:hallowed_gold_ingot
+        F: 'enderio_evolution:crystalline_pink_slime_ingot', // was malum:hallowed_gold_ingot
         // NuclearCraft's melter makes Cyclic's redstone fluid, so either redstone bucket is accepted.
         G: [{ item: 'nuclearcraft:redstone_bucket' }, { item: 'cyclic:redstone_bucket' }],
-        H: 'kubejs:placeholder_ingot', // was malum:wicked_spirit
+        H: 'bloodmagic:airsigil', // was malum:wicked_spirit
         I: 'ae2:printed_engineering_processor'
     })
 
@@ -707,7 +707,7 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         R: 'gtceu:invar_rod',
         S: 'projectexpansion:dark_emc_link',
         T: 'botania:terrasteel_ingot',
-        U: 'kubejs:placeholder_ingot', // was malum:ether
+        U: 'bloodmagic:defaultcrystal', // was malum:ether
         V: 'woot_revived:stygian_ingot',
         W: 'nuclearcraft:uranium_233',
         X: 'nuclearcraft:neptunium_236',
@@ -913,7 +913,7 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         N: 'projectexpansion:green_matter',
         O: 'draconicevolution:awakened_core',
         P: 'gtceu:taint_rod',
-        Q: 'kubejs:placeholder_ingot', // was malum:twisted_iridescent_ether_brazier (secondary dye rgb 7238307)
+        Q: 'bloodmagic:destructivecrystal', // was malum:twisted_iridescent_ether_brazier (secondary dye rgb 7238307)
         R: 'bigreactors:energycore',
         S: 'actuallyadditions:empowered_void_crystal_block',
         T: 'draconicevolution:draconium_core',
@@ -1008,8 +1008,8 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         A: 'enderio:dark_steel_ingot',
         B: 'divinerpg:anthracite',
         C: 'astralsorcery:marble_raw',
-        D: 'kubejs:placeholder_ingot', // was malum:runewood_planks
-        E: 'kubejs:placeholder_ingot' // was malum:sacred_spirit
+        D: 'naturesaura:ancient_planks', // was malum:runewood_planks
+        E: 'bloodmagic:reagentair' // was malum:sacred_spirit
     })
 
     table('constellation_core', 2, '8x appliedas:constellation_core', [
@@ -1106,7 +1106,7 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         E: 'gaiadimension:aura_block',
         F: 'nuclearcraft:curium_246',
         G: 'astralsorcery:resonating_gem',
-        H: 'kubejs:placeholder_ingot', // was malum:block_of_grim_talc
+        H: 'bloodmagic:corrosivecrystal', // was malum:block_of_grim_talc
         I: 'actuallyadditions:empowered_emeradic_crystal',
         J: 'astralsorcery:dynamism_gem_night',
         K: 'excessive_utilities:demon_ingot',
@@ -1275,4 +1275,14 @@ table('twilight_ingots', 2, 'twilightforest:wrought_iron_bar', [
         tier: 1,
         result: { id: 'forestry:sturdy_casing', count: 1 }
     }).id('modpack:crafttweaker/nuclearcraft_basic_plating_easy_3')
+    event.custom({
+        type: 'extendedcrafting:compressor',
+        catalyst: { item: 'gtna:chronomatic_glass_ingot' },
+        power_cost: 5000000,
+        ingredient: { item: 'kubejs:astral_projection', count: 150 },
+        result: {
+            id: 'kubejs:eyes3',
+            count: 1,
+        }
+    }).id('modpack:extendedcrafting/high_priestess_eye')
 })
