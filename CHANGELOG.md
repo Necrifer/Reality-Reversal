@@ -1,3 +1,141 @@
+# Reality Reversal: GregTech 7.5.3 and legacy mods update
+
+Report generated 2027-01-02 by comparing the version uploaded on 2026-11-16 (`Reality Reversal`) with the dev instance (`Reality Reversal(dev)`).
+The 2.0 report (1.20.1 to 1.21.1) follows below and is unchanged. Where the two disagree, this section is the current state.
+
+## Before you update
+- **Start a new world.** GregTech was replaced by a different version and many mods were removed. Old worlds lose blocks, items and machines.
+- **Legacy Connector is required**, version 0.6.3 or newer. The pack was last run on 0.6.5. Version 0.3.10 can't run the 1.20.1 mods, and the game now refuses to start with it.
+- The first launch takes longer, because the older mods are converted once and then cached.
+
+## Main changes
+
+### Platform and mods
+- NeoForge 21.1.265 → **21.1.268**.
+- 104 mods updated; the full added and removed lists are under "Mod list" below.
+- **GregTech Modern Reborn → GregTech CEu Modern 7.5.3** (the 1.20.1 version), with **GregTech: Nexus** 0.5.2 and **GregTech Apex Additions** 0.2.2. These replace the pack's own structure-only Nexus port.
+- **Mods from older Minecraft versions**, running through Legacy Connector:
+  - 1.20.1: Blood Magic, Tinkers' Construct (with A Tinkers' New Horizon), Mana and Artifice, MagiChem, Terramity, Lethality, Cracker's Wither Storm Mod
+  - 1.12.2: AbyssalCraft, Advent of Ascension
+  - 1.7.10: Galacticraft, More Planets
+- **Productive Bees → Forestry**, with Gendustry, Magic Bees and Binnie's Mods.
+- **Void Miners Remastered → Environmental Tech.**
+- **EMI** is the recipe viewer. JEI stays installed, because many mods only provide JEI pages and EMI shows those too.
+
+### Quests
+- 764 quests, up from 725.
+- New chapters: Chapter 5 (3 quests), Tinkers' Construct (6), and the openings of four more, including GregTech.
+- Chapter 1 has new introduction quests, including one for EMI. Chapter 3 has a new message quest.
+- Magic: new entries for Blood Magic, Thaumaturge and AbyssalCraft. 39 old entries were removed, mostly for mods that are gone.
+- Resource generation: 28 new quests, mostly bees.
+- Resource transfer: AE2 terminals and automating Astral Sorcery.
+- Dimensions: the Eyes of Chapter 4 and the Blood Magic dungeon.
+
+### Progression and recipes
+- **GregTech starts from the beginning again.** The scripts that removed every ULV, LV and MV machine and hid GregTech's hazardous items and ores are gone.
+- **The Wither Storm is locked** until its quest is reached.
+- **Iceika** can only be entered with the Snow Globe, and **Eden** only through the Solar Astral rift.
+- Botania's exploration structures and the Fargo's Talismans dungeon no longer generate. Fargo's Soul enchantments can only be crafted, and Abominable Energy no longer drops.
+- Changed recipes include the ME Controller, NASA Workbench, Fusion Reactor Core, Draconium Core, Awakened Draconium Block, Oritech machine cores and Bio Generator, Extended Crafting compressor, Imbuement Chamber, Petal Apothecary, Ultimate Mob Farm, and the Eyes of Chapters 3 and 4.
+- **New Barrier bans** (blocked on purpose for now):
+  - NuclearCraft: accelerator, target chamber, turbine and heat exchanger casings, Neutronium Frame
+  - AbyssalCraft Necronomicon, Biomancy Primordial Core, RFTools Dimension Builder
+  - MagiChem Alembic, Mana and Artifice Manaweaving Altar
+  - Terramity: every recipe that uses Black Matter, Onyx, Daemonium, Iridescent Shards, Untapped Dimlite, Gaianite Clusters, Raw Cosmilite, Iridium Chunks or Raw Profanum
+- Also removed: Ad Astra's Tier 3 rocket recipe.
+
+### New content
+- **Blood Retainer** and **Reactor Containment Chamber** multiblocks (MMCR). The chamber has no recipes yet.
+- **Reactor Fuel Port:** machines can fuel and start Draconic reactors. A meltdown can also convert nearby blocks; so far this has one placeholder recipe (obsidian to crying obsidian).
+- **282 bee combs** for the pack's own Forestry bees and their mutations.
+- **Tinkers' Construct:** 485 added materials and 69 traits made for the pack.
+- **156 Seeker accessories**, including the Soul of the Sciences line.
+- Themed ingots, blocks and fluids with animated textures, and singularities for 108 of them.
+- New players start with the quest book only.
+
+### World
+- Same-named Overworld ores generate only once. GregTech ores are the exception.
+- Most metals have one version across mods.
+- All 17 Terramity structures generate in the Sunken City instead of the Overworld and Nether.
+- Cataclysm's boss dimensions reset after everyone has left. Anything built there is removed with them, but a dimension is kept while a player's corpse is in it.
+
+## Technical changes
+
+### 1. Legacy Connector
+- 16 content mods and add-ons, plus the libraries Mantle and Apex Lib, are older-version jars. Legacy Connector sorts them into `mods/1.20.1`, `mods/1.12.2` and `mods/1.7.10` at launch.
+- Recipes of the 1.7.10 and 1.12.2 machines live in code, not in the recipe manager. `legacy_mods/machine_recipes.js` edits them, and undoes its previous edits on every `/reload`.
+- AbyssalCraft (`server_scripts/legacy_mods/`): rituals work in every dimension, an altar that refuses a ritual says why, own rituals can be added, bosses no longer despawn, and Asorah flies around the place she was summoned.
+- `gt_lost_crafting.js` restores about 130 hand-written GregTech crafting recipes that Legacy Connector 0.6.3 drops. It skips recipes that exist, so on 0.6.5 it adds none.
+- Advent of Ascension's mod integrations are off in its config, because they stop the launch when Tinkers' Construct is installed.
+
+### 2. KubeJS
+- **GregTech's KubeJS support doesn't work with KubeJS 7**, so all startup scripts for GregTech materials, multiblocks and planet ores were removed:
+  - Taint and Chaos Infused are now plain KubeJS items under the same `gtceu:` IDs (`gt_taint_chaos_items.js`).
+  - Their GregTech recipes are written as raw JSON (`gt_taint_chaos.js`).
+  - The "cosmic" materials, the `gtna_*` materials and the 21 structure-only Nexus controllers are gone. The required fluids and items are kept (`ported_fluids.js`, `ported_special_items.js`).
+- **Silent failures fixed:** input swaps that used a recipe ID filter by mistake did nothing in 2.0, including those for AE2, Draconic Evolution, Oritech and Mekanism.
+- **Batched input swaps** (`rr_batch_replace.js`): all swaps by output are collected and the recipes are searched once, instead of once per swap (about 120 searches through 140,000 recipes before).
+- Actually Additions empowering recipes had their result and base swapped, which turned chassis into basic plates. Fixed.
+- Code that ran every tick moved from KubeJS to the compat mod: boss guard, Sulfur Cube processing, reactor meltdown, DimDoors gateways, Rainbow Stone rule and the Seeker accessory effects.
+- MMCR scripts are now in `server_scripts/mmcr/` and `startup_scripts/mmcr multis/`.
+- New natural spawn control: mobs in `#modpack:no_natural_spawn` don't spawn on their own. The Sunken City has its own list.
+- Survival players can place an empty command block next to the Wither Storm structure, which the mod needs.
+- "NULL Singularity" entries after loading a world are fixed (`avaritia_singularity_refresh.js`).
+- Removed scripts for mods that are gone: Malum, Primal Magick, Pam's HarvestCraft, Productive Bees and Void Miners. Unused scripts such as `aura_consequences.js` were removed too.
+
+### 3. Data and configs
+- **Almost Unified** is split into three configs: materials, GregTech materials and ores.
+- **Mantle and Tinkers' data** for the added materials is in `kubejs/data/kubejs/tinkering`, with one material per metal even when several mods add it.
+- Extended Crafting singularity configs: 544 → 866.
+- Botania's flower tags are written out in full. They ended up empty because Avaritia Integration lists flowers that don't exist, which broke bee breeding and Nature's Aura's Token of Joy.
+- ModernFix loads models on demand (`dynamic_resources`).
+- AllTheLeaks' search tree option and Connectivity's packet history (5 → 1 minute) were changed to hold less memory.
+- FTB Chunks: 25 → 500 force-loaded chunks per player.
+- Extended Crafting auto tables: craft time 8 → 2, power rate 100 → 10.
+- GregTech rubber trees no longer generate.
+- The guide books of Ars Nouveau, Tinkers' Construct, ValkyrieLib, DivineRPG, Forestry and Terramity are no longer handed out at the start.
+
+### 4. Reality Reversal Compatibility (`rr_compat` 1.2.113, new)
+The pack's own fix mod, for problems that scripts and configs can't solve. The main groups:
+- **GregTech through Legacy Connector:**
+  - blocks drop themselves again (4,892 dropped nothing);
+  - missing models for about 8,200 items and 750 cables and pipes;
+  - one failing add-on recipe no longer removes all the others;
+  - Surface Rocks, Tiny Piles and Small Piles are gone, which removes about 4,800 recipes;
+  - Eye of Harmony planets can be defined in data files.
+- **Wither Storm:** crashes when it spawned, changed phase or a player entered the bowels; rendering of the body and block clusters; the Formidi-Bomb no longer removes its whole crater in one tick.
+- **Other older mods:** Galacticraft and More Planets ores drop again, AbyssalCraft's altar forms, and Blood Magic mimics keep their data.
+- **EMI:** pages and previews for GregTech, MMCR and the 1.7.10 and 1.12.2 mods; one page per GregTech tool type; the "+" button; the Arcane Transmutation Tablet lag; and loading twice after joining. In a test, EMI's loading time fell from 133 to 60 seconds.
+- **Memory:**
+  - worlds are released when you leave them or change dimension;
+  - singleplayer no longer keeps a second copy of all recipes;
+  - `/reload` no longer keeps the old recipes (571 MB);
+  - smaller creative search (595 MB) and tag search (432 MB) indexes, Tinkers' pages (315 MB) and LDLib lists (127 MB).
+- **Server time:** DivineRPG's Miner, Nuclear Radiation in chunks that don't tick, Araxers Bestiary's first scan, and JEI Stuff's 22-second loot scan.
+- **Freezes and crashes:** a permanent freeze in SuperChunk's chunk workers, several launch crashes from mod combinations (Botania, Ember's Text API with Sounds, Divinity), and Biomancy's shader crash.
+- **Worldgen:** AE2 meteorites avoid other structures.
+- **Cataclysm:** its dimensions can be reset with SuperChunk installed.
+
+### 5. Known issues
+- The `mmcr:botania_mana_input_pool` and `mmcr:botania_mana_output_pool` recipes fail to load.
+- Some fluid tags of the removed "cosmic" materials still log an error when a world loads. This has no effect in play.
+- GregTech ores don't use Fortune. This is how GregTech works.
+
+## Mod list
+
+### Added (50, besides the older mods above)
+Legacy Connector, Reality Reversal Compatibility, Ambitious Bees, Applied Forestry, AppliedJS, Binnie's Mods: CE, Biomancy (Unofficial Port), Chunky (Forge/NeoForge), Distraction Free Recipes (EMI / REI / JEI), Draconic Evolution Render Patcher, Ember's Text API, EMI, EMI Loot, EMI Ores, EMI QuickIndex, EMI Search Plus (EMIS+), EMI++, EMIffect (Status Effects EMI Plugin), Ender IO: Conduit Optimizer, Ender IO: Evolution, Environmental Core, Environmental Tech, EventsLib, Extra Botany Revived, Fancy Block Particles - Renewed, FancyMenu, Fargo's Talismans, Forestry Filters, Forestry: CE, Fzzy Config, Gendustry: CE Unofficial Port, HPSlib, JEI/EMI Optimizations, Knot, Konkrete, KubeJS Custom Rarity, KubeJS Mekanism, KubeJS Thaumaturge, Lithium (Fabric/NeoForge), Magic Bees: CE, Max Health Fix, Melody, Packaged Exact Inputs, Particle Core, Reliable EMI (REMI), Sodium/Embeddium Options API, Spice of Life: Carrot Edition, The High Intervention: Divinity, Tooltip Overhaul, ValkyrieLib
+
+### Removed (79)
+Advent of Ascension is listed because its 1.21.1 version was replaced by the 1.12.2 one.
+
+Ad Astra: Asteroid Belt, Advent of Ascension (Nevermine), AE Wireless Transceiver, AE2AddonLib, Alchemistry, AlchemyLib, Applied Enhancements, Aquaculture 2, Aquamirae 🧩 Forge/NeoForge, Astral Sorcery: True Skies, bad packets, BadOptimizations, ChemLib, Common Network, Crash Assistant, Crash Utilities, Deeper Additional Structures, Deeper Oceans, EntityJS, Falling Leaves (NeoForge/Forge), FluidJS, Flux Networks Ultimate Addon, Formations (Structure Library), Fragmentum 🧩 NeoForge, GregTech Modern Reborn, ImmediatelyFast, Immersive Petroleum, Immersive UI, Inventory Particles, ItemZoom, JAOPCA: Thaumaturge, JEI / REI / EMI WorldGen, JEI Malum, JEI++(JEI Plus), Just Enough Resources (JER), KubeJS JEI, KubeJS ProjectE, KubeThaum, LDLib, Lodestone, Log Begone, Malum, MAtmos ambient sound, Moonlight Lib, MossyLib, Neo ECO AE Extension, Neo ECO Prototype, OmniSequence: Transfinite, One Enough Lib, Pam's HarvestCraft 2 - Crops, Pam's HarvestCraft 2 - Food Core, Pam's HarvestCraft 2 - Food Extended, Pam's HarvestCraft 2 - Trees, Particular ✨ Reforged, PartiCull, Physics Mod, Polymorph+, Polymorphic AE2, Primal Magick, Productive Bees, RaishxCore, Reese's Sodium Options, RFTools Power, S-Lib, Serene Seasons, ShatterLib | OctoLib, Smart Key Prompts, Smart Particles, Smart Tooltip Scroll, SmartBrainLib (Forge/Fabric/Quilt), Sodium/Embeddium Extras, SpectrumJEI, TCT Core, TorcherinoAE, UFO FUTURE, Underwater Village - Oceanic Structures, Visual Workbench, Void Miners Remastered, XNet Gases
+
+### Updated (104)
+Aaron, AE2 Fluid Crafting Terminal, AE2 Network Analyser, AllTheLeaks (Memory Leak Fix), Almanac Lib, Almost Unified, Applied AstralSorcery, Applied Energistics 2, Applied Energistics 2 Wireless Terminals, Applied Thaumaturgy, Architectury API, Ars Nouveau, Ars Nouveau Performance Optimization, Astral Dimension, Auroral, Balm, Better P2P, Botania Revived, CB Multipart, Certain Questing Additions, Client Tweaks, Cloth Config API (Fabric/Forge/NeoForge), CodeChicken Lib 1.8.+, Configurable, Cupboard, Curios API, DivineRPG (Official), Durability Tooltip, Ender IO, Entity Culling Fabric/Forge, Excessive Utilities, ExtendedAE, ExtraQuests [FTB Quests], Extreme sound muffler - (Neo)Forge, Farmer's Delight, FTB Chunks (NeoForge), FTB Filter System, FTB Library (NeoForge), FTB Quests (NeoForge), FTB Ultimine (NeoForge), FTB XMod Compat, Fusion (Connected Textures), GeckoLib, Hostile Neural Networks, IceAndFire Community Edition, Industrial Foregoing, Jade 🔍, JAOPCA, JourneyMap, Just Enough Items (JEI), Kiwi 🥝 (Neo/Forge), Kotlin for Forge, KubeJS Actually Additions, KubeJS EnderIO, KubeJS Oritech, Let Me Despawn, Lychee (Neo/Forge), McJtyLib, Mekanism, Mekanism Generators, MezzConfig, ModernFix, Modonomicon, Modular Machinery: Community Refoxed, MRU, Multi Builder Tool, Myotus Lib, Mystical Agradditions, Mystical Agriculture, Mystical Extended Tier, Neruina - Ticking Entity Fixer, Nuclear Radiation, NuclearCraft: Neoteric, Oracle Index, Oritech, PackagedAuto, PackagedExCrafting, Papyrus Config Library, Project Expansion, Puzzles Lib, Re:Avaritia[Forge/Fabric/Neoforge], RFTools Base, RFTools Builder, RFTools Dimensions, RFTools Storage, RFTools Utility, RightClickHarvest, Sodium, Sophisticated Backpacks, Sophisticated Core, Sound​s, Spectrum, Structure Essentials, SuperChunk - Extreme chunk generation, SuperMartijn642's Core Lib, Thaumaturge, Theoretical Sciences, Tiny Mob Farm Remastered, Titanium, Trash Cans, UI Lib, Uranus, XNet, YAML Config
+
+---
+
 # Reality Reversal 2.0: 1.21.1 NeoForge update
 
 Report generated 2026-11-16 by comparing the 1.20.1 instance (`Reality Reversal`) with the dev instance (`Reality Reversal(dev)`).
